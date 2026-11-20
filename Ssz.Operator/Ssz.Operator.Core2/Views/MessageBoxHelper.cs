@@ -14,9 +14,13 @@ namespace Ssz.Operator.Core
     {
         #region public functions
 
+        /// <summary>
+        ///     The window dialogs belong to: the last active root play window in Play, otherwise the
+        ///     application's main window, which is where the editor stands (it has no play windows).
+        /// </summary>
         public static Window? GetRootWindow()
         {
-            return PlayDsProjectView.LastActiveRootPlayWindow as Window;
+            return PlayDsProjectView.LastActiveRootPlayWindow as Window ?? ClipboardHelper.GetTopLevel() as Window;
         }
 
         public async static void ShowInfo(string messageBoxText)
