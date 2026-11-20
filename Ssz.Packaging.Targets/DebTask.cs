@@ -294,7 +294,9 @@ namespace Ssz.Packaging.Targets
                 // needs to be disposed to finish compression, etc),
                 // So we are doing compression in a separate step
                 using (var tarXzStream = File.Open(this.DebTarXzPath, FileMode.Create, FileAccess.ReadWrite, FileShare.None))
-                using (var xzStream = new XZOutputStream(tarXzStream))
+                // Single thread: the multi-threaded encoder of the bundled liblzma 5.2.3 sometimes fails
+                // with LZMA_OPTIONS_ERROR ("Specified preset is not supported") when finishing the stream.
+                using (var xzStream = new XZOutputStream(tarXzStream, 1))
                 {
                     tarStream.CopyTo(xzStream);
                 }

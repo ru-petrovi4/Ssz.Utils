@@ -50,10 +50,10 @@ namespace Ssz.Packaging.Targets.Rpm
 
         /// <summary>
         /// Gets or sets the number of threads to use when compressing <c>.xz</c> files.
-        /// The default is to use the number of CPUs. You may want to set this to 1 for
-        /// compatibility purposes.
+        /// The default is 1: the multi-threaded encoder of the bundled liblzma 5.2.3 sometimes fails
+        /// with LZMA_OPTIONS_ERROR ("Specified preset is not supported") when finishing the payload.
         /// </summary>
-        public int CompressionThreads { get; set; } = XZOutputStream.DefaultThreads;
+        public int CompressionThreads { get; set; } = 1;
 
         /// <summary>
         /// Creates a RPM Package.
@@ -539,7 +539,7 @@ namespace Ssz.Packaging.Targets.Rpm
             {
                 using (XZOutputStream compressor = new XZOutputStream(
                     targetStream,
-                    XZOutputStream.DefaultThreads,
+                    this.CompressionThreads,
                     XZOutputStream.DefaultPreset,
                     leaveOpen: true))
                 {

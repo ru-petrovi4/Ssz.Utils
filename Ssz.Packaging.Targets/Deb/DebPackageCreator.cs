@@ -111,10 +111,12 @@ namespace Ssz.Packaging.Targets.Deb
                     "        deb-systemd-helper update-state '" + serviceName + ".service' >/dev/null || true \n" +
                     "    fi \n" +
                     "    \n" +
-                    "    # Перезагружаем systemd и запускаем сервис (только если systemd запущен)\n" +
+                    "    # Перезагружаем systemd и запускаем сервис (только если systemd запущен).\n" +
+                    "    # При обновлении ($2 - предыдущая версия) - перезапуск, иначе продолжает работать старая версия (как в debhelper).\n" +
                     "    if [ -d /run/systemd/system ]; then \n" +
                     "        systemctl --system daemon-reload >/dev/null || true \n" +
-                    "        deb-systemd-invoke start '" + serviceName + ".service' >/dev/null || true \n" +
+                    "        if [ -n \"$2\" ]; then _dh_action=restart; else _dh_action=start; fi \n" +
+                    "        deb-systemd-invoke $_dh_action '" + serviceName + ".service' >/dev/null || true \n" +
                     "    fi \n" +
                     "fi\n";
 
