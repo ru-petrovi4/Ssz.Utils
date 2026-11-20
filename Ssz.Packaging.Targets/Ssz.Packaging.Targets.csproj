@@ -59,6 +59,10 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <!-- Script executed on the Astra Linux signing machine by AstraSignTask -->
+    <EmbeddedResource Include="Astra\astra_sign.sh" LogicalName="Ssz.Packaging.Targets.Astra.astra_sign.sh" />
+  </ItemGroup>
+  <ItemGroup>
     <None Include="runtimes\win7-x64\native\lzma.dll">
       <Pack>true</Pack>
       <PackagePath>runtimes\win7-x64\native\</PackagePath>

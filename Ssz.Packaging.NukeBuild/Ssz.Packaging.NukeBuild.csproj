@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Common NUKE (https://nuke.build) components for building Linux installers (deb, rpm, Astra Linux signing).
+    Used by the build projects of PromTest, PazCheck, DeltaSim.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>Latest</LangVersion>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Nuke.Common" Version="10.1.0" />
+    <!-- Ssz.Packaging.Targets references MSBuild privately, tasks need it at runtime. -->
+    <PackageReference Include="Microsoft.Build.Framework" Version="18.6.3" />
+    <PackageReference Include="Microsoft.Build.Utilities.Core" Version="18.6.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ssz.Packaging.Targets\Ssz.Packaging.Targets.csproj" />
+  </ItemGroup>
+
+</Project>

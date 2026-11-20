@@ -56,6 +56,11 @@ namespace Ssz.Packaging.Targets
             throw new NotImplementedException();
         }        
 
+        /// <summary>
+        /// Gets or sets a value indicating whether messages, warnings and errors are also written to the console.
+        /// </summary>
+        public bool WriteToConsole { get; set; }
+
         public void LogCustomEvent(CustomBuildEventArgs e)
         {
             this.LogCustomEvents.Add(e);
@@ -64,16 +69,28 @@ namespace Ssz.Packaging.Targets
         public void LogErrorEvent(BuildErrorEventArgs e)
         {
             this.LogErrorEvents.Add(e);
+            if (this.WriteToConsole)
+            {
+                Console.WriteLine("ERROR: " + e.Message);
+            }
         }
 
         public void LogMessageEvent(BuildMessageEventArgs e)
         {
             this.LogMessageEvents.Add(e);
+            if (this.WriteToConsole)
+            {
+                Console.WriteLine(e.Message);
+            }
         }
 
         public void LogWarningEvent(BuildWarningEventArgs e)
         {
             this.LogWarningEvents.Add(e);
+            if (this.WriteToConsole)
+            {
+                Console.WriteLine("WARNING: " + e.Message);
+            }
         }
     }
 }

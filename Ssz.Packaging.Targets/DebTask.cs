@@ -17,6 +17,10 @@ namespace Ssz.Packaging.Targets
 {
     public class DebTask : Task
     {
+        public DebTask()
+        {
+        }
+
         public DebTask(ResourceManager taskResources)
             : base(taskResources)
         {
