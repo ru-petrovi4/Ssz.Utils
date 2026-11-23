@@ -72,8 +72,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.AppearanceCategory)]
         [DsDisplayName(ResourceStrings.MapDsShapeStrokeInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(BrushTypeEditor), typeof(BrushTypeEditor))]
         public BrushDataBinding StrokeInfo
         {

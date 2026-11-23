@@ -81,8 +81,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.AppearanceCategory)]
         [DsDisplayName(ResourceStrings.TextDsShapeTextInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         public TextDataBinding TextInfo
         {
@@ -93,8 +93,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.AppearanceCategory)]
         [DsDisplayName(ResourceStrings.TextBoxDsShapeIsReadOnlyInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(CheckBoxEditor), typeof(CheckBoxEditor))]
         public BooleanDataBinding IsReadOnlyInfo
         {

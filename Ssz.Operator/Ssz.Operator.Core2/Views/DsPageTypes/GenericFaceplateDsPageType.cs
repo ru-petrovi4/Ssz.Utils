@@ -87,8 +87,8 @@ namespace Ssz.Operator.Core.DsPageTypes
         [DsCategory(ResourceStrings.AppearanceCategory)]
         [DsDisplayName(ResourceStrings.ShowWindowDsCommandOptions_TitleInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         [PropertyOrder(7)]
         [DefaultValue(typeof(TextDataBinding), @"")] // For XAML serialization

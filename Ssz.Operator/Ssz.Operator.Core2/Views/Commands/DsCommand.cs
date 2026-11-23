@@ -174,8 +174,8 @@ namespace Ssz.Operator.Core.Commands
         [DsCategory(ResourceStrings.BasicCategory)]
         [DsDisplayName(ResourceStrings.DsCommandIsEnabledInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(CheckBoxEditor), typeof(CheckBoxEditor))]
         [PropertyOrder(4)]
         [DefaultValue(typeof(BooleanDataBinding), "True")] // For XAML serialization

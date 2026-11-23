@@ -55,8 +55,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.AppearanceCategory)]
         [DsDisplayName(ResourceStrings.ControlDsShapeBackgroundInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(BrushTypeEditor), typeof(BrushTypeEditor))]
         [PropertyOrder(2)]
         public virtual BrushDataBinding BackgroundInfo
@@ -68,8 +68,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.AppearanceCategory)]
         [DsDisplayName(ResourceStrings.ControlDsShapeForegroundInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(BrushTypeEditor), typeof(BrushTypeEditor))]
         [PropertyOrder(3)]
         public virtual BrushDataBinding ForegroundInfo
@@ -99,8 +99,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.AppearanceCategory)]
         [DsDisplayName(ResourceStrings.ControlDsShapeBorderBrushInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(BrushTypeEditor), typeof(BrushTypeEditor))]
         [PropertyOrder(6)]
         public virtual BrushDataBinding BorderBrushInfo
@@ -147,8 +147,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.ToolTipCategory)]
         [DsDisplayName(ResourceStrings.ControlDsShapeToolTipTextInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         [PropertyOrder(2)]
         [DefaultValue(typeof(TextDataBinding), @"")] // For XAML serialization

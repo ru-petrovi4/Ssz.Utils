@@ -57,8 +57,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.AppearanceCategory)]
         [DsDisplayName(ResourceStrings.ButtonDsShape_ContentInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(XamlTypeEditor), typeof(XamlTypeEditor))]
         public XamlDataBinding ContentInfo
         {
@@ -69,8 +69,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.AppearanceCategory)]
         [DsDisplayName(ResourceStrings.ButtonDsShape_PressedContentInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(XamlTypeEditor), typeof(XamlTypeEditor))]
         public XamlDataBinding PressedContentInfo
         {

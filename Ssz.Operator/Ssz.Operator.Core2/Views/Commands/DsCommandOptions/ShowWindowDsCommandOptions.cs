@@ -100,8 +100,8 @@ namespace Ssz.Operator.Core.Commands.DsCommandOptions
 
         [DsDisplayName(ResourceStrings.ShowWindowDsCommandOptions_TitleInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         [PropertyOrder(7)]
         public virtual TextDataBinding TitleInfo { get; set; }

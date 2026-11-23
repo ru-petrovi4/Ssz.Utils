@@ -79,8 +79,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.MainCategory)]
         [DsDisplayName(ResourceStrings.ComboBoxDsShapeSelectedIndexInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         public Int32DataBinding SelectedIndexInfo
         {

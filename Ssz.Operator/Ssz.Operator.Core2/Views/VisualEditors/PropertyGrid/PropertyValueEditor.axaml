@@ -9,7 +9,9 @@
   <!-- The editor that fits the property. Exactly one is shown: the one the property asked for by
        name, or else the one its type calls for. -->
   <Panel>
+    <!-- The editor of a data binding is only usable while the binding is constant. -->
     <ContentControl IsVisible="{Binding HasEditor}"
+                    IsEnabled="{Binding IsValueEditorEnabled}"
                     Content="{Binding Editor}" />
 
     <CheckBox IsVisible="{Binding ShowCheckBox}"

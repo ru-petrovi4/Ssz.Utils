@@ -30,7 +30,7 @@
           <!-- As in the WPF grid, the properties of the value follow one another without
                categories of their own. -->
           <editors:PropertyGrid ShowTitle="False" IsCategorized="False" Margin="12,0,0,0"
-                                SelectedObject="{Binding Value}" />
+                                SelectedObject="{Binding ObjectValue}" />
         </Expander>
 
         <Grid IsVisible="{Binding !IsExpandable}"

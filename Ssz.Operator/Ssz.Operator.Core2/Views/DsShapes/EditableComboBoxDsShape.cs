@@ -74,8 +74,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.MainCategory)]
         [DsDisplayName(ResourceStrings.ComboBoxDsShapeTextInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         public TextDataBinding TextInfo
         {
@@ -86,8 +86,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.AppearanceCategory)]
         [DsDisplayName(ResourceStrings.ComboBoxDsShapeIsEditableInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(CheckBoxEditor), typeof(CheckBoxEditor))]
         public BooleanDataBinding IsEditableInfo
         {

@@ -132,8 +132,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.DataCategory)]
         [DsDisplayName(ResourceStrings.MultiChartDsShape_MaximumXInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         [PropertyOrder(2)]
         public DoubleDataBinding MaximumXInfo
@@ -145,8 +145,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.DataCategory)]
         [DsDisplayName(ResourceStrings.MultiChartDsShape_MinimumXInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         [PropertyOrder(3)]
         public DoubleDataBinding MinimumXInfo
@@ -159,8 +159,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.MultiChartDsShape_FormatXInfo)]
         [PropertyOrder(4)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         public TextDataBinding FormatXInfo
         {
@@ -172,8 +172,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.MultiChartDsShape_EngUnitXInfo)]
         [PropertyOrder(5)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         public TextDataBinding EngUnitXInfo
         {
@@ -184,8 +184,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.DataCategory)]
         [DsDisplayName(ResourceStrings.MultiChartDsShape_TickFrequencyXInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         [PropertyOrder(6)]
         public DoubleDataBinding TickFrequencyXInfo
@@ -197,8 +197,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.DataCategory)]
         [DsDisplayName(ResourceStrings.MultiChartDsShape_TextTickFrequencyXInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         [PropertyOrder(7)]
         public DoubleDataBinding TextTickFrequencyXInfo
@@ -210,8 +210,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.DataCategory)]
         [DsDisplayName(ResourceStrings.MultiChartDsShape_MaximumYInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         [PropertyOrder(8)]
         public DoubleDataBinding MaximumYInfo
@@ -223,8 +223,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.DataCategory)]
         [DsDisplayName(ResourceStrings.MultiChartDsShape_MinimumYInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         [PropertyOrder(9)]
         public DoubleDataBinding MinimumYInfo
@@ -237,8 +237,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.MultiChartDsShape_FormatYInfo)]
         [PropertyOrder(10)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         public TextDataBinding FormatYInfo
         {
@@ -250,8 +250,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.MultiChartDsShape_EngUnitYInfo)]
         [PropertyOrder(11)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         public TextDataBinding EngUnitYInfo
         {
@@ -262,8 +262,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.DataCategory)]
         [DsDisplayName(ResourceStrings.MultiChartDsShape_TickFrequencyYInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         [PropertyOrder(12)]
         public DoubleDataBinding TickFrequencyYInfo
@@ -275,8 +275,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.DataCategory)]
         [DsDisplayName(ResourceStrings.MultiChartDsShape_TextTickFrequencyYInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         [PropertyOrder(13)]
         public DoubleDataBinding TextTickFrequencyYInfo

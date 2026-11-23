@@ -57,8 +57,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.AppearanceCategory)]
         [DsDisplayName(ResourceStrings.SliderDsShapeXamlInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(XamlTypeEditor), typeof(XamlTypeEditor))]
         [DefaultValue(typeof(XamlDataBinding), @"")] // For XAML serialization
         public XamlDataBinding XamlInfo
@@ -71,8 +71,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.SliderDsShapeMaximumInfo)]
         [PropertyOrder(0)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         public DoubleDataBinding MaximumInfo
         {
@@ -84,8 +84,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.SliderDsShapeMinimumInfo)]
         [PropertyOrder(1)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         public DoubleDataBinding MinimumInfo
         {
@@ -97,8 +97,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.SliderDsShapeValueInfo)]
         [PropertyOrder(2)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         public DoubleDataBinding ValueInfo
         {

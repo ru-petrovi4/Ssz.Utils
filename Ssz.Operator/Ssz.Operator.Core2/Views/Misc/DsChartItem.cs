@@ -45,8 +45,8 @@ namespace Ssz.Operator.Core
         [DsCategory(ResourceStrings.MainCategory)]
         [DsDisplayName(ResourceStrings.DsChartItemHeaderInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         [DefaultValue(typeof(TextDataBinding), @"")] // For XAML serialization
         public TextDataBinding HeaderInfo { get; set; }
@@ -54,16 +54,16 @@ namespace Ssz.Operator.Core
         [DsCategory(ResourceStrings.MainCategory)]
         [DsDisplayName(ResourceStrings.DsChartItemValueInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         public DoubleDataBinding ValueInfo { get; set; }
 
         [DsCategory(ResourceStrings.MainCategory)]
         [DsDisplayName(ResourceStrings.DsChartItemDsBrush)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(BrushTypeEditor), typeof(BrushTypeEditor))]
         public BrushDataBinding DsBrush { get; set; }
 

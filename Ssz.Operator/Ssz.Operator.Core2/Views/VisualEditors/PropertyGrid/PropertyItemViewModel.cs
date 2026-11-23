@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using Avalonia.Controls;
+using Avalonia.Threading;
 using Ssz.Operator.Core.ViewModels;
 using Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors;
 
@@ -41,10 +42,27 @@ namespace Ssz.Operator.Core.VisualEditors
                 propertyDescriptor.Attributes.OfType<PropertyOrderAttribute>().FirstOrDefault();
             Order = propertyOrderAttribute?.Order ?? Int32.MaxValue;
 
-            IsReadOnly = propertyDescriptor.IsReadOnly ||
+            PropertyType = propertyDescriptor.PropertyType;
+
+            _valuePropertyPath = propertyDescriptor.Attributes.OfType<ValuePropertyPathAttribute>()
+                .FirstOrDefault()?.Path;
+            _isValueEditorEnabledPropertyPath = propertyDescriptor.Attributes
+                .OfType<IsValueEditorEnabledPropertyPathAttribute>().FirstOrDefault()?.Path;
+
+            // A row that edits a property of its value is read-only when that property is, as the WPF
+            // grid had it; whether the property itself has a setter does not matter then.
+            bool isEditedPropertyReadOnly = _valuePropertyPath is null
+                ? propertyDescriptor.IsReadOnly
+                : TypeDescriptor.GetProperties(PropertyType)[_valuePropertyPath]?.IsReadOnly ?? true;
+            IsReadOnly = isEditedPropertyReadOnly ||
                          propertyDescriptor.Attributes.OfType<ReadOnlyInEditorAttribute>().Any();
 
-            PropertyType = propertyDescriptor.PropertyType;
+            // What is shown follows the object, whoever changes it: the rows opened below this one,
+            // an undo, the shape itself.
+            if (owner is INotifyPropertyChanged notifyingOwner)
+                WeakPropertyChangedListener.Subscribe(notifyingOwner, this,
+                    static (item, e) => item.OnOwnerPropertyChanged(e));
+            ObserveObjectValue();
 
             Editor = ResolveEditor();
         }
@@ -96,23 +114,74 @@ namespace Ssz.Operator.Core.VisualEditors
 
         public Type PropertyType { get; }
 
+        /// <summary>
+        ///     What the editor of the row edits: the value of the property, or, when the property names
+        ///     a <see cref="ValuePropertyPathAttribute" />, that property of its value - the constant
+        ///     value of a data binding, for one.
+        /// </summary>
         public object? Value
         {
-            get => GetValueSafe();
+            get
+            {
+                (object? target, PropertyDescriptor? descriptor) = GetEdited();
+                if (target is null || descriptor is null) return null;
+
+                try
+                {
+                    return descriptor.GetValue(target);
+                }
+                catch (Exception)
+                {
+                    return null;
+                }
+            }
             set
             {
                 if (IsReadOnly) return;
 
+                (object? target, PropertyDescriptor? descriptor) = GetEdited();
+                if (target is not null && descriptor is not null)
+                    try
+                    {
+                        descriptor.SetValue(target, value);
+                    }
+                    catch (Exception)
+                    {
+                        // A value the property refuses is simply not taken; the grid shows what is there.
+                    }
+
+                RaiseValueChanged();
+            }
+        }
+
+        /// <summary>
+        ///     The value of the property itself, whatever the editor of the row edits: what the row
+        ///     opens into.
+        /// </summary>
+        public object? ObjectValue => GetValueSafe();
+
+        /// <summary>
+        ///     Whether the editor of the row can be used now. The editor of a data binding cannot while
+        ///     the binding takes its value from the data source; the binding is then edited below the row.
+        /// </summary>
+        public bool IsValueEditorEnabled
+        {
+            get
+            {
+                if (_isValueEditorEnabledPropertyPath is null) return true;
+
+                object? objectValue = GetValueSafe();
+                if (objectValue is null) return true;
+
                 try
                 {
-                    PropertyDescriptor.SetValue(Owner, value);
+                    return TypeDescriptor.GetProperties(objectValue)[_isValueEditorEnabledPropertyPath]
+                        ?.GetValue(objectValue) as bool? ?? true;
                 }
                 catch (Exception)
                 {
-                    // A value the property refuses is simply not taken; the grid shows what is there.
+                    return true;
                 }
-
-                RaiseValueChanged();
             }
         }
 
@@ -124,12 +193,24 @@ namespace Ssz.Operator.Core.VisualEditors
         {
             get
             {
-                object? value = GetValueSafe();
+                (object? target, PropertyDescriptor? descriptor) = GetEdited();
+                if (target is null || descriptor is null) return @"";
+
+                object? value;
+                try
+                {
+                    value = descriptor.GetValue(target);
+                }
+                catch (Exception)
+                {
+                    return @"";
+                }
+
                 if (value is null) return @"";
 
                 try
                 {
-                    return PropertyDescriptor.Converter.ConvertToString(null, CultureInfo.CurrentCulture, value)
+                    return descriptor.Converter.ConvertToString(null, CultureInfo.CurrentCulture, value)
                            ?? value.ToString() ?? @"";
                 }
                 catch (Exception)
@@ -141,16 +222,18 @@ namespace Ssz.Operator.Core.VisualEditors
             {
                 if (IsReadOnly) return;
 
-                try
-                {
-                    object? converted =
-                        PropertyDescriptor.Converter.ConvertFromString(null, CultureInfo.CurrentCulture, value);
-                    PropertyDescriptor.SetValue(Owner, converted);
-                }
-                catch (Exception)
-                {
-                    // Text that does not convert leaves the property as it was.
-                }
+                (object? target, PropertyDescriptor? descriptor) = GetEdited();
+                if (target is not null && descriptor is not null)
+                    try
+                    {
+                        object? converted =
+                            descriptor.Converter.ConvertFromString(null, CultureInfo.CurrentCulture, value);
+                        descriptor.SetValue(target, converted);
+                    }
+                    catch (Exception)
+                    {
+                        // Text that does not convert leaves the property as it was.
+                    }
 
                 RaiseValueChanged();
             }
@@ -263,10 +346,18 @@ namespace Ssz.Operator.Core.VisualEditors
 
         private void RaiseValueChanged()
         {
+            if (!Dispatcher.UIThread.CheckAccess())
+            {
+                Dispatcher.UIThread.Post(RaiseValueChanged);
+                return;
+            }
+
             OnPropertyChanged(nameof(Value));
             OnPropertyChanged(nameof(ValueAsString));
             OnPropertyChanged(nameof(BoolValue));
             OnPropertyChanged(nameof(EnumValue));
+            OnPropertyChanged(nameof(ObjectValue));
+            OnPropertyChanged(nameof(IsValueEditorEnabled));
         }
 
         private object? GetValueSafe()
@@ -280,6 +371,122 @@ namespace Ssz.Operator.Core.VisualEditors
                 return null;
             }
         }
+
+        /// <summary>
+        ///     The object and the property of it the editor of the row edits.
+        /// </summary>
+        private (object? target, PropertyDescriptor? descriptor) GetEdited()
+        {
+            if (_valuePropertyPath is null) return (Owner, PropertyDescriptor);
+
+            object? objectValue = GetValueSafe();
+            if (objectValue is null) return (null, null);
+
+            return (objectValue, TypeDescriptor.GetProperties(objectValue)[_valuePropertyPath]);
+        }
+
+        private void OnOwnerPropertyChanged(PropertyChangedEventArgs e)
+        {
+            if (!String.IsNullOrEmpty(e.PropertyName) && e.PropertyName != PropertyDescriptor.Name) return;
+
+            ObserveObjectValue();
+            RaiseValueChanged();
+        }
+
+        /// <summary>
+        ///     A row whose editor edits a property of the value, or is enabled by one, follows that
+        ///     value too - a data binding whose constant value is typed in the rows opened below.
+        /// </summary>
+        private void ObserveObjectValue()
+        {
+            if (_valuePropertyPath is null && _isValueEditorEnabledPropertyPath is null) return;
+
+            object? objectValue = GetValueSafe();
+            if (ReferenceEquals(objectValue, _observedObjectValue)) return;
+
+            _objectValueSubscription?.Dispose();
+            _objectValueSubscription = null;
+            _observedObjectValue = objectValue;
+
+            if (objectValue is INotifyPropertyChanged notifyingObjectValue)
+                _objectValueSubscription = WeakPropertyChangedListener.Subscribe(notifyingObjectValue, this,
+                    static (item, e) => item.OnObjectValuePropertyChanged(e));
+        }
+
+        /// <remarks>
+        ///     Any change counts: what the row shows is often worked out from other properties - the
+        ///     text of a command from its name and options - which do not announce it themselves.
+        /// </remarks>
+        private void OnObjectValuePropertyChanged(PropertyChangedEventArgs e)
+        {
+            RaiseValueChanged();
+        }
+
+        #endregion
+
+        #region private fields
+
+        private readonly string? _valuePropertyPath;
+        private readonly string? _isValueEditorEnabledPropertyPath;
+        private object? _observedObjectValue;
+        private IDisposable? _objectValueSubscription;
+
+        #endregion
+    }
+
+    /// <summary>
+    ///     Listens to an object for a row of the property grid without keeping the row alive: the
+    ///     objects outlive the properties window, and the rows must not live as long as they do.
+    /// </summary>
+    internal sealed class WeakPropertyChangedListener : IDisposable
+    {
+        #region construction and destruction
+
+        private WeakPropertyChangedListener(INotifyPropertyChanged source, object target,
+            Action<object, PropertyChangedEventArgs> handler)
+        {
+            _source = source;
+            _target = new WeakReference<object>(target);
+            _handler = handler;
+            _source.PropertyChanged += OnPropertyChanged;
+        }
+
+        public void Dispose()
+        {
+            _source.PropertyChanged -= OnPropertyChanged;
+        }
+
+        #endregion
+
+        #region public functions
+
+        /// <param name="handler">Must not hold the target itself; it is handed the target.</param>
+        public static IDisposable Subscribe<T>(INotifyPropertyChanged source, T target,
+            Action<T, PropertyChangedEventArgs> handler)
+            where T : class
+        {
+            return new WeakPropertyChangedListener(source, target, (t, e) => handler((T) t, e));
+        }
+
+        #endregion
+
+        #region private functions
+
+        private void OnPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (_target.TryGetTarget(out object? target))
+                _handler(target, e);
+            else
+                Dispose();
+        }
+
+        #endregion
+
+        #region private fields
+
+        private readonly INotifyPropertyChanged _source;
+        private readonly WeakReference<object> _target;
+        private readonly Action<object, PropertyChangedEventArgs> _handler;
 
         #endregion
     }

@@ -46,8 +46,8 @@ namespace Ssz.Operator.Core
         [DsCategory(ResourceStrings.BasicCategory)]
         [DsDisplayName(ResourceStrings.MenuItemInfoHeaderInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         [DefaultValue(typeof(TextDataBinding), @"")] // For XAML serialization
         public virtual TextDataBinding HeaderInfo
@@ -64,8 +64,8 @@ namespace Ssz.Operator.Core
         [DsCategory(ResourceStrings.BehaviourCategory)]
         [DsDisplayName(ResourceStrings.MenuItemInfoDsCommand)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"DsCommandString")]
-        //[IsValueEditorEnabledPropertyPath(@"IsEmpty")]
+        [ValuePropertyPath(@"DsCommandString")]
+        [IsValueEditorEnabledPropertyPath(@"IsEmpty")]
         [Editor(typeof(TextBlockEditor), typeof(TextBlockEditor))]
         [DefaultValue(typeof(DsCommand), @"")] // For XAML serialization
         public virtual DsCommand DsCommand { get; set; } = null!;
@@ -73,8 +73,8 @@ namespace Ssz.Operator.Core
         [DsCategory(ResourceStrings.BasicCategory)]
         [DsDisplayName(ResourceStrings.MenuItemInfoIsVisibleInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(CheckBoxEditor), typeof(CheckBoxEditor))]
         [DefaultValue(typeof(BooleanDataBinding), "True")] // For XAML serialization
         public BooleanDataBinding IsVisibleInfo

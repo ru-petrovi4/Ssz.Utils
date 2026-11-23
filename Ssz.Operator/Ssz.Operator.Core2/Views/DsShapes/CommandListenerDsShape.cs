@@ -110,8 +110,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.CommandListenerDsShape_CommandToListenDsCommand)]
         [LocalizedDescription(ResourceStrings.CommandListenerDsShape_CommandToListenDsCommandDescription)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"DsCommandString")]
-        //[IsValueEditorEnabledPropertyPath(@"IsEmpty")]
+        [ValuePropertyPath(@"DsCommandString")]
+        [IsValueEditorEnabledPropertyPath(@"IsEmpty")]
         [Editor(typeof(TextBlockEditor), typeof(TextBlockEditor))]
         [PropertyOrder(3)]
         [DefaultValue(typeof(DsCommand), @"")] // For XAML serialization
@@ -125,8 +125,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.CommandListenerDsShape_LoadedDsCommand)]
         [LocalizedDescription(ResourceStrings.CommandListenerDsShape_LoadedDsCommandDescription)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"DsCommandString")]
-        //[IsValueEditorEnabledPropertyPath(@"IsEmpty")]
+        [ValuePropertyPath(@"DsCommandString")]
+        [IsValueEditorEnabledPropertyPath(@"IsEmpty")]
         [Editor(typeof(TextBlockEditor), typeof(TextBlockEditor))]
         [PropertyOrder(4)]
         [DefaultValue(typeof(DsCommand), @"")] // For XAML serialization
@@ -140,8 +140,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.CommandListenerDsShape_EachSecondDsCommand)]
         [LocalizedDescription(ResourceStrings.CommandListenerDsShape_EachSecondDsCommandDescription)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"DsCommandString")]
-        //[IsValueEditorEnabledPropertyPath(@"IsEmpty")]
+        [ValuePropertyPath(@"DsCommandString")]
+        [IsValueEditorEnabledPropertyPath(@"IsEmpty")]
         [Editor(typeof(TextBlockEditor), typeof(TextBlockEditor))]
         [PropertyOrder(5)]
         [DefaultValue(typeof(DsCommand), @"")] // For XAML serialization
@@ -165,8 +165,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.CommandListenerDsShape_UnloadedDsCommand)]
         [LocalizedDescription(ResourceStrings.CommandListenerDsShape_UnloadedDsCommandDescription)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"DsCommandString")]
-        //[IsValueEditorEnabledPropertyPath(@"IsEmpty")]
+        [ValuePropertyPath(@"DsCommandString")]
+        [IsValueEditorEnabledPropertyPath(@"IsEmpty")]
         [Editor(typeof(TextBlockEditor), typeof(TextBlockEditor))]
         [PropertyOrder(7)]
         [DefaultValue(typeof(DsCommand), @"")] // For XAML serialization

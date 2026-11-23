@@ -344,6 +344,10 @@ namespace Ssz.Operator.Core
         {
             DefaultChangeFactory.Instance.OnCollectionChanged(this, "DataBindingItemsCollection",
                 DataBindingItemsCollection, e);
+
+            // Whether the binding is constant follows its items; the property grid enables the
+            // editor of the constant value by it.
+            OnPropertyChanged(nameof(IsConst));
         }
 
         protected object?[] GetDataBindingItemsDefaultValues(IDsContainer? container)

@@ -92,8 +92,8 @@ namespace Ssz.Operator.Core.DsShapes.Trends
         [DsCategory(ResourceStrings.MainCategory)]
         [DsDisplayName(ResourceStrings.DsTrendItem_ValueFormat)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         [PropertyOrder(4)]
         public TextDataBinding ValueFormatInfo { get; set; }
@@ -108,8 +108,8 @@ namespace Ssz.Operator.Core.DsShapes.Trends
         [DsCategory(ResourceStrings.MainCategory)]
         [DsDisplayName(ResourceStrings.ModelTagPropertyInfo_DescriptionInfo)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(TextBoxEditor), typeof(TextBoxEditor))]
         [PropertyOrder(6)]
         public TextDataBinding DescriptionInfo { get; set; }
@@ -118,8 +118,8 @@ namespace Ssz.Operator.Core.DsShapes.Trends
         [DsDisplayName(ResourceStrings.DsTrendItemColor)]
         [PropertyOrder(7)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(SolidBrushTypeEditor), typeof(SolidBrushTypeEditor))]
         public BrushDataBinding DsBrush { get; set; }
 

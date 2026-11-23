@@ -58,8 +58,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.ButtonDsShapeBase_ClickDsCommand)]
         [PropertyOrder(0)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"DsCommandString")]
-        //[IsValueEditorEnabledPropertyPath(@"IsEmpty")]
+        [ValuePropertyPath(@"DsCommandString")]
+        [IsValueEditorEnabledPropertyPath(@"IsEmpty")]
         [Editor(typeof(TextBlockEditor), typeof(TextBlockEditor))]
         [DefaultValue(typeof(DsCommand), @"")] // For XAML serialization
         public DsCommand ClickDsCommand
@@ -72,8 +72,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.ButtonDsShapeBase_DoubleClickDsCommand)]
         [PropertyOrder(1)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"DsCommandString")]
-        //[IsValueEditorEnabledPropertyPath(@"IsEmpty")]
+        [ValuePropertyPath(@"DsCommandString")]
+        [IsValueEditorEnabledPropertyPath(@"IsEmpty")]
         [Editor(typeof(TextBlockEditor), typeof(TextBlockEditor))]
         [DefaultValue(typeof(DsCommand), @"")] // For XAML serialization
         public DsCommand DoubleClickDsCommand
@@ -86,8 +86,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.ButtonDsShapeBase_RightClickDsCommand)]
         [PropertyOrder(2)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"DsCommandString")]
-        //[IsValueEditorEnabledPropertyPath(@"IsEmpty")]
+        [ValuePropertyPath(@"DsCommandString")]
+        [IsValueEditorEnabledPropertyPath(@"IsEmpty")]
         [Editor(typeof(TextBlockEditor), typeof(TextBlockEditor))]
         [DefaultValue(typeof(DsCommand), @"")] // For XAML serialization
         public DsCommand RightClickDsCommand
@@ -100,8 +100,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.ButtonDsShapeBase_HoldDsCommand)]
         [PropertyOrder(3)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"DsCommandString")]
-        //[IsValueEditorEnabledPropertyPath(@"IsEmpty")]
+        [ValuePropertyPath(@"DsCommandString")]
+        [IsValueEditorEnabledPropertyPath(@"IsEmpty")]
         [Editor(typeof(TextBlockEditor), typeof(TextBlockEditor))]
         [DefaultValue(typeof(DsCommand), @"")] // For XAML serialization
         public DsCommand HoldDsCommand
@@ -134,8 +134,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.ButtonDsShapeBase_MouseEnterDsCommand)]
         [PropertyOrder(6)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"DsCommandString")]
-        //[IsValueEditorEnabledPropertyPath(@"IsEmpty")]
+        [ValuePropertyPath(@"DsCommandString")]
+        [IsValueEditorEnabledPropertyPath(@"IsEmpty")]
         [Editor(typeof(TextBlockEditor), typeof(TextBlockEditor))]
         [DefaultValue(typeof(DsCommand), @"")] // For XAML serialization
         public DsCommand PointerEnteredDsCommand
@@ -148,8 +148,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.ButtonDsShapeBase_MouseLeaveDsCommand)]
         [PropertyOrder(7)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"DsCommandString")]
-        //[IsValueEditorEnabledPropertyPath(@"IsEmpty")]
+        [ValuePropertyPath(@"DsCommandString")]
+        [IsValueEditorEnabledPropertyPath(@"IsEmpty")]
         [Editor(typeof(TextBlockEditor), typeof(TextBlockEditor))]
         [DefaultValue(typeof(DsCommand), @"")] // For XAML serialization
         public DsCommand PointerExitedDsCommand
@@ -162,8 +162,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.ButtonDsShapeBase_IsDefaultInfo)]
         [LocalizedDescription(ResourceStrings.ButtonDsShapeBase_IsDefaultInfoDescription)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(CheckBoxEditor), typeof(CheckBoxEditor))]
         [PropertyOrder(6)]
         [DefaultValue(typeof(BooleanDataBinding), @"False")] // For XAML serialization
@@ -177,8 +177,8 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.ButtonDsShapeBase_IsCancelInfo)]
         [LocalizedDescription(ResourceStrings.ButtonDsShapeBase_IsCancelInfoDescription)]
         [ExpandableObject]
-        //[ValuePropertyPath(@"ConstValue")]
-        //[IsValueEditorEnabledPropertyPath(@"IsConst")]
+        [ValuePropertyPath(@"ConstValue")]
+        [IsValueEditorEnabledPropertyPath(@"IsConst")]
         [Editor(typeof(CheckBoxEditor), typeof(CheckBoxEditor))]
         [PropertyOrder(7)]
         [DefaultValue(typeof(BooleanDataBinding), @"False")] // For XAML serialization
