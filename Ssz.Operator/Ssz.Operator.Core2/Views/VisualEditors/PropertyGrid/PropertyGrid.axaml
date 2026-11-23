@@ -7,6 +7,46 @@
              x:Class="Ssz.Operator.Core.VisualEditors.PropertyGrid"
              x:DataType="editors:PropertyGrid"
              x:Name="Root">
+  <UserControl.Resources>
+    <!-- One row: the name of the property and its editor. A property with no name of its own (the
+         list of the addons, for one) gives the whole row to its editor. -->
+    <DataTemplate x:Key="PropertyItemTemplate" DataType="editors:PropertyItemViewModel">
+      <Panel>
+        <!-- A property that has properties of its own opens into them, which is how
+             the bindings and the converters of a shape are reached. -->
+        <Expander IsVisible="{Binding IsExpandable}" Margin="0,1"
+                  HorizontalAlignment="Stretch" Padding="0">
+          <Expander.Header>
+            <Grid ColumnDefinitions="*,6,3*" ToolTip.Tip="{Binding Description}">
+              <TextBlock Grid.Column="0" VerticalAlignment="Center"
+                         TextTrimming="CharacterEllipsis"
+                         IsVisible="{Binding HasDisplayName}"
+                         Text="{Binding DisplayName}" />
+              <editors:PropertyValueEditor Grid.Column="{Binding EditorColumn}"
+                                           Grid.ColumnSpan="{Binding EditorColumnSpan}" />
+            </Grid>
+          </Expander.Header>
+
+          <!-- As in the WPF grid, the properties of the value follow one another without
+               categories of their own. -->
+          <editors:PropertyGrid ShowTitle="False" IsCategorized="False" Margin="12,0,0,0"
+                                SelectedObject="{Binding Value}" />
+        </Expander>
+
+        <Grid IsVisible="{Binding !IsExpandable}"
+              ColumnDefinitions="*,6,3*" Margin="0,1"
+              ToolTip.Tip="{Binding Description}">
+          <TextBlock Grid.Column="0" VerticalAlignment="Center"
+                     TextTrimming="CharacterEllipsis"
+                     IsVisible="{Binding HasDisplayName}"
+                     Text="{Binding DisplayName}" />
+          <editors:PropertyValueEditor Grid.Column="{Binding EditorColumn}"
+                                       Grid.ColumnSpan="{Binding EditorColumnSpan}" />
+        </Grid>
+      </Panel>
+    </DataTemplate>
+  </UserControl.Resources>
+
   <Grid RowDefinitions="Auto,*">
 
     <!-- What object is being edited. -->
@@ -18,51 +58,27 @@
     </Border>
 
     <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
-      <ItemsControl ItemsSource="{Binding #Root.Categories}">
-        <ItemsControl.ItemTemplate>
-          <DataTemplate DataType="editors:PropertyCategoryViewModel">
-            <Expander IsExpanded="True" HorizontalAlignment="Stretch" Margin="0,0,0,2">
-              <Expander.Header>
-                <TextBlock FontWeight="SemiBold" Text="{Binding Header}" />
-              </Expander.Header>
+      <Panel>
+        <ItemsControl IsVisible="{Binding #Root.IsCategorized}"
+                      ItemsSource="{Binding #Root.Categories}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="editors:PropertyCategoryViewModel">
+              <Expander IsExpanded="True" HorizontalAlignment="Stretch" Margin="0,0,0,2">
+                <Expander.Header>
+                  <TextBlock FontWeight="SemiBold" Text="{Binding Header}" />
+                </Expander.Header>
 
-              <ItemsControl ItemsSource="{Binding Items}">
-                <ItemsControl.ItemTemplate>
-                  <DataTemplate DataType="editors:PropertyItemViewModel">
-                    <Panel>
-                      <!-- A property that has properties of its own opens into them, which is how
-                           the bindings and the converters of a shape are reached. -->
-                      <Expander IsVisible="{Binding IsExpandable}" Margin="0,1"
-                                HorizontalAlignment="Stretch" Padding="0">
-                        <Expander.Header>
-                          <Grid ColumnDefinitions="*,6,3*" ToolTip.Tip="{Binding Description}">
-                            <TextBlock Grid.Column="0" VerticalAlignment="Center"
-                                       TextTrimming="CharacterEllipsis"
-                                       Text="{Binding DisplayName}" />
-                            <editors:PropertyValueEditor Grid.Column="2" />
-                          </Grid>
-                        </Expander.Header>
+                <ItemsControl ItemsSource="{Binding Items}"
+                              ItemTemplate="{StaticResource PropertyItemTemplate}" />
+              </Expander>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
 
-                        <editors:PropertyGrid ShowTitle="False" Margin="12,0,0,0"
-                                              SelectedObject="{Binding Value}" />
-                      </Expander>
-
-                      <Grid IsVisible="{Binding !IsExpandable}"
-                            ColumnDefinitions="*,6,3*" Margin="0,1"
-                            ToolTip.Tip="{Binding Description}">
-                        <TextBlock Grid.Column="0" VerticalAlignment="Center"
-                                   TextTrimming="CharacterEllipsis"
-                                   Text="{Binding DisplayName}" />
-                        <editors:PropertyValueEditor Grid.Column="2" />
-                      </Grid>
-                    </Panel>
-                  </DataTemplate>
-                </ItemsControl.ItemTemplate>
-              </ItemsControl>
-            </Expander>
-          </DataTemplate>
-        </ItemsControl.ItemTemplate>
-      </ItemsControl>
+        <ItemsControl IsVisible="{Binding !#Root.IsCategorized}"
+                      ItemsSource="{Binding #Root.Items}"
+                      ItemTemplate="{StaticResource PropertyItemTemplate}" />
+      </Panel>
     </ScrollViewer>
   </Grid>
 

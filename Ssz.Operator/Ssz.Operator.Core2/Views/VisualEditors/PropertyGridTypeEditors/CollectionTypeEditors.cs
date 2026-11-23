@@ -20,7 +20,8 @@ using Res = Ssz.Operator.Core.Properties.Resources;
 namespace Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors
 {
     /// <summary>
-    ///     The addons a project asks for: what they are called, and the way to change the list.
+    ///     The addons a project asks for, as the WPF editor showed them: one row per addon, which opens
+    ///     into the properties of that addon, and the way to change the list.
     /// </summary>
     public class AddonsCollectionTypeEditor : UserControl, ITypeEditor, IPropertyGridItem
     {
@@ -28,20 +29,10 @@ namespace Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors
 
         public AddonsCollectionTypeEditor()
         {
-            _mainDataGrid = new DataGrid
+            _addonsItemsControl = new ItemsControl
             {
-                AutoGenerateColumns = false,
-                HeadersVisibility = DataGridHeadersVisibility.Row,
-                CanUserResizeColumns = true,
-                CanUserSortColumns = false,
-                IsReadOnly = true,
-                MaxHeight = 200
+                ItemTemplate = new FuncDataTemplate<AddonBase>((addon, _) => NewAddonRow(addon))
             };
-            _mainDataGrid.Columns.Add(new DataGridTextColumn
-            {
-                Binding = new Binding(nameof(AddonBase.Name)),
-                Width = new DataGridLength(1, DataGridLengthUnitType.Star)
-            });
 
             var button = new Button
             {
@@ -53,12 +44,11 @@ namespace Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors
             };
             button.Click += AddRemoveAddonsButtonOnClick;
 
-            var grid = new Grid { RowDefinitions = new RowDefinitions(@"*,Auto") };
-            grid.Children.Add(_mainDataGrid);
-            Grid.SetRow(button, 1);
-            grid.Children.Add(button);
+            var stackPanel = new StackPanel();
+            stackPanel.Children.Add(_addonsItemsControl);
+            stackPanel.Children.Add(button);
 
-            Content = grid;
+            Content = stackPanel;
         }
 
         #endregion
@@ -70,8 +60,7 @@ namespace Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors
             DataContext = propertyItem;
 
             _addonCollection = propertyItem.Value as ObservableCollection<AddonBase>;
-            if (_addonCollection is not null)
-                _mainDataGrid.ItemsSource = _addonCollection.OrderBy(a => a.Name).ToArray();
+            RefreshAddons();
 
             return this;
         }
@@ -84,12 +73,43 @@ namespace Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors
 
         public void EndEditInPropertyGrid()
         {
-            _mainDataGrid.ItemsSource = null;
+            _addonsItemsControl.ItemsSource = null;
         }
 
         #endregion
 
         #region private functions
+
+        /// <summary>
+        ///     The row of one addon: its name, opening into its properties. The properties are built
+        ///     only once the row is opened.
+        /// </summary>
+        private static Control NewAddonRow(AddonBase? addon)
+        {
+            var expander = new Expander
+            {
+                Header = addon?.Name,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                Margin = new Thickness(0, 1),
+                Padding = new Thickness(0)
+            };
+            expander.PropertyChanged += (_, e) =>
+            {
+                if (e.Property == Expander.IsExpandedProperty && expander.IsExpanded && expander.Content is null)
+                    expander.Content = new PropertyGrid
+                    {
+                        ShowTitle = false,
+                        Margin = new Thickness(12, 0, 0, 0),
+                        SelectedObject = addon
+                    };
+            };
+            return expander;
+        }
+
+        private void RefreshAddons()
+        {
+            _addonsItemsControl.ItemsSource = _addonCollection?.OrderBy(a => a.Name).ToArray();
+        }
 
         private async void AddRemoveAddonsButtonOnClick(object? sender, RoutedEventArgs e)
         {
@@ -102,15 +122,14 @@ namespace Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors
             };
             await dialog.ShowDialog(ownerWindow);
 
-            if (_addonCollection is not null)
-                _mainDataGrid.ItemsSource = _addonCollection.OrderBy(a => a.Name).ToArray();
+            RefreshAddons();
         }
 
         #endregion
 
         #region private fields
 
-        private readonly DataGrid _mainDataGrid;
+        private readonly ItemsControl _addonsItemsControl;
         private ObservableCollection<AddonBase>? _addonCollection;
 
         #endregion

@@ -59,6 +59,16 @@ namespace Ssz.Operator.Core.VisualEditors
 
         public string DisplayName { get; }
 
+        /// <summary>
+        ///     Whether the row has a name to show. One without (the list of the addons, named " " as
+        ///     in WPF) gives the whole width of the row to its editor.
+        /// </summary>
+        public bool HasDisplayName => !String.IsNullOrWhiteSpace(DisplayName);
+
+        public int EditorColumn => HasDisplayName ? 2 : 0;
+
+        public int EditorColumnSpan => HasDisplayName ? 1 : 3;
+
         public string? Description { get; }
 
         public string Category { get; }

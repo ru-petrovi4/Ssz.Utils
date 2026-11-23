@@ -401,8 +401,10 @@ namespace Ssz.Operator.Core
         public string? DsProjectFileFullName { get; private set; }
 
         /// <summary>
-        ///     Always process first 
+        ///     Always process first.
+        ///     Where the project files are read from in the browser; not a property the author edits.
         /// </summary>
+        [Browsable(false)]
         public IFileProvider? FileProvider { get; private set; }
 
         /// <summary>
@@ -1161,30 +1163,43 @@ namespace Ssz.Operator.Core
 
         #region private functions
 
+        /// <summary>
+        ///     When the application was built: the latest write time of the assemblies loaded from the
+        ///     application directory, as in the WPF version. An application published as a single file
+        ///     has no assembly files, so the time of the executable itself is taken then.
+        /// </summary>
         private static DateTime GetExeBuildDateTimeUtc()
         {
-            var exeDirectory = AppContext.BaseDirectory;
+            var exeDirectory = Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory);
             var result = DateTime.MinValue;
             foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
                 try
                 {
-                    // TODO
-                    //var assemblyFileFullName = AddonsManager.GetAssemblyFileInfo(assembly)?.FullName;
-                    //if (assemblyFileFullName is not null)
-                    //{
-                    //    var assemblyDirectory = Path.GetDirectoryName(assemblyFileFullName);
-                    //    if (!StringHelper.CompareIgnoreCase(assemblyDirectory, exeDirectory))
-                    //        continue;
-                    //    var creationTime = File.GetLastWriteTime(assemblyFileFullName);
-                    //    if (creationTime > result) result = creationTime;
-                    //}
+                    if (assembly.IsDynamic) continue;
+                    string assemblyFileFullName = assembly.Location;
+                    if (String.IsNullOrEmpty(assemblyFileFullName)) continue;
+                    if (!FileSystemHelper.Compare(Path.GetDirectoryName(assemblyFileFullName), exeDirectory))
+                        continue;
+                    DateTime writeTimeUtc = File.GetLastWriteTimeUtc(assemblyFileFullName);
+                    if (writeTimeUtc > result) result = writeTimeUtc;
                 }
                 catch (Exception)
                 {
                 }
 
-            return result.ToUniversalTime();
-        }        
+            if (result == DateTime.MinValue)
+                try
+                {
+                    string? processPath = Environment.ProcessPath;
+                    if (!String.IsNullOrEmpty(processPath) && File.Exists(processPath))
+                        result = File.GetLastWriteTimeUtc(processPath);
+                }
+                catch (Exception)
+                {
+                }
+
+            return DateTime.SpecifyKind(result, DateTimeKind.Utc);
+        }
 
         private async Task InitializeAsync(
             string dsProjectFileFullName, 

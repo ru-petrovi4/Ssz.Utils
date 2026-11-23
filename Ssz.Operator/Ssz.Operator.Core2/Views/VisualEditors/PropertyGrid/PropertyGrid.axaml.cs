@@ -69,10 +69,28 @@ namespace Ssz.Operator.Core.VisualEditors
             set => SetValue(ShowTitleProperty, value);
         }
 
+        public static readonly StyledProperty<bool> IsCategorizedProperty =
+            AvaloniaProperty.Register<PropertyGrid, bool>(nameof(IsCategorized), true);
+
+        /// <summary>
+        ///     Whether the rows are grouped under the headers of their categories. The grid of a value
+        ///     opened inside a row is not: as in the WPF grid, its rows simply follow one another.
+        /// </summary>
+        public bool IsCategorized
+        {
+            get => GetValue(IsCategorizedProperty);
+            set => SetValue(IsCategorizedProperty, value);
+        }
+
         /// <summary>
         ///     The categories shown, each with the rows that belong to it.
         /// </summary>
         public AvaloniaList<PropertyCategoryViewModel> Categories { get; } = new();
+
+        /// <summary>
+        ///     All the rows, in the order of their categories, for the grid that shows no categories.
+        /// </summary>
+        public AvaloniaList<PropertyItemViewModel> Items { get; } = new();
 
         /// <summary>
         ///     Takes what is half typed in the focused editor and puts it into the property, which is
@@ -128,6 +146,7 @@ namespace Ssz.Operator.Core.VisualEditors
         private void Rebuild()
         {
             Categories.Clear();
+            Items.Clear();
 
             object? selectedObject = SelectedObject;
             if (selectedObject is null) return;
@@ -164,6 +183,7 @@ namespace Ssz.Operator.Core.VisualEditors
                 }
 
                 Categories.Add(category);
+                Items.AddRange(category.Items);
             }
         }
 

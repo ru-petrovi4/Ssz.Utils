@@ -45,7 +45,7 @@ namespace Ssz.Operator.Core.Addons
 
         [DsCategory(ResourceStrings.SystemCategory)]
         [DsDisplayName(ResourceStrings.AddonBaseDllFileFullName)]
-        //[ReadOnlyInEditor]
+        [ReadOnlyInEditor]
         [PropertyOrder(4)]
         public string DllFileFullName { get; set; } = @"";
 
