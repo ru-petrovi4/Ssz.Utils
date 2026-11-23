@@ -155,7 +155,7 @@ namespace Ssz.Operator.Core.DsShapes
         [DsDisplayName(ResourceStrings.CommandListenerDsShape_ConditionalDsCommandsCollection)]
         [LocalizedDescription(ResourceStrings.CommandListenerDsShape_ConditionalDsCommandsCollectionDescription)]
         [Editor(typeof(MiscTypeCloneableObjectsCollectionTypeEditor), typeof(MiscTypeCloneableObjectsCollectionTypeEditor))]
-        //[NewItemTypes(typeof(DsCommand))]
+        [NewItemTypes(typeof(DsCommand))]
         [PropertyOrder(6)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
         // For XAML serialization of collections

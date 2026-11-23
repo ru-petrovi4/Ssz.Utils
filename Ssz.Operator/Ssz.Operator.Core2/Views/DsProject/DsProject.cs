@@ -383,7 +383,7 @@ namespace Ssz.Operator.Core
         [DsDisplayName(ResourceStrings.DsProject_ConditionalDsCommandsCollection)]
         [LocalizedDescription(ResourceStrings.DsProject_ConditionalDsCommandsCollection_Description)]
         [Editor(typeof(MiscTypeCloneableObjectsCollectionTypeEditor), typeof(MiscTypeCloneableObjectsCollectionTypeEditor))]
-        //[NewItemTypes(typeof(DsCommand))]
+        [NewItemTypes(typeof(DsCommand))]
         [PropertyOrder(1)]
         public ObservableCollection<DsCommand> ConditionalDsCommandsCollection { get; } = new();
 
@@ -391,7 +391,7 @@ namespace Ssz.Operator.Core
         [DsDisplayName(ResourceStrings.DsProject_PlayWindowClassOptionsCollection)]
         [LocalizedDescription(ResourceStrings.DsProject_PlayWindowClassOptionsCollection_Description)]
         [Editor(typeof(MiscTypeCloneableObjectsCollectionTypeEditor), typeof(MiscTypeCloneableObjectsCollectionTypeEditor))]
-        //[NewItemTypes(typeof(PlayWindowClassOptions))]
+        [NewItemTypes(typeof(PlayWindowClassOptions))]
         [PropertyOrder(2)]
         public ObservableCollection<PlayWindowClassOptions> PlayWindowClassOptionsCollection { get; } = new();
 

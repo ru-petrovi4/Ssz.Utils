@@ -1,3 +1,4 @@
+using Ssz.Operator.Core.VisualEditors;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -27,7 +28,7 @@ namespace Ssz.Operator.Core.Commands.DsCommandOptions
         [DsCategory(ResourceStrings.BehaviourCategory)]
         [DsDisplayName(ResourceStrings.CommandsListDsCommandOptionsDsCommandsList)]
         [Editor(typeof(MiscTypeCloneableObjectsCollectionTypeEditor), typeof(MiscTypeCloneableObjectsCollectionTypeEditor))]
-        //[NewItemTypes(typeof(DsCommand))]
+        [NewItemTypes(typeof(DsCommand))]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         // For XAML serialization of collections
         public List<DsCommand> DsCommandsList { get; private set; } = new();

@@ -581,7 +581,25 @@ namespace Ssz.Operator.Core.Properties {
                 return ResourceManager.GetString("CancelButtonText", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Add.
+        /// </summary>
+        public static string CollectionEditorAddButtonText {
+            get {
+                return ResourceManager.GetString("CollectionEditorAddButtonText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Remove.
+        /// </summary>
+        public static string CollectionEditorRemoveButtonText {
+            get {
+                return ResourceManager.GetString("CollectionEditorRemoveButtonText", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Cannot create dsShape view.
         /// </summary>

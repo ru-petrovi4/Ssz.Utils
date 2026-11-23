@@ -288,7 +288,7 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.DataCategory)]
         [DsDisplayName(ResourceStrings.MultiChartDsShape_MultiDsChartItemsCollection)]
         [Editor(typeof(MiscTypeCloneableObjectsCollectionTypeEditor), typeof(MiscTypeCloneableObjectsCollectionTypeEditor))]
-        //[NewItemTypes(typeof(MultiDsChartItem))]
+        [NewItemTypes(typeof(MultiDsChartItem))]
         [PropertyOrder(14)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
         // For XAML serialization of collections

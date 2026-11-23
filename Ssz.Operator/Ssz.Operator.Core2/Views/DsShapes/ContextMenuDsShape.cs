@@ -1,3 +1,4 @@
+using Ssz.Operator.Core.VisualEditors;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -70,7 +71,7 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.MainCategory)]
         [DsDisplayName(ResourceStrings.ContextMenuDsShapeMenuItemInfosCollection)]
         [Editor(typeof(MiscTypeCloneableObjectsCollectionTypeEditor), typeof(MiscTypeCloneableObjectsCollectionTypeEditor))]
-        //[NewItemTypes(typeof(MenuItemInfo), typeof(SeparatorMenuItemInfo))]
+        [NewItemTypes(typeof(MenuItemInfo), typeof(SeparatorMenuItemInfo))]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] // For XAML serialization
         public ObservableCollection<ICloneable> MenuItemInfosCollection { get; } = new();
 

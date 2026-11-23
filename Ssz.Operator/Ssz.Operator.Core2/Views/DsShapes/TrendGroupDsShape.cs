@@ -57,7 +57,7 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.MainCategory)]
         [DsDisplayName(ResourceStrings.TrendGroupDsShapeDsTrendItemsCollection)]
         [Editor(typeof(MiscTypeCloneableObjectsCollectionTypeEditor), typeof(MiscTypeCloneableObjectsCollectionTypeEditor))]
-        //[NewItemTypes(typeof(DsTrendItem))]
+        [NewItemTypes(typeof(DsTrendItem))]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
         // For XAML serialization of collections
         public ObservableCollection<DsTrendItem> DsTrendItemsCollection { get; } = new();

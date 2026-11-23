@@ -15,6 +15,7 @@ using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Ssz.Operator.Core.Addons;
 using Ssz.Operator.Core.VisualEditors.Windows;
+using Ssz.Utils.MonitoredUndo;
 using Res = Ssz.Operator.Core.Properties.Resources;
 
 namespace Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors
@@ -368,29 +369,82 @@ namespace Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors
     }
 
     /// <summary>
-    ///     A collection of objects that need not all be of one kind; each is edited on its own.
+    ///     A collection of objects that need not all be of one kind, edited in the collection dialog:
+    ///     items are added, removed, put in order and edited there, and the collection takes them on OK.
+    ///     <para>
+    ///         Ported from the WPF editor, which opened the collection dialog of the Xceed toolkit. The
+    ///         collection is changed in place, as there, so a property that only has a getter - which
+    ///         is how the collections are declared - can still be edited.
+    ///     </para>
     /// </summary>
     public class MiscTypeCloneableObjectsCollectionTypeEditor : DialogTypeEditorBase
     {
+        #region public functions
+
+        public override Control ResolveEditor(PropertyItemViewModel propertyItem)
+        {
+            base.ResolveEditor(propertyItem);
+
+            // The collection itself is changed, not the property, so the property having no setter
+            // does not make it read-only; only an explicit ReadOnlyInEditor does.
+            ClearValue(IsEnabledProperty);
+            IsEnabled = !propertyItem.PropertyDescriptor.Attributes.OfType<ReadOnlyInEditorAttribute>().Any();
+
+            return this;
+        }
+
+        #endregion
+
         #region protected functions
 
         protected override async Task OnButtonClickAsync()
         {
             if (PropertyItem.Value is not IList originalCollection) return;
 
-            // The WPF editor opened the toolkit's collection dialog here. There is none in Avalonia,
-            // so the items are edited one after another, which is what that dialog amounted to.
-            foreach (ICloneable item in originalCollection.OfType<ICloneable>().ToArray())
-            {
-                ICloneable? edited =
-                    await CloneableObjectPropertiesDialog.ShowDialogAsync(OwnerWindow, item);
-                if (edited is null) continue;
+            var dialog = new MiscTypeCloneableObjectsCollectionEditorDialog(
+                originalCollection.OfType<ICloneable>(), GetNewItemTypes(PropertyItem));
 
-                var index = originalCollection.IndexOf(item);
-                if (index >= 0) originalCollection[index] = edited;
-            }
+            if (!await ShowDialogAsync(dialog)) return;
+
+            IReadOnlyList<ICloneable> items = dialog.Items;
+            if (items.Count == originalCollection.Count &&
+                items.Select((item, i) => item.Equals(originalCollection[i])).All(equal => equal))
+                return;
+
+            UndoService.Current.BeginChangeSetBatch(@"Cloneable Objects", true);
+
+            for (var i = originalCollection.Count - 1; i >= 0; i--) originalCollection.RemoveAt(i);
+            foreach (ICloneable item in items) originalCollection.Add(item);
+
+            UndoService.Current.EndChangeSetBatch();
 
             PropertyItem.NotifyValueChanged();
+        }
+
+        #endregion
+
+        #region private functions
+
+        /// <summary>
+        ///     The kinds of item that can be added: those the property names, or else the element type
+        ///     of the collection when items of it can be made.
+        /// </summary>
+        private static IReadOnlyList<Type> GetNewItemTypes(PropertyItemViewModel propertyItem)
+        {
+            NewItemTypesAttribute? attribute =
+                propertyItem.PropertyDescriptor.Attributes.OfType<NewItemTypesAttribute>().FirstOrDefault();
+            if (attribute is not null) return attribute.Types;
+
+            Type? elementType = propertyItem.PropertyType.GetInterfaces()
+                .Append(propertyItem.PropertyType)
+                .Where(t => t.IsGenericType && t.GetGenericTypeDefinition() == typeof(IList<>))
+                .Select(t => t.GetGenericArguments()[0])
+                .FirstOrDefault();
+            if (elementType is null || elementType.IsAbstract || elementType.IsInterface ||
+                elementType.GetConstructor(Type.EmptyTypes) is null)
+                return Array.Empty<Type>();
+
+            return new[] { elementType };
         }
 
         #endregion

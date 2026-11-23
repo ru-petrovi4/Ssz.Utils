@@ -352,6 +352,12 @@
   <data name="CancelButtonText" xml:space="preserve">
     <value>Cancel</value>
   </data>
+  <data name="CollectionEditorAddButtonText" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="CollectionEditorRemoveButtonText" xml:space="preserve">
+    <value>Remove</value>
+  </data>
   <data name="CannotCreateDsShapeView" xml:space="preserve">
     <value>Cannot create dsShape view</value>
   </data>

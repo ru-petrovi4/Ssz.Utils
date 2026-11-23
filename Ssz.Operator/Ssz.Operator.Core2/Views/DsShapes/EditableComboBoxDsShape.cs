@@ -98,7 +98,7 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.MainCategory)]
         [DsDisplayName(ResourceStrings.ComboBoxDsShapeMenuItemInfosCollection)]
         [Editor(typeof(MiscTypeCloneableObjectsCollectionTypeEditor), typeof(MiscTypeCloneableObjectsCollectionTypeEditor))]
-        //[NewItemTypes(typeof(SimpleMenuItemInfo), typeof(SeparatorMenuItemInfo))]
+        [NewItemTypes(typeof(SimpleMenuItemInfo), typeof(SeparatorMenuItemInfo))]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] // For XAML serialization
         public ObservableCollection<ICloneable> MenuItemInfosCollection { get; } = new();
 

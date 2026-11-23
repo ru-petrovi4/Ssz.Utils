@@ -1,4 +1,5 @@
 ﻿using Ssz.Operator.Core;
+using Ssz.Operator.Core.VisualEditors;
 using Ssz.Operator.Core.CustomAttributes;
 using Ssz.Operator.Core.DsShapes;
 using Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors;
@@ -56,7 +57,7 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.MainCategory),
          DsDisplayName(ResourceStrings.TabDsShape_TabItemInfosCollection)]
         [Editor(typeof(MiscTypeCloneableObjectsCollectionTypeEditor), typeof(MiscTypeCloneableObjectsCollectionTypeEditor))]
-        //[NewItemTypes(typeof(TabItemInfo))]
+        [NewItemTypes(typeof(TabItemInfo))]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] // For XAML serialization
         public ObservableCollection<ICloneable> TabItemInfosCollection
         {

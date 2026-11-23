@@ -19,6 +19,21 @@ namespace Ssz.Operator.Core.VisualEditors
     }
 
     /// <summary>
+    ///     The kinds of item the collection editor offers to add to a collection property. Without it
+    ///     the editor adds items of the element type of the collection.
+    /// </summary>
+    [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field)]
+    public class NewItemTypesAttribute : Attribute
+    {
+        public NewItemTypesAttribute(params Type[] types)
+        {
+            Types = types;
+        }
+
+        public Type[] Types { get; }
+    }
+
+    /// <summary>
     ///     The order of a property inside its category. Properties without one follow those with one,
     ///     in the order their names give.
     /// </summary>
