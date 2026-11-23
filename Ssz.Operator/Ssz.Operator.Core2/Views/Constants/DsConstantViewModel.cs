@@ -33,7 +33,10 @@ namespace Ssz.Operator.Core.Constants
             get => DsConstant.Name;
             set
             {
-                value = "%(" + value.Replace("%(", "").Replace(")", "") + ")";
+                // A name left blank stays blank, so that the row is not written as a constant
+                // called "%()".
+                var bareName = (value ?? "").Replace("%(", "").Replace(")", "").Trim();
+                value = bareName == "" ? "" : "%(" + bareName + ")";
                 if (DsConstant.Name == value) return;
                 DsConstant.Name = value;
                 OnPropertyChangedAuto();
@@ -102,8 +105,16 @@ namespace Ssz.Operator.Core.Constants
         public ConstantValueViewModel[]? ValuesItemsSource
         {
             get => _valuesItemsSource;
-            set => SetValue(ref _valuesItemsSource, value);
+            set
+            {
+                if (SetValue(ref _valuesItemsSource, value)) OnPropertyChanged(nameof(HasValues));
+            }
         }
+
+        /// <summary>
+        ///     Whether the type of the constant has a list of known values to pick from.
+        /// </summary>
+        public bool HasValues => _valuesItemsSource is { Length: > 0 };
 
         public DsConstant DsConstant { get; }
 

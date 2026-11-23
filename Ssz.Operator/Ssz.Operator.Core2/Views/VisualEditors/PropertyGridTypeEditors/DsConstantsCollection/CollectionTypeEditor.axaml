@@ -4,13 +4,17 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:res="using:Ssz.Operator.Core.Properties"
              xmlns:constants="using:Ssz.Operator.Core.Constants"
+             xmlns:local="using:Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors.DsConstantsCollection"
              mc:Ignorable="d"
              x:Class="Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors.DsConstantsCollection.CollectionTypeEditor">
   <Grid RowDefinitions="*,Auto">
+    <!-- A cell is edited the way it was in WPF: by typing into it, by F2, or by clicking it once it is
+         the current one. -->
     <DataGrid Grid.Row="0" Name="MainDataGrid" MaxHeight="240"
               x:DataType="constants:DsConstantViewModel"
               AutoGenerateColumns="False" HeadersVisibility="Column"
-              CanUserResizeColumns="True" CanUserSortColumns="False">
+              GridLinesVisibility="All" SelectionMode="Single"
+              CanUserResizeColumns="True" CanUserSortColumns="False" CanUserReorderColumns="False">
       <DataGrid.ContextMenu>
         <ContextMenu>
           <MenuItem Header="{x:Static res:Resources.Copy}" Click="CopyMenuItemOnClick" />
@@ -19,9 +23,11 @@
         </ContextMenu>
       </DataGrid.ContextMenu>
       <DataGrid.Columns>
-        <DataGridTextColumn Header="Name" Width="100" IsReadOnly="True" Binding="{Binding Name}" />
-        <!-- The value is the only thing the author changes here; a constant with a set of allowed
-             values offers them in a list. -->
+        <!-- What constants there are is the author's to say only where they may add and remove
+             them; elsewhere only the values are. -->
+        <DataGridTextColumn Header="Name" Width="100" IsReadOnly="True"
+                            Binding="{Binding Name}" />
+        <!-- A constant whose type has a list of known values offers them as well. -->
         <DataGridTemplateColumn Header="Value" Width="250">
           <DataGridTemplateColumn.CellTemplate>
             <DataTemplate DataType="constants:DsConstantViewModel">
@@ -33,28 +39,25 @@
           </DataGridTemplateColumn.CellTemplate>
           <DataGridTemplateColumn.CellEditingTemplate>
             <DataTemplate DataType="constants:DsConstantViewModel">
-              <Panel>
-                <ComboBox HorizontalAlignment="Stretch"
-                          IsVisible="{Binding ValuesItemsSource, Converter={x:Static ObjectConverters.IsNotNull}}"
-                          ItemsSource="{Binding ValuesItemsSource}"
-                          SelectedValueBinding="{Binding Value}"
-                          SelectedValue="{Binding Value, Mode=TwoWay}" />
-                <TextBox IsVisible="{Binding ValuesItemsSource, Converter={x:Static ObjectConverters.IsNull}}"
-                         Text="{Binding Value, Mode=TwoWay}" />
-              </Panel>
+              <local:ValueCellEditingControl />
             </DataTemplate>
           </DataGridTemplateColumn.CellEditingTemplate>
         </DataGridTemplateColumn>
-        <DataGridTextColumn Header="Type" Width="100" IsReadOnly="True" Binding="{Binding Type}" />
-        <DataGridTextColumn Header="Description" Width="*" IsReadOnly="True" Binding="{Binding Desc}" />
+        <DataGridTextColumn Header="Type" Width="100" IsReadOnly="True"
+                            Binding="{Binding Type}" />
+        <DataGridTextColumn Header="Description" Width="*" IsReadOnly="True"
+                            Binding="{Binding Desc}" />
       </DataGrid.Columns>
     </DataGrid>
 
     <!-- Only the editor with add and remove shows these. -->
     <StackPanel Grid.Row="1" Name="AddRemovePanel" Orientation="Horizontal" Margin="0,5,0,0"
                 IsVisible="False">
-      <Button Width="30" HorizontalContentAlignment="Center" Content="+" Click="AddButtonOnClick" />
+      <Button Width="30" HorizontalContentAlignment="Center" Content="+"
+              ToolTip.Tip="{x:Static res:Resources.CollectionEditorAddButtonText}"
+              Click="AddButtonOnClick" />
       <Button Width="30" Margin="5,0,0,0" HorizontalContentAlignment="Center" Content="X"
+              ToolTip.Tip="{x:Static res:Resources.CollectionEditorRemoveButtonText}"
               Click="RemoveButtonOnClick" />
     </StackPanel>
   </Grid>

@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:constants="using:Ssz.Operator.Core.Constants"
+             mc:Ignorable="d"
+             x:Class="Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors.DsConstantsCollection.ValueCellEditingControl"
+             x:DataType="constants:DsConstantViewModel">
+  <!-- The value is typed in; a constant whose type has a list of known values also offers them,
+       and the one picked is put into the box to be kept or changed. -->
+  <Grid ColumnDefinitions="*,Auto">
+    <TextBox Grid.Column="0" Name="ValueTextBox"
+             MinHeight="0" Padding="4,1" BorderThickness="0"
+             Text="{Binding Value, Mode=TwoWay}" />
+    <ToggleButton Grid.Column="1" Name="DropDownButton"
+                  MinHeight="0" Padding="5,0" VerticalAlignment="Stretch"
+                  IsVisible="{Binding HasValues}"
+                  IsChecked="{Binding #ValuesPopup.IsOpen, Mode=TwoWay}"
+                  Focusable="False">
+      <Path Data="M 0 0 L 4 4 L 8 0 Z" Fill="{DynamicResource ComboBoxDropDownGlyphForeground}"
+            VerticalAlignment="Center" />
+    </ToggleButton>
+
+    <Popup Grid.Column="0" Name="ValuesPopup"
+           PlacementTarget="{Binding #ValueTextBox}" Placement="BottomEdgeAlignedLeft"
+           IsLightDismissEnabled="True">
+      <Border BorderThickness="1" MinWidth="200"
+              BorderBrush="{DynamicResource ComboBoxDropDownBorderBrush}"
+              Background="{DynamicResource ComboBoxDropDownBackground}">
+        <ListBox Name="ValuesListBox" MaxHeight="300" Focusable="False">
+          <ListBox.Styles>
+            <Style Selector="ListBoxItem">
+              <Setter Property="Focusable" Value="False" />
+              <Setter Property="Padding" Value="6,2" />
+            </Style>
+          </ListBox.Styles>
+          <ListBox.ItemTemplate>
+            <DataTemplate DataType="constants:ConstantValueViewModel">
+              <TextBlock Text="{Binding ValueToDisplay}" Foreground="{Binding Foreground}" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Border>
+    </Popup>
+  </Grid>
+</UserControl>
