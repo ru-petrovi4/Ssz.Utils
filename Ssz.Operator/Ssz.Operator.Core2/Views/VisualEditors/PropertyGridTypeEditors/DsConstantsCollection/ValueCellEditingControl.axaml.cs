@@ -4,6 +4,8 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
+using Ssz.Operator.Core.VisualEditors.Windows;
 using Ssz.Operator.Core.Constants;
 
 namespace Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors.DsConstantsCollection
@@ -57,6 +59,12 @@ namespace Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors.DsConstantsCol
             // over, as it was in WPF.
             Dispatcher.UIThread.Post(() =>
             {
+                if (ViewModel is { IsColor: true })
+                {
+                    ColorButton.Focus();
+                    return;
+                }
+
                 ValueTextBox.Focus();
                 ValueTextBox.SelectAll();
             });
@@ -149,6 +157,36 @@ namespace Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors.DsConstantsCol
             }
 
             ValuesListBox.ScrollIntoView(index);
+        }
+
+        /// <summary>
+        ///     Chooses a colour in the brush dialog, which offers one colour or none, as the WPF
+        ///     editor did. None empties the value.
+        /// </summary>
+        private async void ColorButtonOnClick(object? sender, RoutedEventArgs e)
+        {
+            DsConstantViewModel? viewModel = ViewModel;
+            if (viewModel is null) return;
+            if (TopLevel.GetTopLevel(this) is not Window ownerWindow) return;
+
+            // The table may end the editing of the cell while the dialog is open, which takes this
+            // control out of it; the table itself is still there to write the colour chosen.
+            CollectionTypeEditor? collectionEditor = this.FindAncestorOfType<CollectionTypeEditor>();
+
+            var dialog = new BrushEditorDialog
+            {
+                DsBrush = ColorCellControl.GetSolidDsBrush(viewModel.Value)
+            };
+            dialog.MainControl.GradientBrushTabItem.IsVisible = false;
+            dialog.MainControl.BlinkingBrushTabItem.IsVisible = false;
+            dialog.MainControl.ParamNumBrushTabItem.IsVisible = false;
+
+            await dialog.ShowDialog(ownerWindow);
+            if (!dialog.DialogResult) return;
+
+            viewModel.Value = (dialog.DsBrush as SolidDsBrush)?.ColorString ?? @"";
+
+            collectionEditor?.RefreshForPropertyGrid();
         }
 
         /// <summary>

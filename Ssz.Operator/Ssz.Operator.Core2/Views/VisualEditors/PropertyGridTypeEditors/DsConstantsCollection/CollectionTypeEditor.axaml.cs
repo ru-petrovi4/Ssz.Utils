@@ -128,13 +128,24 @@ namespace Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors.DsConstantsCol
             RefreshForPropertyGrid();
         }
 
+        /// <summary>
+        ///     An empty row. One of the project's own constants never says its value is inherited.
+        /// </summary>
+        private DsConstantViewModel NewRow()
+        {
+            bool isDsProjectDsConstant = _dsConstantsCollectionViewModel is not null &&
+                                         ReferenceEquals(_dsConstantsCollectionViewModel.SourceCollection,
+                                             DsProject.Instance.DsConstantsCollection);
+            return new DsConstantViewModel(new DsConstant { IsDsProjectDsConstant = isDsProjectDsConstant });
+        }
+
         private void AddButtonOnClick(object? sender, RoutedEventArgs e)
         {
             if (_dsConstantsCollectionViewModel is null) return;
 
             MainDataGrid.CommitEdit();
 
-            var vm = new DsConstantViewModel();
+            var vm = NewRow();
             _dsConstantsCollectionViewModel.EditedCollection.Add(vm);
 
             // The new row starts with its name being typed in. Nothing is written until it has one.
@@ -245,7 +256,7 @@ namespace Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors.DsConstantsCol
                 if (rowIndex >= editedCollection.Count)
                 {
                     if (!WithAddRemove || MainDataGrid.IsReadOnly) break;
-                    editedCollection.Add(new DsConstantViewModel());
+                    editedCollection.Add(NewRow());
                 }
 
                 // A line of several fields that are not tab-separated is a line of CSV, of which

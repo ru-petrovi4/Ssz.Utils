@@ -27,14 +27,23 @@
              them; elsewhere only the values are. -->
         <DataGridTextColumn Header="Name" Width="100" IsReadOnly="True"
                             Binding="{Binding Name}" />
-        <!-- A constant whose type has a list of known values offers them as well. -->
+        <!-- A constant whose type has a list of known values offers them as well; a colour is
+             chosen in the brush dialog. -->
         <DataGridTemplateColumn Header="Value" Width="250">
           <DataGridTemplateColumn.CellTemplate>
             <DataTemplate DataType="constants:DsConstantViewModel">
-              <TextBlock VerticalAlignment="Center" Margin="4,0"
-                         Text="{Binding Value}"
-                         Foreground="{Binding Foreground}"
-                         ToolTip.Tip="{Binding ToolTip}" />
+              <Panel Margin="4,0">
+                <!-- A shape or a page that leaves a value empty takes it from where it sits. -->
+                <TextBlock VerticalAlignment="Center" Foreground="Gray"
+                           IsVisible="{Binding BackgroundHintVisibility}"
+                           Text="{x:Static res:Resources.ConstantValueIsInherited}" />
+                <TextBlock VerticalAlignment="Center"
+                           IsVisible="{Binding !IsColor}"
+                           Text="{Binding Value}"
+                           Foreground="{Binding Foreground}"
+                           ToolTip.Tip="{Binding ToolTip}" />
+                <local:ColorCellControl IsVisible="{Binding IsColor}" />
+              </Panel>
             </DataTemplate>
           </DataGridTemplateColumn.CellTemplate>
           <DataGridTemplateColumn.CellEditingTemplate>

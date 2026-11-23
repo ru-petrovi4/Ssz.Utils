@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Avalonia;
 using Avalonia.Media;
@@ -67,8 +68,14 @@ namespace Ssz.Operator.Core.Constants
                 Refresh_Foreground_ToolTip_BackgroundHintVisibility();
 
                 OnPropertyChangedAuto();
+                OnPropertyChanged(nameof(IsColor));
             }
         }
+
+        /// <summary>
+        ///     Whether the value is a colour, which is chosen in the brush dialog rather than typed.
+        /// </summary>
+        public bool IsColor => String.Equals((Type ?? @"").Trim(), @"COLOR", StringComparison.OrdinalIgnoreCase);
 
         public string Value
         {
