@@ -47,7 +47,7 @@ namespace Ssz.Operator.Core.DsShapes
 
         [DsCategory(ResourceStrings.MainCategory)]
         [DsDisplayName(ResourceStrings.ConnectorDsShape_Begin)]
-        //[ReadOnlyInEditor]
+        [ReadOnlyInEditor]
         [PropertyOrder(2)]
         public string Begin
         {
@@ -57,7 +57,7 @@ namespace Ssz.Operator.Core.DsShapes
 
         [DsCategory(ResourceStrings.MainCategory)]
         [DsDisplayName(ResourceStrings.ConnectorDsShape_End)]
-        //[ReadOnlyInEditor]
+        [ReadOnlyInEditor]
         [PropertyOrder(3)]
         public string End
         {

@@ -85,7 +85,7 @@ namespace Ssz.Operator.Core.Drawings
         [DsCategory(ResourceStrings.DrawingCategory)]
         [DsDisplayName(ResourceStrings.DsPageDrawing_Name)]
         [LocalizedDescription(ResourceStrings.DsPageDrawing_NameDescription)]
-        //[ReadOnlyInEditor]
+        [ReadOnlyInEditor]
         [PropertyOrder(1)]
         public override string Name
         {

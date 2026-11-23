@@ -60,7 +60,7 @@ namespace Ssz.Operator.Core.Drawings
 
         [DsCategory(ResourceStrings.DrawingCategory)]
         [DsDisplayName(ResourceStrings.ComplexDsShapeName)]
-        //[ReadOnlyInEditor]
+        [ReadOnlyInEditor]
         [PropertyOrder(1)]
         public override string Name
         {

@@ -168,7 +168,7 @@ namespace Ssz.Operator.Core.Drawings
 
         [DsCategory(ResourceStrings.DrawingCategory)]
         [DsDisplayName(ResourceStrings.DrawingGuid)]
-        //[ReadOnlyInEditor]
+        [ReadOnlyInEditor]
         [PropertyOrder(0)]
         public Guid Guid { get; set; }
 

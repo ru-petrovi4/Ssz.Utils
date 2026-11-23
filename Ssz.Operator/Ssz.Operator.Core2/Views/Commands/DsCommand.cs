@@ -153,7 +153,7 @@ namespace Ssz.Operator.Core.Commands
         [Searchable(false)]
         [DsCategory(ResourceStrings.BasicCategory)]
         [DsDisplayName(ResourceStrings.DsCommandCommandUrl)]
-        //[ReadOnlyInEditor]
+        [ReadOnlyInEditor]
         [PropertyOrder(3)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] // For XAML serialization
         public string CommandUrl

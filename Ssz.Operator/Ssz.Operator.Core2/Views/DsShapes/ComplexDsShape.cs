@@ -301,7 +301,7 @@ namespace Ssz.Operator.Core.DsShapes
 
         [DsCategory(ResourceStrings.PrototypeDsShapeDrawingCategory)]
         [DsDisplayName(ResourceStrings.ComplexDsShape_DrawingGuid)]
-        //[ReadOnlyInEditor]
+        [ReadOnlyInEditor]
         [PropertyOrder(0)]
         public Guid DsShapeDrawingGuid { get; set; }
 
@@ -316,7 +316,7 @@ namespace Ssz.Operator.Core.DsShapes
 
         [DsCategory(ResourceStrings.PrototypeDsShapeDrawingCategory)]
         [DsDisplayName(ResourceStrings.ComplexDsShape_DrawingDesc)]
-        //[ReadOnlyInEditor]
+        [ReadOnlyInEditor]
         [PropertyOrder(2)]
         [DefaultValue(@"")] // For XAML serialization
         public string DsShapeDrawingDesc
@@ -327,7 +327,7 @@ namespace Ssz.Operator.Core.DsShapes
 
         [DsCategory(ResourceStrings.PrototypeDsShapeDrawingCategory)]
         [DsDisplayName(ResourceStrings.ComplexDsShape_DrawingGroup)]
-        //[ReadOnlyInEditor]
+        [ReadOnlyInEditor]
         [PropertyOrder(3)]
         [DefaultValue(@"")] // For XAML serialization
         public string DsShapeDrawingGroup
@@ -338,7 +338,7 @@ namespace Ssz.Operator.Core.DsShapes
 
         [DsCategory(ResourceStrings.PrototypeDsShapeDrawingCategory)]
         [DsDisplayName(ResourceStrings.ComplexDsShape_DrawingWidth)]
-        //[ReadOnlyInEditor]
+        [ReadOnlyInEditor]
         [PropertyOrder(4)]
         public double DsShapeDrawingWidth
         {
@@ -352,7 +352,7 @@ namespace Ssz.Operator.Core.DsShapes
 
         [DsCategory(ResourceStrings.PrototypeDsShapeDrawingCategory)]
         [DsDisplayName(ResourceStrings.ComplexDsShape_DrawingHeight)]
-        //[ReadOnlyInEditor]
+        [ReadOnlyInEditor]
         [PropertyOrder(5)]
         public double DsShapeDrawingHeight
         {
@@ -366,7 +366,7 @@ namespace Ssz.Operator.Core.DsShapes
 
         [DsCategory(ResourceStrings.PrototypeDsShapeDrawingCategory)]
         [DsDisplayName(ResourceStrings.ComplexDsShape_DrawingCenterRelativePosition)]
-        //[ReadOnlyInEditor]
+        [ReadOnlyInEditor]
         [PropertyOrder(6)]
         public Point DsShapeDrawingCenterRelativePosition
         {
@@ -417,7 +417,7 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.DataCategory)]
         [DsDisplayName(ResourceStrings.ChildWindowInfo)]
         [LocalizedDescription(ResourceStrings.ChildWindowInfoDescription)]
-        //[ReadOnlyInEditor]
+        [ReadOnlyInEditor]
         [PropertyOrder(2)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] // For XAML serialization
         public string ChildWindowInfo

@@ -751,11 +751,19 @@ namespace Ssz.Operator.Core
             }
         }
 
-        [DsCategory(ResourceStrings.AddonsCategory)]
-        [DsDisplayName(ResourceStrings.DsProjectAddonsCollection)]
-        [PropertyOrder(1)]
-        [ExpandableObject]
+        [Browsable(false)]
         public AddonsCollection AddonsCollection => AddonsManager.AddonsCollection;
+
+        /// <summary>
+        ///     The addons of the project as the properties window shows them: straight under the
+        ///     Addons category, one row per addon opening into its properties, with no row of
+        ///     their own around them (the name " " gives the whole row to the editor).
+        /// </summary>
+        [DsCategory(ResourceStrings.AddonsCategory)]
+        [DisplayName(@" ")]
+        [PropertyOrder(1)]
+        [Editor(typeof(AddonsCollectionTypeEditor), typeof(AddonsCollectionTypeEditor))]
+        public ObservableCollection<AddonBase> AddonsInEditor => AddonsManager.AddonsCollection.ObservableCollection;
 
         //[DsCategory(ResourceStrings.AddonsCategory),
         // DsDisplayName(ResourceStrings.DsProjectActuallyUsedAddons)]
