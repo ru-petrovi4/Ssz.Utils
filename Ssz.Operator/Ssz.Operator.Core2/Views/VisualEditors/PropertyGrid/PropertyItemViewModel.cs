@@ -67,6 +67,23 @@ namespace Ssz.Operator.Core.VisualEditors
 
         public bool IsReadOnly { get; }
 
+        /// <summary>
+        ///     Whether the text box of the row takes no typing: the property cannot be changed, or it
+        ///     opens into properties of its own and its text only says what it holds. Such text can
+        ///     still be selected and copied.
+        /// </summary>
+        public bool IsTextReadOnly => IsReadOnly || IsExpandable;
+
+        /// <summary>
+        ///     Which of the editors of the row is shown: the one the property asked for by name, or
+        ///     else the check box, the drop-down or the text box its type calls for - exactly one.
+        /// </summary>
+        public bool ShowCheckBox => !HasEditor && IsBoolean;
+
+        public bool ShowComboBox => !HasEditor && !IsBoolean && IsEnum;
+
+        public bool ShowTextBox => !HasEditor && !IsBoolean && !IsEnum;
+
         public Type PropertyType { get; }
 
         public object? Value
@@ -85,8 +102,7 @@ namespace Ssz.Operator.Core.VisualEditors
                     // A value the property refuses is simply not taken; the grid shows what is there.
                 }
 
-                OnPropertyChanged(nameof(Value));
-                OnPropertyChanged(nameof(ValueAsString));
+                RaiseValueChanged();
             }
         }
 
@@ -126,8 +142,7 @@ namespace Ssz.Operator.Core.VisualEditors
                     // Text that does not convert leaves the property as it was.
                 }
 
-                OnPropertyChanged(nameof(Value));
-                OnPropertyChanged(nameof(ValueAsString));
+                RaiseValueChanged();
             }
         }
 
@@ -170,10 +185,40 @@ namespace Ssz.Operator.Core.VisualEditors
 
         public bool HasNoEditor => Editor is null;
 
+        /// <summary>
+        ///     The value for the check box. Every row carries a check box, a drop-down and a text box and
+        ///     shows the one its type calls for, so the hidden ones must neither read the value as their
+        ///     own type nor write anything back: a property that is not a boolean reads as null here and
+        ///     ignores what the check box sets.
+        /// </summary>
+        public bool? BoolValue
+        {
+            get => IsBoolean ? GetValueSafe() as bool? : null;
+            set
+            {
+                if (!IsBoolean) return;
+                if (value is null && PropertyType == typeof(bool)) return;
+                Value = value;
+            }
+        }
+
+        /// <summary>
+        ///     The value for the drop-down, on the same terms as <see cref="BoolValue" />: only an
+        ///     enumeration has one, and the drop-down clearing its selection sets nothing.
+        /// </summary>
+        public object? EnumValue
+        {
+            get => IsEnum ? GetValueSafe() : null;
+            set
+            {
+                if (!IsEnum || value is null || !PropertyType.IsInstanceOfType(value)) return;
+                Value = value;
+            }
+        }
+
         public void NotifyValueChanged()
         {
-            OnPropertyChanged(nameof(Value));
-            OnPropertyChanged(nameof(ValueAsString));
+            RaiseValueChanged();
         }
 
         #endregion
@@ -204,6 +249,14 @@ namespace Ssz.Operator.Core.VisualEditors
                 // An editor that cannot be built leaves the property to the plain one.
                 return null;
             }
+        }
+
+        private void RaiseValueChanged()
+        {
+            OnPropertyChanged(nameof(Value));
+            OnPropertyChanged(nameof(ValueAsString));
+            OnPropertyChanged(nameof(BoolValue));
+            OnPropertyChanged(nameof(EnumValue));
         }
 
         private object? GetValueSafe()

@@ -188,7 +188,8 @@ namespace Ssz.Operator.Core.Utils.Serialization
             long blockEndingPosition = _blockEndingPositionsStack.Peek();
             if (blockEndingPosition > _baseStream.Position)
             {
-                if (incrementSkippedBytesCount) _skippedBytesCount += blockEndingPosition - _baseStream.Position;
+                if (incrementSkippedBytesCount) 
+                    _skippedBytesCount += blockEndingPosition - _baseStream.Position;
                 _baseStream.Position = _blockEndingPositionsStack.Peek();
             }
         }

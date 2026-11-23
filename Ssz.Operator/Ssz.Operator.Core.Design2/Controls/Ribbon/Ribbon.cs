@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
+using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Metadata;
 
 namespace Ssz.Operator.Core.Design.Controls.Ribbon;
@@ -170,6 +171,11 @@ public class Ribbon : TabControl
         {
             Control presenter = base.CreatePresenter();
             presenter.MaxWidth = Double.PositiveInfinity;
+            // Hover and press highlighting of the menu items, in the style of the ribbon buttons.
+            presenter.Styles.Add(new StyleInclude(new Uri(@"avares://Ssz.Operator.Core.Design/"))
+            {
+                Source = new Uri(@"avares://Ssz.Operator.Core.Design/Controls/Ribbon/RibbonApplicationMenu.axaml")
+            });
             return presenter;
         }
     }

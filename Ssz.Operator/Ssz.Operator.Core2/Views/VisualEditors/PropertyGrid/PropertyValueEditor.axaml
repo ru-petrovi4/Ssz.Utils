@@ -12,21 +12,21 @@
     <ContentControl IsVisible="{Binding HasEditor}"
                     Content="{Binding Editor}" />
 
-    <CheckBox IsVisible="{Binding IsBoolean}"
-              Classes.hidden="{Binding HasEditor}"
+    <CheckBox IsVisible="{Binding ShowCheckBox}"
               IsEnabled="{Binding !IsReadOnly}"
-              IsChecked="{Binding Value, Mode=TwoWay}" />
+              IsChecked="{Binding BoolValue, Mode=TwoWay}" />
 
-    <ComboBox IsVisible="{Binding IsEnum}"
-              Classes.hidden="{Binding HasEditor}"
+    <ComboBox IsVisible="{Binding ShowComboBox}"
               IsEnabled="{Binding !IsReadOnly}"
               HorizontalAlignment="Stretch"
               ItemsSource="{Binding EnumValues}"
-              SelectedItem="{Binding Value, Mode=TwoWay}" />
+              SelectedItem="{Binding EnumValue, Mode=TwoWay}" />
 
-    <TextBox IsVisible="{Binding HasNoEditor}"
-             IsEnabled="{Binding !IsReadOnly}"
-             Classes.hidden="{Binding IsEnum}"
+    <!-- A value that cannot be changed is read-only text rather than a disabled box, so that it can
+         still be selected and copied. -->
+    <TextBox IsVisible="{Binding ShowTextBox}"
+             IsReadOnly="{Binding IsTextReadOnly}"
+             Classes.readonly="{Binding IsReadOnly}"
              Classes.plain="{Binding IsExpandable}"
              Text="{Binding ValueAsString, Mode=TwoWay}"
              AcceptsReturn="True"
@@ -35,21 +35,21 @@
   </Panel>
 
   <UserControl.Styles>
-    <!-- An enumeration is shown in the drop-down, so the text box beside it steps aside; and
-         everything steps aside for an editor the property asked for by name. -->
-    <Style Selector="TextBox.hidden">
-      <Setter Property="IsVisible" Value="False" />
+    <!-- Read-only text looks as the disabled box did, whether the pointer is over it or it has the
+         focus, but its text can be selected and copied. -->
+    <Style Selector="TextBox.readonly">
+      <Setter Property="Foreground" Value="{DynamicResource TextControlForegroundDisabled}" />
     </Style>
-    <Style Selector="CheckBox.hidden">
-      <Setter Property="IsVisible" Value="False" />
-    </Style>
-    <Style Selector="ComboBox.hidden">
-      <Setter Property="IsVisible" Value="False" />
+    <Style Selector="TextBox.readonly /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="{DynamicResource TextControlBackgroundDisabled}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource TextControlBorderBrushDisabled}" />
     </Style>
     <!-- A property that opens into its own properties only says what it holds. -->
     <Style Selector="TextBox.plain">
-      <Setter Property="IsReadOnly" Value="True" />
       <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="TextBox.plain /template/ Border#PART_BorderElement">
       <Setter Property="Background" Value="Transparent" />
     </Style>
   </UserControl.Styles>
