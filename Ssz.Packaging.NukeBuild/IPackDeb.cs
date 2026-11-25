@@ -27,7 +27,7 @@ public interface IPackDeb : ILinuxPackagesBuild
         {
             PackagesOutputDirectory.CreateDirectory();            
 
-            foreach (LinuxPackage package in LinuxPackages.Where(p => p.BuildDeb))
+            foreach (LinuxPackage package in LinuxPackages)
             {
                 AbsolutePath programFilesDir = package.ProgramFilesSourceDir;
                 AbsolutePath debPath = PackagesOutputDirectory / (package.FileName + ".deb");
@@ -78,7 +78,7 @@ public interface IPackDeb : ILinuxPackagesBuild
             if (signAstra is null)
                 Log.Warning("Astra Linux signing is not configured for this build, .deb packages contain unsigned files");
 
-            foreach (LinuxPackage package in LinuxPackages.Where(p => p.BuildDeb))
+            foreach (LinuxPackage package in LinuxPackages)
             {
                 AbsolutePath programFilesDir = signAstra?.GetDebProgramFilesDir(package) ?? package.ProgramFilesSourceDir;
                 AbsolutePath debPath = PackagesOutputDirectory / (package.FileName + ".deb");

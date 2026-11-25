@@ -23,7 +23,7 @@ public interface IPackRpm : ILinuxPackagesBuild
         {
             PackagesOutputDirectory.CreateDirectory();
 
-            foreach (LinuxPackage package in LinuxPackages.Where(p => p.BuildRpm))
+            foreach (LinuxPackage package in LinuxPackages)
             {
                 AbsolutePath rpmPath = PackagesOutputDirectory / (package.FileName + ".rpm");
                 Log.Information("Building {RpmPath} from {Dir}", rpmPath, package.ProgramFilesSourceDir);

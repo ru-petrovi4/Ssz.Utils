@@ -28,7 +28,7 @@ public interface ISignAstra : ILinuxPackagesBuild
 
     AbsolutePath AstraSignedDirectory => TemporaryDirectory / "AstraSigned";
 
-    IEnumerable<LinuxPackage> AstraSignPackages => LinuxPackages.Where(p => p.BuildDeb);
+    IEnumerable<LinuxPackage> AstraSignPackages => LinuxPackages;
 
     Target SignAstra => _ => _
         .Description("Signs executable files of .deb packages for Astra Linux SE")

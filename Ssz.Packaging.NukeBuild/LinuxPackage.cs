@@ -87,17 +87,7 @@ public sealed class LinuxPackage
     /// <summary>
     ///     Additional scripts for the .rpm package ($1: number of installed versions after the operation).
     /// </summary>
-    public LinuxPackageScripts RpmScripts { get; init; } = new();
-
-    /// <summary>
-    ///     Build .deb package (Astra Linux, Debian, Ubuntu).
-    /// </summary>
-    public bool BuildDeb { get; init; } = true;
-
-    /// <summary>
-    ///     Build .rpm package (RED OS, ALT, ROSA...).
-    /// </summary>
-    public bool BuildRpm { get; init; }    
+    public LinuxPackageScripts RpmScripts { get; init; } = new();    
 
     public override string ToString() => PackageName;
 }
