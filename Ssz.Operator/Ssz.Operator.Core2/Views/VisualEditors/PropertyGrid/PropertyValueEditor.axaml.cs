@@ -16,6 +16,20 @@ namespace Ssz.Operator.Core.VisualEditors
         public PropertyValueEditor()
         {
             InitializeComponent();
+
+            // The list of an editable row never takes the focus, so a value clicked in it is
+            // taken at once and the text box keeps the focus to be typed on.
+            SourceItemsListBox.SelectionChanged += (_, _) =>
+            {
+                if (SourceItemsListBox.SelectedItem is not Item item) return;
+                if (DataContext is PropertyItemViewModel propertyItem) propertyItem.PickSourceItem(item);
+
+                SourceItemsPopup.IsOpen = false;
+                SourceItemsListBox.SelectedItem = null;
+
+                ValueTextBox.Focus();
+                ValueTextBox.SelectAll();
+            };
         }
 
         #endregion

@@ -15,6 +15,7 @@ using Ssz.Operator.Core.Drawings;
 using Ssz.Operator.Core.FindReplace;
 using Ssz.Operator.Core.VisualEditors.AddDrawingsFromLibrary;
 using Ssz.Operator.Core.Utils;
+using Ssz.Operator.Core.Utils.Serialization;
 using Ssz.Operator.Core.VisualEditors.Windows;
 using Ssz.Utils;
 
@@ -401,12 +402,16 @@ public partial class DesignMainView
             {
                 Constants.ConstantsHelper.UpdateDsConstants(DsProject.Instance.DsConstantsCollection,
                     DsProject.Instance.DsConstantsCollection.OrderBy(gpi => gpi.Name).ToArray());
+                byte[] originalBytes = GetDsProjectShortBytes();
                 PropertiesWindow.Show(ClipboardHelper.GetTopLevel() as Window, DsProject.Instance,
                     DsProject.Instance.DsProjectFileFullName,
                     propertiesWindow =>
                     {
-                        // The project is saved when its properties were changed, which is what the
-                        // WPF editor did on closing this window.
+                        // The project is saved only when its properties were changed, which is what
+                        // the WPF editor did on closing this window: what the project says about
+                        // itself is compared with what it said when the window was opened.
+                        if (originalBytes.AsSpan().SequenceEqual(GetDsProjectShortBytes())) return;
+
                         if (DsProject.Instance.SaveUnconditionally())
                         {
                             DsPagesListView.OnStartDsPageChanged();
@@ -415,6 +420,22 @@ public partial class DesignMainView
                     });
                 return;
             }
+        }
+    }
+
+    /// <summary>
+    ///     The properties of the project as bytes, to tell whether they were changed.
+    /// </summary>
+    private static byte[] GetDsProjectShortBytes()
+    {
+        using (var memoryStream = new MemoryStream(1024 * 1024))
+        {
+            using (var writer = new SerializationWriter(memoryStream))
+            {
+                DsProject.Instance.SerializeOwnedData(writer, SerializationContext.ShortBytes);
+            }
+
+            return memoryStream.ToArray();
         }
     }
 

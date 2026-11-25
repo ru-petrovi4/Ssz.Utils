@@ -186,7 +186,7 @@ namespace Ssz.Operator.Core.Drawings
 
         [DsCategory(ResourceStrings.DsPageTypeCategory)]
         [DsDisplayName(ResourceStrings.DsPageDrawing_DsPageTypeGuid)]
-        //[ItemsSource(typeof(DsPageTypeGuid_ItemsSource))]
+        [ItemsSource(typeof(DsPageTypeGuid_ItemsSource))]
         public Guid DsPageTypeGuid
         {
             get => DsPageTypeGuidAndName.Guid;
@@ -440,24 +440,24 @@ namespace Ssz.Operator.Core.Drawings
         Bottom = 2
     }
 
-    //public class DsPageTypeGuid_ItemsSource : IItemsSource
-    //{
-    //    #region public functions
+    public class DsPageTypeGuid_ItemsSource : IItemsSource
+    {
+        #region public functions
 
-    //    public ItemCollection GetValues()
-    //    {
-    //        var itemCollection = new ItemCollection();
-    //        foreach (AddonBase addon in AddonsHelper.AddonsCollection.ObservableCollection)
-    //        {
-    //            var dsPageTypes = addon.GetDsPageTypes();
-    //            if (dsPageTypes is not null)
-    //                foreach (DsPageTypeBase dsPageType in dsPageTypes)
-    //                    itemCollection.Add(dsPageType.Guid, dsPageType.Name);
-    //        }
+        public ItemCollection GetValues()
+        {
+            var itemCollection = new ItemCollection();
+            foreach (AddonBase addon in AddonsManager.AddonsCollection.ObservableCollection)
+            {
+                var dsPageTypes = addon.GetDsPageTypes();
+                if (dsPageTypes is not null)
+                    foreach (DsPageTypeBase dsPageType in dsPageTypes)
+                        itemCollection.Add(dsPageType.Guid, dsPageType.Name);
+            }
 
-    //        return itemCollection;
-    //    }
+            return itemCollection;
+        }
 
-    //    #endregion
-    //}
+        #endregion
+    }
 }

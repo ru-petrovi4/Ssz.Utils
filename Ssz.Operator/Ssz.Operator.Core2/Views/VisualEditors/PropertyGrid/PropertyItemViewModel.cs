@@ -65,6 +65,8 @@ namespace Ssz.Operator.Core.VisualEditors
             ObserveObjectValue();
 
             Editor = ResolveEditor();
+
+            SourceItems = ResolveSourceItems(out _isSourceItemsEditable);
         }
 
         #endregion
@@ -108,9 +110,56 @@ namespace Ssz.Operator.Core.VisualEditors
         /// </summary>
         public bool ShowCheckBox => !HasEditor && IsBoolean;
 
-        public bool ShowComboBox => !HasEditor && !IsBoolean && IsEnum;
+        public bool ShowComboBox => !HasEditor && !IsBoolean && IsEnum && SourceItems is null;
 
-        public bool ShowTextBox => !HasEditor && !IsBoolean && !IsEnum;
+        /// <summary>
+        ///     The drop-down of a property whose values come from a list of their own
+        ///     (<see cref="ItemsSourceAttribute" />), each shown by its name.
+        /// </summary>
+        public bool ShowSourceItemsComboBox => !HasEditor && SourceItems is not null && !_isSourceItemsEditable;
+
+        public bool ShowTextBox => !HasEditor && !IsBoolean && !(IsEnum && SourceItems is null) &&
+                                   !ShowSourceItemsComboBox;
+
+        /// <summary>
+        ///     Whether the text box of the row also offers the values of a list, to be picked and then
+        ///     kept or changed.
+        /// </summary>
+        public bool HasEditableSourceItems => ShowTextBox && SourceItems is not null && !IsTextReadOnly;
+
+        /// <summary>
+        ///     The values the <see cref="ItemsSourceAttribute" /> of the property offers; null when it
+        ///     has none.
+        /// </summary>
+        public IReadOnlyList<Item>? SourceItems { get; }
+
+        /// <summary>
+        ///     The item of <see cref="SourceItems" /> the property holds, for the drop-down; picking one
+        ///     sets its value. Clearing the selection sets nothing.
+        /// </summary>
+        public Item? SelectedSourceItem
+        {
+            get
+            {
+                if (SourceItems is null) return null;
+                object? value = Value;
+                return SourceItems.FirstOrDefault(i => Equals(i.Value, value));
+            }
+            set
+            {
+                if (value is null || !ShowSourceItemsComboBox) return;
+                if (Equals(value.Value, Value)) return;
+                Value = value.Value;
+            }
+        }
+
+        /// <summary>
+        ///     Puts a value picked from the list of an editable row into its text.
+        /// </summary>
+        public void PickSourceItem(Item item)
+        {
+            ValueAsString = item.Value?.ToString() ?? @"";
+        }
 
         public Type PropertyType { get; }
 
@@ -257,6 +306,8 @@ namespace Ssz.Operator.Core.VisualEditors
         {
             get
             {
+                if (SourceItems is not null) return false;
+
                 if (IsBoolean || IsEnum || PropertyType.IsPrimitive || PropertyType == typeof(string) ||
                     PropertyType == typeof(decimal) || PropertyType == typeof(DateTime))
                     return false;
@@ -344,6 +395,33 @@ namespace Ssz.Operator.Core.VisualEditors
             }
         }
 
+        /// <summary>
+        ///     Asks the <see cref="ItemsSourceAttribute" /> of the property, if it has one, for the
+        ///     values to offer.
+        /// </summary>
+        private IReadOnlyList<Item>? ResolveSourceItems(out bool isEditable)
+        {
+            isEditable = false;
+
+            ItemsSourceAttribute? itemsSourceAttribute =
+                PropertyDescriptor.Attributes.OfType<ItemsSourceAttribute>().FirstOrDefault();
+            if (itemsSourceAttribute is null) return null;
+
+            isEditable = itemsSourceAttribute.IsEditable;
+            try
+            {
+                if (Activator.CreateInstance(itemsSourceAttribute.Type) is not IItemsSource itemsSource)
+                    return null;
+                return itemsSource.GetValues();
+            }
+            catch (Exception)
+            {
+                // A list that cannot be had leaves the property to be typed.
+                isEditable = true;
+                return null;
+            }
+        }
+
         private void RaiseValueChanged()
         {
             if (!Dispatcher.UIThread.CheckAccess())
@@ -356,6 +434,7 @@ namespace Ssz.Operator.Core.VisualEditors
             OnPropertyChanged(nameof(ValueAsString));
             OnPropertyChanged(nameof(BoolValue));
             OnPropertyChanged(nameof(EnumValue));
+            OnPropertyChanged(nameof(SelectedSourceItem));
             OnPropertyChanged(nameof(ObjectValue));
             OnPropertyChanged(nameof(IsValueEditorEnabled));
         }
@@ -429,6 +508,8 @@ namespace Ssz.Operator.Core.VisualEditors
         private readonly string? _valuePropertyPath;
         private readonly string? _isValueEditorEnabledPropertyPath;
         private object? _observedObjectValue;
+
+        private readonly bool _isSourceItemsEditable;
         private IDisposable? _objectValueSubscription;
 
         #endregion

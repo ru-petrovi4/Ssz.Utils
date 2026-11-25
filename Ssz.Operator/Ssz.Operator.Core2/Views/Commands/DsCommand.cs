@@ -81,7 +81,7 @@ namespace Ssz.Operator.Core.Commands
 
         [DsCategory(ResourceStrings.BasicCategory)]
         [DsDisplayName(ResourceStrings.DsCommandCommand)]
-        //[ItemsSource(typeof(DsCommandCommandsItemsSource), true)]
+        [ItemsSource(typeof(DsCommandCommandsItemsSource), true)]
         [PropertyOrder(1)]
         public string Command
         {
@@ -366,19 +366,19 @@ namespace Ssz.Operator.Core.Commands
         #endregion
     }
 
-    //public class DsCommandCommandsItemsSource : IItemsSource
-    //{
-    //    #region public functions
+    public class DsCommandCommandsItemsSource : IItemsSource
+    {
+        #region public functions
 
-    //    public ItemCollection GetValues()
-    //    {
-    //        var commands = new ItemCollection();
-    //        foreach (string command in CommandsManager.GetAvailableCommands()) commands.Add(command);
-    //        return commands;
-    //    }
+        public ItemCollection GetValues()
+        {
+            var commands = new ItemCollection();
+            foreach (string command in CommandsManager.GetAvailableCommands()) commands.Add(command);
+            return commands;
+        }
 
-    //    #endregion
-    //}
+        #endregion
+    }
 }
 
 /*

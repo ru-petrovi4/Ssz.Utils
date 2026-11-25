@@ -88,7 +88,7 @@ namespace Ssz.Operator.Core.DsShapes
         [DsCategory(ResourceStrings.BehaviourCategory)]
         [DsDisplayName(ResourceStrings.CommandListenerDsShape_CommandToListen)]
         [LocalizedDescription(ResourceStrings.CommandListenerDsShape_CommandToListenDescription)]
-        //[ItemsSource(typeof(CommandToListenItemsSource), true)]
+        [ItemsSource(typeof(CommandToListenItemsSource), true)]
         [PropertyOrder(1)]
         public string CommandToListen
         {
@@ -260,17 +260,17 @@ namespace Ssz.Operator.Core.DsShapes
         ListenOnlyInActiveDsPage = 1
     }
 
-    //public class CommandToListenItemsSource : IItemsSource
-    //{
-    //    #region public functions
+    public class CommandToListenItemsSource : IItemsSource
+    {
+        #region public functions
 
-    //    public ItemCollection GetValues()
-    //    {
-    //        var commands = new ItemCollection();
-    //        commands.Add("Ack");
-    //        return commands;
-    //    }
+        public ItemCollection GetValues()
+        {
+            var commands = new ItemCollection();
+            commands.Add("Ack");
+            return commands;
+        }
 
-    //    #endregion
-    //}
+        #endregion
+    }
 }

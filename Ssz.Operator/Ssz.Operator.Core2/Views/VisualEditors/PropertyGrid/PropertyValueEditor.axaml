@@ -24,16 +24,51 @@
               ItemsSource="{Binding EnumValues}"
               SelectedItem="{Binding EnumValue, Mode=TwoWay}" />
 
+    <!-- A property whose values come from a list of their own shows them by their names. -->
+    <ComboBox IsVisible="{Binding ShowSourceItemsComboBox}"
+              IsEnabled="{Binding !IsReadOnly}"
+              HorizontalAlignment="Stretch"
+              ItemsSource="{Binding SourceItems}"
+              SelectedItem="{Binding SelectedSourceItem, Mode=TwoWay}" />
+
     <!-- A value that cannot be changed is read-only text rather than a disabled box, so that it can
-         still be selected and copied. -->
-    <TextBox IsVisible="{Binding ShowTextBox}"
-             IsReadOnly="{Binding IsTextReadOnly}"
-             Classes.readonly="{Binding IsReadOnly}"
-             Classes.plain="{Binding IsExpandable}"
-             Text="{Binding ValueAsString, Mode=TwoWay}"
-             AcceptsReturn="True"
-             MaxHeight="120"
-             TextWrapping="Wrap" />
+         still be selected and copied. An editable list adds a drop-down of values beside the text:
+         the one picked is put into the text, to be kept or changed. -->
+    <Grid IsVisible="{Binding ShowTextBox}" ColumnDefinitions="*,Auto">
+      <TextBox Grid.Column="0" Name="ValueTextBox"
+               IsReadOnly="{Binding IsTextReadOnly}"
+               Classes.readonly="{Binding IsReadOnly}"
+               Classes.plain="{Binding IsExpandable}"
+               Text="{Binding ValueAsString, Mode=TwoWay}"
+               AcceptsReturn="True"
+               MaxHeight="120"
+               TextWrapping="Wrap" />
+      <ToggleButton Grid.Column="1" Name="SourceItemsButton"
+                    IsVisible="{Binding HasEditableSourceItems}"
+                    IsChecked="{Binding #SourceItemsPopup.IsOpen, Mode=TwoWay}"
+                    Margin="2,0,0,0" Padding="5,0" MinHeight="0" VerticalAlignment="Stretch"
+                    Focusable="False">
+        <Path Data="M 0 0 L 4 4 L 8 0 Z" VerticalAlignment="Center"
+              Fill="{DynamicResource ComboBoxDropDownGlyphForeground}" />
+      </ToggleButton>
+      <Popup Grid.Column="0" Name="SourceItemsPopup"
+             PlacementTarget="{Binding #ValueTextBox}" Placement="BottomEdgeAlignedLeft"
+             IsLightDismissEnabled="True">
+        <Border BorderThickness="1" MinWidth="{Binding #ValueTextBox.Bounds.Width}"
+                BorderBrush="{DynamicResource ComboBoxDropDownBorderBrush}"
+                Background="{DynamicResource ComboBoxDropDownBackground}">
+          <ListBox Name="SourceItemsListBox" MaxHeight="300" Focusable="False"
+                   ItemsSource="{Binding SourceItems}">
+            <ListBox.Styles>
+              <Style Selector="ListBoxItem">
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="Padding" Value="6,2" />
+              </Style>
+            </ListBox.Styles>
+          </ListBox>
+        </Border>
+      </Popup>
+    </Grid>
   </Panel>
 
   <UserControl.Styles>

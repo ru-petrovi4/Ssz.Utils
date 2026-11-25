@@ -24,7 +24,7 @@ namespace Ssz.Operator.Core
         public string WindowCategory { get; set; } = @"";
 
         [DsDisplayName(ResourceStrings.DsPageDrawing_DsPageTypeGuid)]
-        //[ItemsSource(typeof(WindowDsPageTypeGuid_ItemsSource))]
+        [ItemsSource(typeof(WindowDsPageTypeGuid_ItemsSource))]
         [PropertyOrder(2)]
         public Guid WindowDsPageTypeGuid { get; set; }
 
@@ -90,26 +90,26 @@ namespace Ssz.Operator.Core
 
         #endregion
 
-        //public class WindowDsPageTypeGuid_ItemsSource : IItemsSource
-        //{
-        //    #region public functions
+        public class WindowDsPageTypeGuid_ItemsSource : IItemsSource
+        {
+            #region public functions
 
-        //    public ItemCollection GetValues()
-        //    {
-        //        var itemCollection = new ItemCollection();
-        //        itemCollection.Add(Guid.Empty, @"Any");
-        //        foreach (AddonBase addon in AddonsHelper.AddonsCollection.ObservableCollection)
-        //        {
-        //            var dsPageTypes = addon.GetDsPageTypes();
-        //            if (dsPageTypes is not null)
-        //                foreach (DsPageTypeBase dsPageType in dsPageTypes)
-        //                    itemCollection.Add(dsPageType.Guid, dsPageType.Name);
-        //        }
+            public ItemCollection GetValues()
+            {
+                var itemCollection = new ItemCollection();
+                itemCollection.Add(Guid.Empty, @"Any");
+                foreach (AddonBase addon in AddonsManager.AddonsCollection.ObservableCollection)
+                {
+                    var dsPageTypes = addon.GetDsPageTypes();
+                    if (dsPageTypes is not null)
+                        foreach (DsPageTypeBase dsPageType in dsPageTypes)
+                            itemCollection.Add(dsPageType.Guid, dsPageType.Name);
+                }
 
-        //        return itemCollection;
-        //    }
+                return itemCollection;
+            }
 
-        //    #endregion
-        //}
+            #endregion
+        }
     }    
 }

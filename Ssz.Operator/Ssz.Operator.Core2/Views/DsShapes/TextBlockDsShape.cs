@@ -65,7 +65,7 @@ namespace Ssz.Operator.Core.DsShapes
 
         [DsCategory(ResourceStrings.AppearanceCategory)]
         [DsDisplayName(ResourceStrings.TextDsShapeTextDecorations)]
-        //[ItemsSource(typeof(TextDecorationsItemsSource), true)]
+        [ItemsSource(typeof(TextDecorationsItemsSource), true)]
         [DefaultValue(null)] // For XAML serialization
         public string? TextDecorations
         {
@@ -250,20 +250,20 @@ namespace Ssz.Operator.Core.DsShapes
         #endregion
     }
 
-    //public class TextDecorationsItemsSource : IItemsSource
-    //{
-    //    #region public functions
+    public class TextDecorationsItemsSource : IItemsSource
+    {
+        #region public functions
 
-    //    public ItemCollection GetValues()
-    //    {
-    //        var commands = new ItemCollection();
-    //        commands.Add(@"OverLine");
-    //        commands.Add(@"Strikethrough");
-    //        commands.Add(@"Baseline");
-    //        commands.Add(@"Underline");
-    //        return commands;
-    //    }
+        public ItemCollection GetValues()
+        {
+            var commands = new ItemCollection();
+            commands.Add(@"OverLine");
+            commands.Add(@"Strikethrough");
+            commands.Add(@"Baseline");
+            commands.Add(@"Underline");
+            return commands;
+        }
 
-    //    #endregion
-    //}
+        #endregion
+    }
 }

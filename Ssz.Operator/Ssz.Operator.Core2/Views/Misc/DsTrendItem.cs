@@ -85,7 +85,7 @@ namespace Ssz.Operator.Core.DsShapes.Trends
 
         [DsCategory(ResourceStrings.MainCategory)]
         [DsDisplayName(ResourceStrings.ModelTagPropertyInfoPropertyPath)]
-        //[ItemsSource(typeof(PropertyPathsItemsSource), true)]
+        [ItemsSource(typeof(PropertyPathsItemsSource), true)]
         [PropertyOrder(3)]
         public string PropertyPath { get; set; }
 
@@ -241,20 +241,20 @@ namespace Ssz.Operator.Core.DsShapes.Trends
         #endregion
     }
 
-    //public class PropertyPathsItemsSource : IItemsSource
-    //{
-    //    #region public functions
+    public class PropertyPathsItemsSource : IItemsSource
+    {
+        #region public functions
 
-    //    public ItemCollection GetValues()
-    //    {
-    //        var collection = new ItemCollection();
-    //        var genericDataEngine = DsProject.Instance.DataEngine;
-    //        foreach (ProcessModelPropertyInfo modelTagPropertyInfo in genericDataEngine.ModelTagPropertyInfosCollection)
-    //            collection.Add(modelTagPropertyInfo.PropertyPath,
-    //                modelTagPropertyInfo.TagType + @": " + modelTagPropertyInfo.PropertyPathToDisplay);
-    //        return collection;
-    //    }
+        public ItemCollection GetValues()
+        {
+            var collection = new ItemCollection();
+            var genericDataEngine = DsProject.Instance.DataEngine;
+            foreach (ProcessModelPropertyInfo modelTagPropertyInfo in genericDataEngine.ModelTagPropertyInfosCollection)
+                collection.Add(modelTagPropertyInfo.PropertyPath,
+                    modelTagPropertyInfo.TagType + @": " + modelTagPropertyInfo.PropertyPathToDisplay);
+            return collection;
+        }
 
-    //    #endregion
-    //}
+        #endregion
+    }
 }

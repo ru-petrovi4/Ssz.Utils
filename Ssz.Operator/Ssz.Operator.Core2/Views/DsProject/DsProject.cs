@@ -488,7 +488,7 @@ namespace Ssz.Operator.Core
         [DsCategory(ResourceStrings.BasicCategory)]
         [DsDisplayName(ResourceStrings.DsProject_DataEngineGuidAndName)]
         [PropertyOrder(9)]
-        //[ItemsSource(typeof(DataEngineInfoItemsSource))]
+        [ItemsSource(typeof(DataEngineInfoItemsSource))]
         public GuidAndName DataEngineGuidAndName
         {
             get => _dataEngineGuidAndName;
@@ -532,7 +532,7 @@ namespace Ssz.Operator.Core
         [DsCategory(ResourceStrings.BasicCategory)]
         [DsDisplayName(ResourceStrings.DsProjectDrawingsStoreMode)]
         [PropertyOrder(11)]
-        //[ItemsSource(typeof(DsProjectDrawingsStoreModeItemsSource))]
+        [ItemsSource(typeof(DsProjectDrawingsStoreModeItemsSource))]
         public DrawingsStoreModeEnum DrawingsStoreModeForUser
         {
             get => DrawingsStoreMode;
@@ -668,13 +668,13 @@ namespace Ssz.Operator.Core
         [DsCategory(ResourceStrings.DataCategory)]
         [DsDisplayName(ResourceStrings.DsProject_DefaultServerAddress)]
         [PropertyOrder(2)]
-        //[ItemsSource(typeof(DefaultServerAddress_ItemsSource), true)]
+        [ItemsSource(typeof(DefaultServerAddress_ItemsSource), true)]
         public string DefaultServerAddress { get; set; } = @"";
 
         [DsCategory(ResourceStrings.DataCategory)]
         [DsDisplayName(ResourceStrings.DsProject_DefaultSystemNameToConnect)]
         [PropertyOrder(3)]
-        //[ItemsSource(typeof(DefaultSystemNameToConnect_ItemsSource), true)]
+        [ItemsSource(typeof(DefaultSystemNameToConnect_ItemsSource), true)]
         public string DefaultSystemNameToConnect { get; set; } = @"";
 
         /// <summary>        
@@ -1399,38 +1399,38 @@ namespace Ssz.Operator.Core
             CreateBackupAndWarn
         }
 
-        //public class DefaultServerAddress_ItemsSource : IItemsSource
-        //{
-        //    #region public functions
+        public class DefaultServerAddress_ItemsSource : IItemsSource
+        {
+            #region public functions
 
-        //    public ItemCollection GetValues()
-        //    {
-        //        return new()
-        //        {
-        //            "https://localhost:60060/"                    
-        //        };
-        //    }
+            public ItemCollection GetValues()
+            {
+                return new()
+                {
+                    "https://localhost:60060/"                    
+                };
+            }
 
-        //    #endregion
-        //}
+            #endregion
+        }
 
-        //public class DefaultSystemNameToConnect_ItemsSource : IItemsSource
-        //{
-        //    #region public functions
+        public class DefaultSystemNameToConnect_ItemsSource : IItemsSource
+        {
+            #region public functions
 
-        //    public ItemCollection GetValues()
-        //    {
-        //        return new()
-        //        {
-        //            @"",
-        //            @"MODEL",
-        //            @"PLATFORM",
-        //            @"USO",
-        //        };
-        //    }
+            public ItemCollection GetValues()
+            {
+                return new()
+                {
+                    @"",
+                    @"MODEL",
+                    @"PLATFORM",
+                    @"USO",
+                };
+            }
 
-        //    #endregion
-        //}
+            #endregion
+        }
 
         public enum DrawingsStoreModeEnum
         {
@@ -1438,38 +1438,38 @@ namespace Ssz.Operator.Core
             XamlMode = 1
         }
 
-        //public class DsProjectDrawingsStoreModeItemsSource : IItemsSource
-        //{
-        //    #region public functions
+        public class DsProjectDrawingsStoreModeItemsSource : IItemsSource
+        {
+            #region public functions
 
-        //    public ItemCollection GetValues()
-        //    {
-        //        var result = new ItemCollection();
-        //        result.Add(DrawingsStoreModeEnum.BinMode, Resources.DrawingsStoreBinMode);
-        //        result.Add(DrawingsStoreModeEnum.XamlMode, Resources.DrawingsStoreXamlMode);
-        //        return result;
-        //    }
+            public ItemCollection GetValues()
+            {
+                var result = new ItemCollection();
+                result.Add(DrawingsStoreModeEnum.BinMode, Resources.DrawingsStoreBinMode);
+                result.Add(DrawingsStoreModeEnum.XamlMode, Resources.DrawingsStoreXamlMode);
+                return result;
+            }
 
-        //    #endregion
-        //}
+            #endregion
+        }
 
-        //public class DataEngineInfoItemsSource : IItemsSource
-        //{
-        //    #region public functions
+        public class DataEngineInfoItemsSource : IItemsSource
+        {
+            #region public functions
 
-        //    public ItemCollection GetValues()
-        //    {
-        //        var itemCollection = new ItemCollection();
-        //        foreach (DataEngineBase dataEngine in AddonsHelper.GetDataEngines())
-        //            itemCollection.Add(new GuidAndName
-        //                {
-        //                    Guid = dataEngine.Guid
-        //                },
-        //                dataEngine.NameToDisplay);
-        //        return itemCollection;
-        //    }
+            public ItemCollection GetValues()
+            {
+                var itemCollection = new ItemCollection();
+                foreach (DataEngineBase dataEngine in AddonsManager.GetDataEngines())
+                    itemCollection.Add(new GuidAndName
+                        {
+                            Guid = dataEngine.Guid
+                        },
+                        dataEngine.NameToDisplay);
+                return itemCollection;
+            }
 
-        //    #endregion
-        //}
+            #endregion
+        }
     }
 }
