@@ -44,11 +44,11 @@ using Ssz.Utils.Avalonia;
 
 namespace Ssz.Operator.Core
 {
-    //[DsCategoryOrder(ResourceStrings.AddonsCategory, 0)]
-    //[DsCategoryOrder(ResourceStrings.BasicCategory, 1)]
-    //[DsCategoryOrder(ResourceStrings.DataCategory, 2)]
-    //[DsCategoryOrder(ResourceStrings.BehaviourCategory, 3)]
-    //[DsCategoryOrder(ResourceStrings.AppInfoCategory, 4)]
+    [DsCategoryOrder(ResourceStrings.AddonsCategory, 0)]
+    [DsCategoryOrder(ResourceStrings.BasicCategory, 1)]
+    [DsCategoryOrder(ResourceStrings.DataCategory, 2)]
+    [DsCategoryOrder(ResourceStrings.BehaviourCategory, 3)]
+    [DsCategoryOrder(ResourceStrings.AppInfoCategory, 4)]
     public partial class DsProject : ViewModelBase,        
         IDsContainer,
         IUsedAddonsInfo

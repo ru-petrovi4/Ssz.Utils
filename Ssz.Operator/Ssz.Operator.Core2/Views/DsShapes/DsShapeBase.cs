@@ -27,16 +27,16 @@ using Ssz.Utils.MonitoredUndo;
 
 namespace Ssz.Operator.Core.DsShapes
 {
-    //[DsCategoryOrder(ResourceStrings.BasicCategory, 1)]
-    //[DsCategoryOrder(ResourceStrings.PrototypeDsShapeDrawingCategory, 2)]
-    //[DsCategoryOrder(ResourceStrings.MainCategory, 3)]
-    //[DsCategoryOrder(ResourceStrings.DataCategory, 4)]
-    //[DsCategoryOrder(ResourceStrings.AppearanceCategory, 5)]
-    //[DsCategoryOrder(ResourceStrings.BehaviourCategory, 6)]
-    //[DsCategoryOrder(ResourceStrings.ToolTipCategory, 7)]
-    //[DsCategoryOrder(ResourceStrings.GeometryCategory, 8)]
-    //[DsCategoryOrder(ResourceStrings.GeometryAdvancedCategory, 9)]
-    //[DsCategoryOrder(ResourceStrings.Geometry3DCategory, 10)]
+    [DsCategoryOrder(ResourceStrings.BasicCategory, 1)]
+    [DsCategoryOrder(ResourceStrings.PrototypeDsShapeDrawingCategory, 2)]
+    [DsCategoryOrder(ResourceStrings.MainCategory, 3)]
+    [DsCategoryOrder(ResourceStrings.DataCategory, 4)]
+    [DsCategoryOrder(ResourceStrings.AppearanceCategory, 5)]
+    [DsCategoryOrder(ResourceStrings.BehaviourCategory, 6)]
+    [DsCategoryOrder(ResourceStrings.ToolTipCategory, 7)]
+    [DsCategoryOrder(ResourceStrings.GeometryCategory, 8)]
+    [DsCategoryOrder(ResourceStrings.GeometryAdvancedCategory, 9)]
+    [DsCategoryOrder(ResourceStrings.Geometry3DCategory, 10)]
     public abstract class DsShapeBase : IOwnedDataSerializable,
         INotifyPropertyChanged,
         IDsItem, ISupportsUndo,

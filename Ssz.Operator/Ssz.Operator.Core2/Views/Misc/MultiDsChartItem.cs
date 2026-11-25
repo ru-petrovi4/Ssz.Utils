@@ -15,8 +15,8 @@ using Ssz.Utils;
 
 namespace Ssz.Operator.Core
 {
-    //[DsCategoryOrder(ResourceStrings.MainCategory, 3)]
-    //[DsCategoryOrder(ResourceStrings.DataCategory, 4)]
+    [DsCategoryOrder(ResourceStrings.MainCategory, 3)]
+    [DsCategoryOrder(ResourceStrings.DataCategory, 4)]
     public class MultiDsChartItem :
         OwnedDataSerializableAndCloneable,
         IDsItem

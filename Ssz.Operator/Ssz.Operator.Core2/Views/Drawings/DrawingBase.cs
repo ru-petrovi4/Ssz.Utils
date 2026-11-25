@@ -28,11 +28,11 @@ using OwnedDataSerializableAndCloneable = Ssz.Operator.Core.Utils.OwnedDataSeria
 
 namespace Ssz.Operator.Core.Drawings
 {
-    //[DsCategoryOrder(ResourceStrings.BasicCategory, 1)]
-    //[DsCategoryOrder(ResourceStrings.DataCategory, 2)]
-    //[DsCategoryOrder(ResourceStrings.AppearanceCategory, 3)]
-    //[DsCategoryOrder(ResourceStrings.DrawingCategory, 4)]
-    //[DsCategoryOrder(ResourceStrings.DsPageTypeCategory, 5)]
+    [DsCategoryOrder(ResourceStrings.BasicCategory, 1)]
+    [DsCategoryOrder(ResourceStrings.DataCategory, 2)]
+    [DsCategoryOrder(ResourceStrings.AppearanceCategory, 3)]
+    [DsCategoryOrder(ResourceStrings.DrawingCategory, 4)]
+    [DsCategoryOrder(ResourceStrings.DsPageTypeCategory, 5)]
     //[ContentProperty(@"DsShapesArray")] // For XAML serialization. Content property must be of type object or string.
     public abstract partial class DrawingBase : OwnedDataSerializableAndCloneable,
         INotifyPropertyChanged,

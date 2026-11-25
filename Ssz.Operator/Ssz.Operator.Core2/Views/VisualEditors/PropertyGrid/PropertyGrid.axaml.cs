@@ -188,12 +188,18 @@ namespace Ssz.Operator.Core.VisualEditors
         }
 
         /// <summary>
-        ///     Where a category sits among the others, when the type says so.
+        ///     Where a category sits among the others, when the type or one it derives from says so;
+        ///     the categories it says nothing of follow, by their names, as in the WPF grid.
+        ///     <para>
+        ///         The attributes are read from the type itself: TypeDescriptor keeps only one
+        ///         attribute of a kind, and a type carries one of these for each of its categories.
+        ///     </para>
         /// </summary>
         private static int GetCategoryOrder(object selectedObject, string category)
         {
-            foreach (DsCategoryOrderAttribute attribute in
-                     TypeDescriptor.GetAttributes(selectedObject).OfType<DsCategoryOrderAttribute>())
+            foreach (DsCategoryOrderAttribute attribute in selectedObject.GetType()
+                         .GetCustomAttributes(typeof(DsCategoryOrderAttribute), true)
+                         .OfType<DsCategoryOrderAttribute>())
                 if (attribute.Category == category)
                     return attribute.Order;
 

@@ -6,44 +6,120 @@
              mc:Ignorable="d"
              x:Class="Ssz.Operator.Core.VisualEditors.PropertyGrid"
              x:DataType="editors:PropertyGrid"
-             x:Name="Root">
+             x:Name="Root"
+             FontSize="12">
+  <!-- The grid is as dense as the WPF one was: rows of about 22 pixels, the categories as grey bands,
+       and the properties that open into their own with a small arrow on the left. -->
   <UserControl.Resources>
+    <!-- The sizes the controls of the theme take from resources. -->
+    <x:Double x:Key="ControlContentThemeFontSize">12</x:Double>
+    <x:Double x:Key="ComboBoxMinHeight">22</x:Double>
+    <Thickness x:Key="ComboBoxPadding">6,1,0,1</Thickness>
+    <x:Double x:Key="CheckBoxMinHeight">20</x:Double>
+
+    <!-- The arrow a category or a property is opened and closed with. -->
+    <ControlTheme x:Key="PropertyGridChevronButton" TargetType="ToggleButton">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+      <Setter Property="Width" Value="14" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}">
+            <Path Name="PART_Arrow" Data="M 0 0 L 4 4 L 0 8 Z" Fill="{TemplateBinding Foreground}"
+                  HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:checked /template/ Path#PART_Arrow">
+        <Setter Property="RenderTransform" Value="rotate(90deg)" />
+      </Style>
+      <Style Selector="^:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseHighBrush}" />
+      </Style>
+    </ControlTheme>
+
+    <!-- Every expander in the grid - a category, a property that opens into its own, an addon - is
+         a header with the arrow on its left and the content below. Only the arrow opens and closes
+         it, so that the editor in the header of a property can be used as any other. -->
+    <ControlTheme x:Key="{x:Type Expander}" TargetType="Expander">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <DockPanel>
+            <Border Name="PART_HeaderBorder" DockPanel.Dock="Top" MinHeight="22"
+                    Background="{TemplateBinding Background}">
+              <DockPanel>
+                <ToggleButton DockPanel.Dock="Left" Theme="{StaticResource PropertyGridChevronButton}"
+                              IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}" />
+                <ContentPresenter Name="PART_HeaderPresenter"
+                                  Content="{TemplateBinding Header}"
+                                  ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                  VerticalAlignment="Center"
+                                  HorizontalContentAlignment="Stretch" />
+              </DockPanel>
+            </Border>
+            <ContentPresenter Name="PART_ContentPresenter"
+                              IsVisible="{TemplateBinding IsExpanded}"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Padding="{TemplateBinding Padding}"
+                              HorizontalContentAlignment="Stretch" />
+          </DockPanel>
+        </ControlTemplate>
+      </Setter>
+      <!-- A category is a grey band with its name in bold. -->
+      <Style Selector="^.category /template/ Border#PART_HeaderBorder">
+        <Setter Property="Background" Value="{DynamicResource SystemControlBackgroundBaseLowBrush}" />
+      </Style>
+      <Style Selector="^.category /template/ ContentPresenter#PART_HeaderPresenter">
+        <Setter Property="FontWeight" Value="SemiBold" />
+      </Style>
+    </ControlTheme>
+
     <!-- One row: the name of the property and its editor. A property with no name of its own (the
-         list of the addons, for one) gives the whole row to its editor. -->
+         list of the addons, for one) gives the whole row to its editor. A row that does not open
+         leaves room for the arrow, so that the names of all the rows line up. -->
     <DataTemplate x:Key="PropertyItemTemplate" DataType="editors:PropertyItemViewModel">
-      <Panel>
-        <!-- A property that has properties of its own opens into them, which is how
-             the bindings and the converters of a shape are reached. -->
-        <Expander IsVisible="{Binding IsExpandable}" Margin="0,1"
-                  HorizontalAlignment="Stretch" Padding="0">
-          <Expander.Header>
-            <Grid ColumnDefinitions="*,6,3*" ToolTip.Tip="{Binding Description}">
-              <TextBlock Grid.Column="0" VerticalAlignment="Center"
-                         TextTrimming="CharacterEllipsis"
-                         IsVisible="{Binding HasDisplayName}"
-                         Text="{Binding DisplayName}" />
-              <editors:PropertyValueEditor Grid.Column="{Binding EditorColumn}"
-                                           Grid.ColumnSpan="{Binding EditorColumnSpan}" />
-            </Grid>
-          </Expander.Header>
+      <Border Classes="row">
+        <Panel>
+          <!-- A property that has properties of its own opens into them, which is how
+               the bindings and the converters of a shape are reached. -->
+          <Expander IsVisible="{Binding IsExpandable}">
+            <Expander.Header>
+              <Grid ColumnDefinitions="2*,4,3*" ToolTip.Tip="{Binding Description}">
+                <TextBlock Grid.Column="0" VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis"
+                           IsVisible="{Binding HasDisplayName}"
+                           Text="{Binding DisplayName}" />
+                <editors:PropertyValueEditor Grid.Column="{Binding EditorColumn}"
+                                             Grid.ColumnSpan="{Binding EditorColumnSpan}" />
+              </Grid>
+            </Expander.Header>
 
-          <!-- As in the WPF grid, the properties of the value follow one another without
-               categories of their own. -->
-          <editors:PropertyGrid ShowTitle="False" IsCategorized="False" Margin="12,0,0,0"
-                                SelectedObject="{Binding ObjectValue}" />
-        </Expander>
+            <!-- As in the WPF grid, the properties of the value follow one another without
+                 categories of their own. -->
+            <editors:PropertyGrid ShowTitle="False" IsCategorized="False" Margin="10,0,0,0"
+                                  SelectedObject="{Binding ObjectValue}" />
+          </Expander>
 
-        <Grid IsVisible="{Binding !IsExpandable}"
-              ColumnDefinitions="*,6,3*" Margin="0,1"
-              ToolTip.Tip="{Binding Description}">
-          <TextBlock Grid.Column="0" VerticalAlignment="Center"
-                     TextTrimming="CharacterEllipsis"
-                     IsVisible="{Binding HasDisplayName}"
-                     Text="{Binding DisplayName}" />
-          <editors:PropertyValueEditor Grid.Column="{Binding EditorColumn}"
-                                       Grid.ColumnSpan="{Binding EditorColumnSpan}" />
-        </Grid>
-      </Panel>
+          <Grid IsVisible="{Binding !IsExpandable}"
+                ColumnDefinitions="2*,4,3*" Margin="14,0,0,0" MinHeight="22"
+                ToolTip.Tip="{Binding Description}">
+            <TextBlock Grid.Column="0" VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"
+                       IsVisible="{Binding HasDisplayName}"
+                       Text="{Binding DisplayName}" />
+            <editors:PropertyValueEditor Grid.Column="{Binding EditorColumn}"
+                                         Grid.ColumnSpan="{Binding EditorColumnSpan}"
+                                         VerticalAlignment="Center" />
+          </Grid>
+        </Panel>
+      </Border>
     </DataTemplate>
   </UserControl.Resources>
 
@@ -63,9 +139,9 @@
                       ItemsSource="{Binding #Root.Categories}">
           <ItemsControl.ItemTemplate>
             <DataTemplate DataType="editors:PropertyCategoryViewModel">
-              <Expander IsExpanded="True" HorizontalAlignment="Stretch" Margin="0,0,0,2">
+              <Expander Classes="category" IsExpanded="True">
                 <Expander.Header>
-                  <TextBlock FontWeight="SemiBold" Text="{Binding Header}" />
+                  <TextBlock Text="{Binding Header}" />
                 </Expander.Header>
 
                 <ItemsControl ItemsSource="{Binding Items}"
@@ -83,9 +159,42 @@
   </Grid>
 
   <UserControl.Styles>
-    <!-- A property that opens into its own properties gets the plainer header of the two. -->
-    <Style Selector="Expander > Grid">
-      <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <!-- A thin line under each row, as the WPF grid had. -->
+    <Style Selector="Border.row">
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+      <Setter Property="Padding" Value="0,0,2,0" />
+    </Style>
+
+    <!-- The editors are as low as a row. -->
+    <Style Selector="TextBox">
+      <Setter Property="MinHeight" Value="20" />
+      <Setter Property="Padding" Value="4,1" />
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="MinHeight" Value="20" />
+    </Style>
+    <Style Selector="CheckBox">
+      <Setter Property="MinHeight" Value="20" />
+      <Setter Property="Padding" Value="4,0,0,0" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="MinHeight" Value="20" />
+      <Setter Property="Padding" Value="6,1" />
+    </Style>
+    <Style Selector="DataGrid">
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="DataGridRow">
+      <Setter Property="MinHeight" Value="22" />
+    </Style>
+    <Style Selector="DataGridCell">
+      <Setter Property="MinHeight" Value="22" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="DataGridColumnHeader">
+      <Setter Property="MinHeight" Value="22" />
+      <Setter Property="Padding" Value="4,0" />
     </Style>
   </UserControl.Styles>
 </UserControl>

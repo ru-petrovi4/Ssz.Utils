@@ -1,11 +1,16 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
+using Avalonia.Controls.Documents;
+using Avalonia.Controls.Presenters;
 using Ssz.Operator.Core.Constants;
 using Ssz.Utils;
 
@@ -43,6 +48,14 @@ namespace Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors.DsConstantsCol
             _refreshTimer.Tick += (_, _) =>
             {
                 if (!_isEditing) RefreshForPropertyGrid();
+            };
+
+            // Once the table first has a width, its columns are fitted to what they hold.
+            MainDataGrid.SizeChanged += (_, e) =>
+            {
+                if (_areColumnsFitted || e.NewSize.Width <= 0) return;
+                _areColumnsFitted = true;
+                Dispatcher.UIThread.Post(FitColumns, DispatcherPriority.Background);
             };
         }
 
@@ -127,6 +140,123 @@ namespace Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors.DsConstantsCol
         {
             RefreshForPropertyGrid();
         }
+
+        /// <summary>
+        ///     Makes each column as wide as the longest text in it, its header included, so that the
+        ///     values filled in are seen whole as far as the table is wide enough. The description
+        ///     takes what is left. The author may resize the columns afterwards.
+        /// </summary>
+        private void FitColumns()
+        {
+            if (_dsConstantsCollectionViewModel is null) return;
+            ObservableCollection<DsConstantViewModel> rows = _dsConstantsCollectionViewModel.EditedCollection;
+            int columnsCount = MainDataGrid.Columns.Count;
+
+            // The text is measured in the font the cells are drawn in, which the theme may set apart
+            // from that of the table.
+            TextBlock? cellTextBlock = MainDataGrid.GetVisualDescendants().OfType<DataGridCell>()
+                .SelectMany(c => c.GetVisualDescendants().OfType<TextBlock>()).FirstOrDefault();
+            Control fontSource = cellTextBlock ?? (Control)MainDataGrid;
+            var typeface = new Typeface(TextElement.GetFontFamily(fontSource), TextElement.GetFontStyle(fontSource),
+                TextElement.GetFontWeight(fontSource));
+            double fontSize = TextElement.GetFontSize(fontSource);
+            double MeasureText(string? text)
+            {
+                if (String.IsNullOrEmpty(text)) return 0;
+                return new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface,
+                    fontSize, null).WidthIncludingTrailingWhitespace;
+            }
+
+            // A header takes more than its text: its padding, the line between the columns and the
+            // room the theme keeps for the sort arrow even where nothing is sorted. How much is
+            // seen on a header that is shown; its text has a font of its own.
+            DataGridColumnHeader? shownHeader = MainDataGrid.GetVisualDescendants().OfType<DataGridColumnHeader>()
+                .FirstOrDefault(h => h.Content is string && h.Bounds.Width > 0);
+            ContentPresenter? shownHeaderPresenter = shownHeader?.GetVisualDescendants().OfType<ContentPresenter>()
+                .FirstOrDefault(c => c.Name == @"PART_ContentPresenter");
+            double headerExtra = shownHeader is not null && shownHeaderPresenter is not null
+                ? shownHeader.Bounds.Width - shownHeaderPresenter.Bounds.Width + HeaderSlack
+                : DefaultHeaderExtra;
+            Control headerFontSource = (Control?)shownHeaderPresenter?.GetVisualDescendants().OfType<TextBlock>()
+                .FirstOrDefault() ?? fontSource;
+            var headerTypeface = new Typeface(TextElement.GetFontFamily(headerFontSource),
+                TextElement.GetFontStyle(headerFontSource), TextElement.GetFontWeight(headerFontSource));
+            double headerFontSize = TextElement.GetFontSize(headerFontSource);
+            double MeasureHeader(string? text)
+            {
+                if (String.IsNullOrEmpty(text)) return 0;
+                return new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
+                    headerTypeface, headerFontSize, null).WidthIncludingTrailingWhitespace;
+            }
+
+            var desired = new double[columnsCount];
+            for (var columnIndex = 0; columnIndex < columnsCount; columnIndex += 1)
+            {
+                double width = MeasureHeader(MainDataGrid.Columns[columnIndex].Header as string) + headerExtra;
+                foreach (DsConstantViewModel row in rows)
+                {
+                    double cellWidth = MeasureText(GetField(row, columnIndex));
+                    if (columnIndex == ValueColumnIndex)
+                        cellWidth += row.IsColor ? ValueCellPadding + ColorSwatchWidth : ValueCellPadding;
+                    else
+                        cellWidth += TextCellPadding;
+                    width = Math.Max(width, cellWidth);
+                }
+
+                desired[columnIndex] = Math.Max(MinColumnWidth, Math.Ceiling(width));
+            }
+
+            // What the columns can have: the table less its border and, when the rows do not all fit
+            // in its height, its vertical scroll bar.
+            double available = MainDataGrid.Bounds.Width - 2;
+            if (rows.Count * RowHeightEstimate + RowHeightEstimate > MainDataGrid.MaxHeight)
+                available -= ScrollBarWidth;
+            if (available <= 0) return;
+
+            // The description is what matters least: the name, the value and the type are given what
+            // they need first, the description what is left. Only when even those three do not fit
+            // do they share the width, the narrowest first, each taking what it needs up to an equal
+            // share of what is left.
+            int descColumnIndex = columnsCount - 1;
+            var widths = new double[columnsCount];
+            double forOthers = available - Math.Min(desired[descColumnIndex], MinDescColumnWidth);
+            double othersDesired = desired.Take(descColumnIndex).Sum();
+            if (othersDesired <= forOthers)
+            {
+                Array.Copy(desired, widths, descColumnIndex);
+            }
+            else
+            {
+                double remaining = forOthers;
+                int left = descColumnIndex;
+                foreach (int columnIndex in Enumerable.Range(0, descColumnIndex).OrderBy(i => desired[i]))
+                {
+                    double width = Math.Max(MinColumnWidth, Math.Min(desired[columnIndex], remaining / left));
+                    widths[columnIndex] = Math.Floor(width);
+                    remaining -= widths[columnIndex];
+                    left -= 1;
+                }
+            }
+
+            for (var columnIndex = 0; columnIndex < descColumnIndex; columnIndex += 1)
+                MainDataGrid.Columns[columnIndex].Width = new DataGridLength(widths[columnIndex]);
+            // The description takes the rest of the width, whatever it is.
+            DataGridColumn descColumn = MainDataGrid.Columns[descColumnIndex];
+            descColumn.MinWidth = MinColumnWidth;
+            descColumn.Width = new DataGridLength(1, DataGridLengthUnitType.Star);
+        }
+
+        // What a cell or a header adds to its text: the margins of the text and the line between
+        // the columns.
+        private const double TextCellPadding = 26;
+        private const double ValueCellPadding = 12;
+        private const double ColorSwatchWidth = 28;
+        private const double DefaultHeaderExtra = 45;
+        private const double HeaderSlack = 2;
+        private const double MinColumnWidth = 40;
+        private const double MinDescColumnWidth = 60;
+        private const double RowHeightEstimate = 24;
+        private const double ScrollBarWidth = 14;
 
         /// <summary>
         ///     An empty row. One of the project's own constants never says its value is inherited.
@@ -311,6 +441,8 @@ namespace Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors.DsConstantsCol
         private readonly DispatcherTimer _refreshTimer;
 
         private bool _isEditing;
+
+        private bool _areColumnsFitted;
 
         #endregion
     }
