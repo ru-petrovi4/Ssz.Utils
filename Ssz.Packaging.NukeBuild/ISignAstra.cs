@@ -13,9 +13,6 @@ namespace Ssz.Packaging.NukeBuild;
 /// </summary>
 public interface ISignAstra : ILinuxPackagesBuild
 {
-    [Parameter("Sign .deb packages for Astra Linux SE, default: true")]
-    bool? AstraSign => TryGetValue<bool?>(() => AstraSign);
-
     [Parameter("ssh host (or alias from ~/.ssh/config) of the Astra Linux signing machine with bsign-integrator; key-based ssh login is required")]
     string? AstraSignSshHost => TryGetValue(() => AstraSignSshHost);
 
@@ -29,16 +26,13 @@ public interface ISignAstra : ILinuxPackagesBuild
     string? AstraSignRootKeyFiles => TryGetValue(() => AstraSignRootKeyFiles) ??
         "/etc/digsig/primary_key_2018.gpg /etc/digsig/partners_rbt_root_key_2018.gpg";
 
-    bool IsAstraSignEnabled => AstraSign ?? true;
-
     AbsolutePath AstraSignedDirectory => TemporaryDirectory / "AstraSigned";
 
-    IEnumerable<LinuxPackage> AstraSignPackages => LinuxPackages.Where(p => p.BuildDeb && p.AstraSign);
+    IEnumerable<LinuxPackage> AstraSignPackages => LinuxPackages.Where(p => p.BuildDeb);
 
     Target SignAstra => _ => _
         .Description("Signs executable files of .deb packages for Astra Linux SE")
-        .DependsOn<ILinuxPackagesBuild>(x => x.PreparePackageFiles)
-        .OnlyWhenDynamic(() => IsAstraSignEnabled)
+        .DependsOn<ILinuxPackagesBuild>(x => x.PreparePackageFiles)        
         .Requires(() => AstraSignSshHost)
         .Requires(() => AstraSignSecretKeyFile)
         .Requires(() => AstraSignPasswordFile)
@@ -68,9 +62,6 @@ public interface ISignAstra : ILinuxPackagesBuild
     /// </summary>
     AbsolutePath GetDebProgramFilesDir(LinuxPackage package)
     {
-        if (!IsAstraSignEnabled || !package.AstraSign)
-            return package.ProgramFilesSourceDir;
-
         AbsolutePath signedDir = AstraSignedDirectory / package.FileName;
         Assert.True(signedDir.DirectoryExists(),
             $"No signed files for {package} in {signedDir}. Run target SignAstra (do not skip it) or disable signing: --astra-sign false");

@@ -22,6 +22,53 @@ public interface IPackDeb : ILinuxPackagesBuild
 
     Target PackDeb => _ => _
         .Description("Builds .deb packages")
+        .DependsOn<ILinuxPackagesBuild>(x => x.PreparePackageFiles)        
+        .Executes(() =>
+        {
+            PackagesOutputDirectory.CreateDirectory();            
+
+            foreach (LinuxPackage package in LinuxPackages.Where(p => p.BuildDeb))
+            {
+                AbsolutePath programFilesDir = package.ProgramFilesSourceDir;
+                AbsolutePath debPath = PackagesOutputDirectory / (package.FileName + ".deb");
+                Log.Information("Building {DebPath} from {Dir}", debPath, programFilesDir);
+
+                NukeBuildEngine.Execute(
+                    new DebTask
+                    {
+                        ProgramFiles_SourceDir = programFilesDir,
+                        ProgramFiles_DestinationDir = package.ProgramFilesDestinationDir,
+                        ProgramFiles_Metadata = package.ProgramFiles.Select(f => f.ToTaskItem("/lib/systemd/system")).ToArray(),
+                        ProgramData_SourceDir = package.ProgramDataSourceDir,
+                        ProgramData_DestinationDir = package.ProgramDataDestinationDir,
+                        ProgramData_Metadata = package.ProgramData.Select(f => f.ToTaskItem("/lib/systemd/system")).ToArray(),
+                        LinuxFolders = package.LinuxFolders.Select(f => f.ToTaskItem()).ToArray(),
+                        DebPath = debPath,
+                        DebTarPath = TemporaryDirectory / (package.FileName + ".deb.tar"),
+                        DebTarXzPath = TemporaryDirectory / (package.FileName + ".deb.tar.xz"),
+                        Version = PackagesVersion,
+                        PackageName = package.PackageName,
+                        Maintainer = PackagesVendor,
+                        Description = package.Description,
+                        DebPackageArchitecture = DebPackageArchitecture,
+                        Section = DebSection,
+                        Homepage = PackagesHomepage,
+                        Priority = DebPriority,
+                        CreateUser = package.CreateUser,
+                        UserName = package.UserName,
+                        InstallService = package.InstallService,
+                        ServiceName = package.ServiceName,
+                        PreInstallScript = package.DebScripts.PreInstall,
+                        PostInstallScript = package.DebScripts.PostInstall,
+                        PreRemoveScript = package.DebScripts.PreRemove,
+                        PostRemoveScript = package.DebScripts.PostRemove,
+                    },
+                    $"Building {debPath}");
+            }
+        });
+
+    Target PackDebAstra => _ => _
+        .Description("Builds .deb packages")
         .DependsOn<ILinuxPackagesBuild>(x => x.PreparePackageFiles)
         .TryDependsOn<ISignAstra>(x => x.SignAstra)
         .Executes(() =>
@@ -30,8 +77,6 @@ public interface IPackDeb : ILinuxPackagesBuild
             var signAstra = this as ISignAstra;
             if (signAstra is null)
                 Log.Warning("Astra Linux signing is not configured for this build, .deb packages contain unsigned files");
-            else if (!signAstra.IsAstraSignEnabled)
-                Log.Warning("Astra Linux signing is disabled (--astra-sign false), .deb packages contain unsigned files");
 
             foreach (LinuxPackage package in LinuxPackages.Where(p => p.BuildDeb))
             {

@@ -97,12 +97,7 @@ public sealed class LinuxPackage
     /// <summary>
     ///     Build .rpm package (RED OS, ALT, ROSA...).
     /// </summary>
-    public bool BuildRpm { get; init; }
-
-    /// <summary>
-    ///     Sign executable files in <see cref="ProgramFilesSourceDir"/> for Astra Linux SE (.deb only).
-    /// </summary>
-    public bool AstraSign { get; init; } = true;
+    public bool BuildRpm { get; init; }    
 
     public override string ToString() => PackageName;
 }
