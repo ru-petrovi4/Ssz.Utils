@@ -566,7 +566,7 @@
     <value>Current Content:</value>
   </data>
   <data name="ContentEditorSelectFileButtonText" xml:space="preserve">
-    <value>Select File (image, animated GIF, XPS, OXPS, XAML, HTML)</value>
+    <value>Select File (image, animated GIF, SVG, XAML)</value>
   </data>
   <data name="ContentEditorSelectFileFromLibraryButtonText" xml:space="preserve">
     <value>Select Image from Library</value>
@@ -2341,6 +2341,9 @@ If expression must results to boolean value."</value>
   </data>
   <data name="XamlConverterWindowIfExpression" xml:space="preserve">
     <value>If expression is true (first true row is executed)</value>
+  </data>
+  <data name="ImageFileReadError" xml:space="preserve">
+    <value>Cannot read the file as a picture. A picture may be PNG, JPEG, BMP, GIF, SVG, ICO, TIFF or WEBP; see error log for details.</value>
   </data>
   <data name="XamlFileReadError" xml:space="preserve">
     <value>Cannot read XAML file. See error log for details.</value>

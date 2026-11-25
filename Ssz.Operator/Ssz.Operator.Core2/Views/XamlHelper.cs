@@ -305,52 +305,7 @@ namespace Ssz.Operator.Core
                     return null;
 
                 return UIDispatcherInvoke<object?>(() =>
-                {
-                    try
-                    {
-                        Stretch stretch = Stretch.Fill;
-                        if (xamlDesc.TryGetValue(@"Stretch", out string? stretchString) && !String.IsNullOrEmpty(stretchString))
-                            stretch = new Any(stretchString).ValueAs<Stretch>(false);
-                        string extension = Path.GetExtension(defaultValue) ?? @"";
-                        switch (extension.ToUpperInvariant())
-                        {
-                            case ".GIF":
-                            {
-                                // Not Avalonia.Labs.Gif: that one animates through the compositor, and a
-                                // rendering into a bitmap never sees it - the panorama draws its whole
-                                // page into one.
-                                var image = new AnimatedImage
-                                {
-                                    Stretch = stretch,
-                                    Source = stream
-                                };
-                                return image;
-                            }
-                            case ".SVG":
-                                var svgSource = SvgSource.LoadFromStream(stream);
-                                stream.Dispose();
-                                return new Image()
-                                {
-                                    Source = new Avalonia.Svg.Skia.SvgImage() { Source = svgSource },
-                                    Stretch = stretch
-                                };
-                            default:
-                                var bitmap = new Bitmap(stream);
-                                stream.Dispose();
-                                return new Image()
-                                {
-                                    Source = bitmap,
-                                    Stretch = stretch
-                                };
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        DsProject.LoggersSet.Logger.LogError(ex, @"");
-                        return null;
-                    }
-                });
-                
+                    LoadFileContent(stream, Path.GetExtension(defaultValue) ?? @"", GetDescStretch(xamlDesc)));
             }
             catch (Exception ex)
             {
@@ -401,6 +356,10 @@ namespace Ssz.Operator.Core
 
                 desc[@"Stretch"] = new Any(stretch).ValueAsString(false);
 
+                // A picture named by its file carries its stretch in what names it.
+                if (String.IsNullOrWhiteSpace(GetXamlWithoutDesc(xaml)))
+                    return AddXamlDesc(null, desc);
+
                 var previewContent = Load(xaml) as Control;
                 if (previewContent is null) return xaml;
 
@@ -444,91 +403,79 @@ namespace Ssz.Operator.Core
             return XamlObjectWriter.Save(brush);
         }
 
+        /// <summary>
+        ///     The content of a shape made from a file: a picture or a XAML file.
+        ///     <para>
+        ///         A picture is not written as XAML, as WPF did: the content only names the file and how
+        ///         it fills the shape (<see cref="LoadFromXamlWithDescAsync" /> reads it), and the file
+        ///         is copied into the files of the drawing when the drawing is saved. A XAML file is
+        ///         taken as it is. Anything else is refused.
+        ///     </para>
+        /// </summary>
         public static string GetXamlWithAbsolutePaths(FileInfo fileInfo, Stretch stretch, out Size? contentOriginalSize)
         {
             contentOriginalSize = null;
 
-            return @"";
+            string extension = fileInfo.Extension.ToUpperInvariant();
+            if (extension == @".XAML" || extension == @".AXAML")
+            {
+                string xaml;
+                Control? content;
+                try
+                {
+                    xaml = File.ReadAllText(fileInfo.FullName);
+                    content = Load(xaml) as Control;
+                }
+                catch (Exception ex)
+                {
+                    DsProject.LoggersSet.Logger.LogError(ex, @"Cannot read XAML file " + fileInfo.FullName);
+                    content = null;
+                    xaml = @"";
+                }
 
-            //string? result = null;
-            //contentOriginalSize = null;
-            //switch (fileInfo.Extension.ToUpper(CultureInfo.InvariantCulture))
-            //{
-            //    case ".XAML":
-            //        try
-            //        {
-            //            result = GetXamlWithAbsolutePathsFromXamlFile(new List<FileInfo> {fileInfo},
-            //                fileInfo.DirectoryName ?? "",
-            //                stretch, out contentOriginalSize);
-            //            if (result is null)
-            //                MessageBoxHelper.ShowError(Resources.XamlFileReadError + @": " + fileInfo.FullName);
-            //        }
-            //        catch
-            //        {
-            //            MessageBoxHelper.ShowError(Resources.XamlFileReadError + @": " + fileInfo.FullName);
-            //        }
+                if (content is null)
+                {
+                    MessageBoxHelper.ShowError(Resources.XamlFileReadError + @": " + fileInfo.FullName);
+                    return @"";
+                }
 
-            //        break;
-            //    case ".XPS":
-            //    case ".OXPS":
-            //        try
-            //        {
-            //            result = GetXamlWithAbsolutePathsFromXpsFile(fileInfo,
-            //                stretch, out contentOriginalSize);
-            //            if (result is null)
-            //                MessageBoxHelper.ShowError(Resources.XpsFileReadError + @": " + fileInfo.FullName);
-            //        }
-            //        catch
-            //        {
-            //            MessageBoxHelper.ShowError(Resources.XpsFileReadError + @": " + fileInfo.FullName);
-            //        }
+                if (!Double.IsNaN(content.Width) && !Double.IsNaN(content.Height))
+                    contentOriginalSize = new Size(content.Width, content.Height);
 
-            //        break;
-            //    case ".HTM":
-            //    case ".HTML":
-            //        result =
-            //            "<controlsCommon:BrowserControl xmlns=\"https://github.com/avaloniaui\" xmlns:controlsCommon=\"clr-namespace:Ssz.Operator.Core.ControlsCommon;assembly=Ssz.Operator.Core\" Url=\"" +
-            //            Uri.EscapeDataString(DsProject.Instance.GetFileRelativePath(fileInfo.FullName)) + "\" Stretch=\"" +
-            //            stretch + "\" />";
-            //        break;
-            //    case ".GIF":
-            //        result =
-            //            "<Image xmlns=\"https://github.com/avaloniaui\" xmlns:wpfAnimatedGif=\"clr-namespace:Ssz.Utils.Wpf.WpfAnimatedGif;assembly=Ssz.Utils.Wpf\" wpfAnimatedGif:ImageBehavior.AnimatedSource=\"" +
-            //            GetFileUriStringWithAbsolutePath(fileInfo.FullName) + "\" Stretch=\"" + stretch + "\" />";
-            //        try
-            //        {
-            //            System.Drawing.Image img = System.Drawing.Image.FromFile(fileInfo.FullName);
-            //            contentOriginalSize = new Size(img.Width, img.Height);
-            //        }
-            //        catch (Exception ex)
-            //        {
-            //            DsProject.LoggersSet.Logger.LogError(ex, "Cannot get image size from file " + fileInfo.FullName);
-            //        }
+                xaml = AddXamlDesc(GetXamlWithoutDesc(xaml), new CaseInsensitiveOrderedDictionary<string?>
+                {
+                    { @"", fileInfo.Name }
+                });
+                return SetXamlContentStretch(xaml, stretch);
+            }
 
-            //        break;
-            //    default:
-            //        result =
-            //            "<Image xmlns=\"https://github.com/avaloniaui\" Source=\"" +
-            //            GetFileUriStringWithAbsolutePath(fileInfo.FullName) + "\" Stretch=\"" + stretch + "\" />";
-            //        try
-            //        {
-            //            System.Drawing.Image img = System.Drawing.Image.FromFile(fileInfo.FullName);
-            //            contentOriginalSize = new Size(img.Width, img.Height);
-            //        }
-            //        catch (Exception ex)
-            //        {
-            //            DsProject.LoggersSet.Logger.LogError(ex, "Cannot get image size from file " + fileInfo.FullName);
-            //        }
+            if (!ImageFileExtensions.Contains(extension))
+            {
+                MessageBoxHelper.ShowError(Resources.ImageFileReadError + @": " + fileInfo.FullName);
+                return @"";
+            }
 
-            //        break;
-            //}
+            contentOriginalSize = GetImageSize(fileInfo.FullName, extension);
+            if (contentOriginalSize is null)
+            {
+                MessageBoxHelper.ShowError(Resources.ImageFileReadError + @": " + fileInfo.FullName);
+                return @"";
+            }
 
-            //return AddXamlDesc(result, new CaseInsensitiveOrderedDictionary<string?>()
-            //    {
-            //        { @"", fileInfo.Name },
-            //        { @"Stretch", new Any(stretch).ValueAsString(false) }
-            //    });
+            return AddXamlDesc(null, new CaseInsensitiveOrderedDictionary<string?>
+            {
+                { @"", Uri.EscapeDataString(fileInfo.FullName) },
+                { @"Stretch", new Any(stretch).ValueAsString(false) }
+            });
         }
+
+        /// <summary>
+        ///     The kinds of picture a shape can show, as the extensions of their files.
+        /// </summary>
+        public static readonly string[] ImageFileExtensions =
+        {
+            @".PNG", @".JPG", @".JPEG", @".BMP", @".GIF", @".SVG", @".ICO", @".TIF", @".TIFF", @".WEBP"
+        };
 
         /// <summary>
         ///     What the content of a shape looks like, for the dialog that edits it: the content
@@ -542,6 +489,9 @@ namespace Ssz.Operator.Core
                 contentStretch = Stretch.None;
                 return null;
             }
+
+            if (String.IsNullOrWhiteSpace(GetXamlWithoutDesc(xaml)))
+                return GetFileContentPreview(xaml, out contentDesc, out contentStretch);
 
             var desc = NameValueCollectionHelper.GetNameValueCollectionStringToDisplay(GetXamlDesc(xaml));
 
@@ -586,6 +536,9 @@ namespace Ssz.Operator.Core
         {
             if (string.IsNullOrWhiteSpace(xamlWithAbsolutePaths)) 
                 return "<null>";
+
+            if (String.IsNullOrWhiteSpace(GetXamlWithoutDesc(xamlWithAbsolutePaths)))
+                return @"Image File: " + GetFileContentDescToDisplay(GetXamlDesc(xamlWithAbsolutePaths!));
 
             var desc = NameValueCollectionHelper.GetNameValueCollectionStringToDisplay(GetXamlDesc(xamlWithAbsolutePaths));
             return "XAML" + (!string.IsNullOrWhiteSpace(desc) ? @": " + desc : "");
@@ -1408,6 +1361,129 @@ namespace Ssz.Operator.Core
                 centerY + (x * sin + y * cos)
             );
         }        
+
+        /// <summary>
+        ///     The control that shows a picture read from a stream, which it disposes of: an animation
+        ///     for a GIF, a drawing for an SVG, a bitmap for anything else. Null when it cannot be read.
+        /// </summary>
+        private static Control? LoadFileContent(Stream stream, string extension, Stretch stretch)
+        {
+            try
+            {
+                switch (extension.ToUpperInvariant())
+                {
+                    case ".GIF":
+                    {
+                        // Not Avalonia.Labs.Gif: that one animates through the compositor, and a
+                        // rendering into a bitmap never sees it - the panorama draws its whole
+                        // page into one.
+                        var image = new AnimatedImage
+                        {
+                            Stretch = stretch,
+                            Source = stream
+                        };
+                        return image;
+                    }
+                    case ".SVG":
+                    {
+                        var svgSource = SvgSource.LoadFromStream(stream);
+                        stream.Dispose();
+                        return new Image
+                        {
+                            Source = new Avalonia.Svg.Skia.SvgImage { Source = svgSource },
+                            Stretch = stretch
+                        };
+                    }
+                    default:
+                    {
+                        var bitmap = new Bitmap(stream);
+                        stream.Dispose();
+                        return new Image
+                        {
+                            Source = bitmap,
+                            Stretch = stretch
+                        };
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                stream.Dispose();
+                DsProject.LoggersSet.Logger.LogError(ex, @"");
+                return null;
+            }
+        }
+
+        private static Stretch GetDescStretch(CaseInsensitiveOrderedDictionary<string?> xamlDesc)
+        {
+            if (xamlDesc.TryGetValue(@"Stretch", out string? stretchString) && !String.IsNullOrEmpty(stretchString))
+                return new Any(stretchString).ValueAs<Stretch>(false);
+            return Stretch.Fill;
+        }
+
+        /// <summary>
+        ///     The preview of a picture the content names by its file, as the content editor shows it.
+        ///     The file is read from where it is, so a picture just chosen shows before it is saved.
+        /// </summary>
+        private static object? GetFileContentPreview(string xaml, out string contentDesc, out Stretch contentStretch)
+        {
+            CaseInsensitiveOrderedDictionary<string?> xamlDesc = GetXamlDesc(xaml);
+            contentStretch = GetDescStretch(xamlDesc);
+            contentDesc = @"Image File: " + GetFileContentDescToDisplay(xamlDesc);
+
+            string? defaultValue = xamlDesc.TryGetValue(@"");
+            if (String.IsNullOrWhiteSpace(defaultValue))
+            {
+                contentDesc = @"<null>";
+                contentStretch = Stretch.None;
+                return null;
+            }
+
+            string path = Uri.UnescapeDataString(defaultValue);
+            if (!File.Exists(path)) return null;
+
+            Stretch stretch = contentStretch;
+            return UIDispatcherInvoke<object?>(() =>
+                LoadFileContent(File.OpenRead(path), Path.GetExtension(path), stretch));
+        }
+
+        /// <summary>
+        ///     What names a picture to the author: the name of its file and how it fills the shape.
+        /// </summary>
+        private static string GetFileContentDescToDisplay(CaseInsensitiveOrderedDictionary<string?> xamlDesc)
+        {
+            var toDisplay = new CaseInsensitiveOrderedDictionary<string?>();
+            foreach (var kvp in xamlDesc)
+                toDisplay[kvp.Key] = kvp.Key == @"" && !String.IsNullOrEmpty(kvp.Value)
+                    ? Path.GetFileName(Uri.UnescapeDataString(kvp.Value))
+                    : kvp.Value;
+            return NameValueCollectionHelper.GetNameValueCollectionStringToDisplay(toDisplay);
+        }
+
+        /// <summary>
+        ///     How big a picture is in itself, or null when its file cannot be read as one.
+        /// </summary>
+        private static Size? GetImageSize(string fileFullName, string extension)
+        {
+            try
+            {
+                if (extension == @".SVG")
+                {
+                    var svgSource = SvgSource.Load(fileFullName);
+                    var picture = svgSource.Picture;
+                    if (picture is null) return null;
+                    return new Size(picture.CullRect.Width, picture.CullRect.Height);
+                }
+
+                using var bitmap = new Bitmap(fileFullName);
+                return bitmap.Size;
+            }
+            catch (Exception ex)
+            {
+                DsProject.LoggersSet.Logger.LogError(ex, @"Cannot read image file " + fileFullName);
+                return null;
+            }
+        }
 
         private static string GetFileUriStringWithAbsolutePath(string fileFullName)
         {

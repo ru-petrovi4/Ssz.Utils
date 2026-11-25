@@ -56,7 +56,8 @@ namespace Ssz.Operator.Core.VisualEditors
         private async void SelectFileButtonOnClick(object? sender, RoutedEventArgs e)
         {
             IStorageFile? storageFile = await FileDialogHelper.OpenFileAsync(
-                Properties.Resources.ContentEditorSelectFileButtonText, FileDialogHelper.AllFilesFileType);
+                Properties.Resources.ContentEditorSelectFileButtonText, FileDialogHelper.ContentFileType,
+                FileDialogHelper.AllFilesFileType);
             if (storageFile is null) return;
 
             var path = storageFile.TryGetLocalPath();

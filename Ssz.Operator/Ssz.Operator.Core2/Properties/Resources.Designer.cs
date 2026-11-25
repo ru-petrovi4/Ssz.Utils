@@ -1285,7 +1285,7 @@ namespace Ssz.Operator.Core.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select File (image, animated GIF, XPS, OXPS, XAML, HTML).
+        ///   Looks up a localized string similar to Select File (image, animated GIF, SVG, XAML).
         /// </summary>
         public static string ContentEditorSelectFileButtonText {
             get {
@@ -7032,6 +7032,15 @@ namespace Ssz.Operator.Core.Properties {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot read the file as a picture..
+        /// </summary>
+        public static string ImageFileReadError {
+            get {
+                return ResourceManager.GetString("ImageFileReadError", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Cannot read XAML file. See error log for details..
         /// </summary>

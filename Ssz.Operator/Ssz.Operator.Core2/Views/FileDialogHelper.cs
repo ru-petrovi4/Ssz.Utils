@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia;
@@ -159,6 +160,15 @@ namespace Ssz.Operator.Core
         public static FilePickerFileType CsvFileType => new(@"*.csv")
         {
             Patterns = new[] { @"*.csv" }
+        };
+
+        /// <summary>
+        ///     The files the content of a shape can be made from: pictures and XAML.
+        /// </summary>
+        public static FilePickerFileType ContentFileType => new(@"Images, XAML")
+        {
+            Patterns = XamlHelper.ImageFileExtensions.Select(e => @"*" + e.ToLowerInvariant())
+                .Concat(new[] { @"*.xaml", @"*.axaml" }).ToArray()
         };
 
         public static FilePickerFileType AllFilesFileType => new(@"*.*")
