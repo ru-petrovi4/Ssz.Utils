@@ -1121,7 +1121,8 @@ namespace Ssz.Operator.Core.DsShapes
             foreach (DsShapeBase dsShape in dsShapes)
             {
                 if (dsShape == dsShapes[0]) continue;
-                rect.Union(dsShape.GetBoundingRect());
+                // Unlike that of WPF, an Avalonia Rect is not changed by Union: it returns the union.
+                rect = rect.Union(dsShape.GetBoundingRect());
             }
 
             return rect;
