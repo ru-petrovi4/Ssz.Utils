@@ -319,7 +319,7 @@ namespace Ssz.DataAccessGrpc.ServerBase
                 return true;
 
             var ownerId = ProtobufHelper.GetOwnerId(user);
-            return ownerId == contextOwnerId;
+            return String.Equals(ownerId, contextOwnerId, StringComparison.InvariantCultureIgnoreCase);
         }
 
         #endregion

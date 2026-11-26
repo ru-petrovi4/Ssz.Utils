@@ -43,7 +43,7 @@ namespace Ssz.DataAccessGrpc.ServerBase
 
         public override async Task<InitiateReply> Initiate(InitiateRequest request, ServerCallContext context)
         {
-            var user = context.GetHttpContext().User;          // заполнено UseAuthentication
+            var user = context.GetHttpContext()?.User;          // заполнено UseAuthentication
             //var subject = user.FindFirst("sub")?.Value;        // кто
             //var expiresUtc = user.FindFirst("exp")?.Value;     // до какого момента токен годен
 
@@ -72,9 +72,7 @@ namespace Ssz.DataAccessGrpc.ServerBase
                             if (!clientPasswordInRequestHashBytes.SequenceEqual(dataAccessClientPasswordHashBytes))
                                 throw new RpcException(new Status(StatusCode.PermissionDenied, "Invalid client password (ClientPassword context params)."));
                         }
-                    }
-                    if (request.ClientWorkstationName == @"local") // Reserved for internal use
-                        throw new RpcException(new Status(StatusCode.PermissionDenied, "ClientWorkstationName cannot be 'local'."));
+                    }                    
                     IDataAccessServerContext serverContext = _dataAccessServerWorker.AddServerContext(
                         _logger,                        
                         request.ClientApplicationName ?? @"",

@@ -338,7 +338,7 @@ namespace Ssz.Dcs.Addons.OpcUaServer
 
             dataAccessProvider.Initialize(
                 elementIdsMap,
-                @"local", // Any non empty
+                @"local",
                 @"Ssz.Dcs.Addons.OpcUaServer",
                 ConfigurationHelper.GetThisWorkstationName(Configuration),
                 options.SystemNameToConnect,
