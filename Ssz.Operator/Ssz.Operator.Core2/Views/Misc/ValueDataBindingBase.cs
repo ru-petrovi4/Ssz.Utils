@@ -129,12 +129,14 @@ namespace Ssz.Operator.Core
             set
             {
                 if (Equals(value, _constValue)) return;
-                OnChanging(@"ConstValue", _constValue, value);
+                OnChanging(nameof(ConstValue), _constValue, value);
                 var item = _constValue as IDsItem;
-                if (item is not null) item.ParentItem = null;
+                if (item is not null) 
+                    item.ParentItem = null;
                 _constValue = value;
                 item = _constValue as IDsItem;
-                if (item is not null) item.ParentItem = this;
+                if (item is not null) 
+                    item.ParentItem = this;
                 OnPropertyChangedAuto();
             }
         }

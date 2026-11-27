@@ -319,25 +319,41 @@ namespace Ssz.Operator.Core
             if (string.IsNullOrWhiteSpace(xamlWithRelativePaths))
                 return;
 
-            var lastIndex = 0;
-            for (;;)
-            {
-                if (lastIndex >= xamlWithRelativePaths.Length) break;
-                var i = xamlWithRelativePaths.IndexOf(@"=""file:./", lastIndex,
-                    StringComparison.InvariantCultureIgnoreCase);
+            var xamlWithRelativePaths_WithoutDesc = GetXamlWithoutDesc(xamlWithRelativePaths);
 
-                if (i >= 0)
+            if (string.IsNullOrWhiteSpace(xamlWithRelativePaths_WithoutDesc))
+            {
+                var xamlWithRelativePaths_Desc = GetXamlDesc(xamlWithRelativePaths);
+
+                var defaultValue = xamlWithRelativePaths_Desc.TryGetValue(@"");
+                if (String.IsNullOrEmpty(defaultValue))
+                    return;
+                string relativePath = Uri.UnescapeDataString(defaultValue);
+                if (Path.HasExtension(relativePath))
+                    usedFileNames.Add(Path.GetFileName(relativePath));
+            }
+            else
+            {
+                var lastIndex = 0;
+                for (; ; )
                 {
-                    i = i + 9;
-                    var quoteIndex = xamlWithRelativePaths.IndexOf('"', i);
-                    if (quoteIndex == -1) break;
-                    string fileName = Uri.UnescapeDataString(xamlWithRelativePaths.Substring(i, quoteIndex - i));
-                    lastIndex = quoteIndex + 1;
-                    usedFileNames.Add(fileName);
-                }
-                else
-                {
-                    break;
+                    if (lastIndex >= xamlWithRelativePaths_WithoutDesc!.Length) break;
+                    var i = xamlWithRelativePaths_WithoutDesc.IndexOf(@"=""file:./", lastIndex,
+                        StringComparison.InvariantCultureIgnoreCase);
+
+                    if (i >= 0)
+                    {
+                        i = i + 9;
+                        var quoteIndex = xamlWithRelativePaths_WithoutDesc.IndexOf('"', i);
+                        if (quoteIndex == -1) break;
+                        string relativePath = Uri.UnescapeDataString(xamlWithRelativePaths_WithoutDesc.Substring(i, quoteIndex - i));
+                        lastIndex = quoteIndex + 1;
+                        usedFileNames.Add(relativePath);
+                    }
+                    else
+                    {
+                        break;
+                    }
                 }
             }
         }
