@@ -867,6 +867,9 @@ namespace Ssz.Utils.Addons
     {
         public string? AddonsSearchPattern { get; set; }
 
+        /// <summary>
+        ///     Whether AddonsManager can modify addons .csv files.
+        /// </summary>
         public bool CanModifyAddonsCsvFiles { get; set; } = true;
     }
 }

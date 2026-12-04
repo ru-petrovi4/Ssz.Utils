@@ -58,9 +58,7 @@ public partial class DesignMainView
     public static readonly RoutedCommand CreateDsPages = new();
     public static readonly RoutedCommand UpdateDsPages = new();
     public static readonly RoutedCommand Run = new();
-    public static readonly RoutedCommand RunCurrent = new();
-    public static readonly RoutedCommand RunMultiPlatform = new();
-    public static readonly RoutedCommand RunCurrentMultiPlatform = new();
+    public static readonly RoutedCommand RunCurrent = new();    
     public static readonly RoutedCommand SaveAll = new();
     public static readonly RoutedCommand NewDsPageDrawing = new();
     public static readonly RoutedCommand NewDsShapeDrawing = new();
@@ -186,13 +184,7 @@ public partial class DesignMainView
             (sender, e) => DoToolkitOperationAsync(UpdateDsPagesToolkitOperation, true), DsProjectLoaded));
         CommandBindings.Add(new CommandBinding(UpdateComplexDsShapesExtended,
             (sender, e) => DoToolkitOperationAsync(UpdateComplexDsShapesExtendedToolkitOperation, true),
-            DsProjectLoaded));
-
-        // The WPF editor told its own play from the cross platform one; this editor has only the
-        // cross platform play, so the two pairs of commands do the same thing.
-        CommandBindings.Add(new CommandBinding(RunMultiPlatform, RunExecuted, DsProjectLoaded));
-        CommandBindings.Add(new CommandBinding(RunCurrentMultiPlatform, RunCurrentExecuted,
-            RunCurrentEnabled));
+            DsProjectLoaded));        
 
         CommandBindings.Add(new CommandBinding(Find, FindExecuted, DsProjectLoaded));
         CommandBindings.Add(new CommandBinding(Replace, ReplaceExecuted, DsProjectLoaded));
@@ -1297,8 +1289,8 @@ public partial class DesignMainView
     private async void RunDsProjectAsync(FileInfo? startDsPageFileInfo = null)
     {
         var designerFileFullName = Process.GetCurrentProcess().MainModule?.FileName ?? @"";
-        var directory = Path.GetDirectoryName(designerFileFullName) ?? @"";
-        var playExeFileFullName = Path.Combine(directory, PlayExeFileName);
+        var binDirectoryFullName = Path.GetDirectoryName(designerFileFullName) ?? @"";
+        var playExeFileFullName = Path.Combine(binDirectoryFullName, PlayExeFileName);
 
         if (!File.Exists(playExeFileFullName))
         {
@@ -1311,7 +1303,20 @@ public partial class DesignMainView
 
         await DsProject.Instance.AllDsPagesCacheSaveAsync();
 
-        var arguments = @"-p """ + DsProject.Instance.DsProjectFileFullName + @"""";
+        string exeFileFullName;
+        string arguments;
+        if (OperatingSystem.IsWindows())
+        {
+            exeFileFullName = playExeFileFullName;
+            arguments = @"";
+        }
+        else
+        {
+            exeFileFullName = @"/usr/bin/dotnet";
+            arguments = Path.Combine(binDirectoryFullName, @"Cdt.Operator.Play.dll") + " ";
+        }
+
+        arguments += @"-p """ + DsProject.Instance.DsProjectFileFullName + @"""";
 
         if (startDsPageFileInfo is not null)
             arguments += @" -start """ +
@@ -1330,7 +1335,10 @@ public partial class DesignMainView
             {
             }
 
-        _previewSszOperatorProcess = Process.Start(new ProcessStartInfo(playExeFileFullName, arguments));
+        _previewSszOperatorProcess = Process.Start(new ProcessStartInfo(exeFileFullName, arguments)
+        {
+            WorkingDirectory = binDirectoryFullName
+        });
     }
 
     #endregion
@@ -1341,7 +1349,7 @@ public partial class DesignMainView
     ///     The player that goes with this editor. The WPF editor derived the name from its own by
     ///     replacing the ending; here the editor and the player are one pair of names.
     /// </summary>
-    private const string PlayExeFileName = @"Cdt.Operator.Play.Desktop.exe";
+    private const string PlayExeFileName = @"Cdt.Operator.Play.exe";
 
     private Process? _previewSszOperatorProcess;
 

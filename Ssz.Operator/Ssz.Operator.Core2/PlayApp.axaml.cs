@@ -135,17 +135,13 @@ public partial class PlayApp : Application
 
             Host = CreateHostBuilder(desktop.Args ?? []).Build();
 
-            DsDataAccessProvider.ServiceProvider = Host.Services;            
+            DsDataAccessProvider.ServiceProvider = Host.Services;
 
-            var logger = Host.Services.GetRequiredService<ILogger<PlayApp>>();
-            // The category that appsettings.yml lets through at Information: the startup trace below
-            // is what tells an operator with no window yet how far the application has got.
-            StartupLogger = Host.Services.GetRequiredService<ILoggerFactory>()
-                .CreateLogger(@"Ssz.Operator.Play.App");
+            StartupLogger = Host.Services.GetRequiredService<ILogger<PlayApp>>();            
             IConfiguration configuration = Host.Services.GetRequiredService<IConfiguration>();
-            CultureHelper.InitializeUICulture(configuration, logger);
+            CultureHelper.InitializeUICulture(configuration, StartupLogger);
 
-            StartupLogger.LogInformation($"App starting with args: \"{String.Join(" ", desktop.Args ?? [])}\"; Environment: {EnvironmentName}; Working Directory: \"{Directory.GetCurrentDirectory()}\"; Workstation Name: {ConfigurationHelper.GetThisWorkstationName(configuration)}");
+            ConfigurationHelper.LogProgramInformation(StartupLogger, configuration, desktop.Args ?? [], EnvironmentName);            
 
             _ = Host.RunAsync();
 
@@ -154,7 +150,7 @@ public partial class PlayApp : Application
 
             if (options.Review)
                 DsProject.LoggersSet = new LoggersSet(
-                    logger,
+                    StartupLogger,
                     new UserFriendlyLogger((logLevel, eventId, line) =>
                     {
                         if (logLevel >= LogLevel.Warning)
@@ -169,7 +165,7 @@ public partial class PlayApp : Application
                     }));
             else
                 DsProject.LoggersSet = new LoggersSet(
-                    logger,
+                    StartupLogger,
                     new UserFriendlyLogger((logLevel, eventId, line) =>
                     {
                         if (DebugWindow.IsWindowExists)
@@ -290,7 +286,6 @@ public partial class PlayApp : Application
             SafeShutdown();
             return;
         }
-
         
         AppLoadingInterop.SetStatusSafe(OperatorUIResources.Loading_OpeningProject);
 

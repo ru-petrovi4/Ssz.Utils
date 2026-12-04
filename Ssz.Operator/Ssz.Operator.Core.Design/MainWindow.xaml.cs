@@ -1560,7 +1560,7 @@ namespace Ssz.Operator.Core.Design
 
         private FileInfo GetMultiPlatformPlayExe()
         {
-            return new FileInfo(Path.Combine(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule?.FileName!)!, @"MultiPlatform", @"Cdt.Operator.Play.Desktop.exe"));
+            return new FileInfo(Path.Combine(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule?.FileName!)!, @"MultiPlatform", @"Cdt.Operator.Play.exe"));
         }
 
         private async void RunDsProjectMultiPlatformAsync(FileInfo? startDsPageFileInfo = null)

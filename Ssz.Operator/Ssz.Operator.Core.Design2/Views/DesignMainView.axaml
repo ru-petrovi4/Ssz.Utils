@@ -35,9 +35,7 @@
         <ribbon:QuickAccessMenuItem Target="{Binding #ApplicationCommandsRunButton}" />
         <ribbon:QuickAccessMenuItem Target="{Binding #ApplicationCommandsRunCurrentButton}" />
         <ribbon:QuickAccessMenuItem Target="{Binding #ApplicationCommandsUndoButton}" />
-        <ribbon:QuickAccessMenuItem Target="{Binding #ApplicationCommandsRedoButton}" />
-        <ribbon:QuickAccessMenuItem Target="{Binding #ApplicationCommandsRunMultiPlatformButton}" />
-        <ribbon:QuickAccessMenuItem Target="{Binding #ApplicationCommandsRunCurrentMultiPlatformButton}" />
+        <ribbon:QuickAccessMenuItem Target="{Binding #ApplicationCommandsRedoButton}" />        
       </ribbon:Ribbon.QuickAccessItems>
 
       <ribbon:Ribbon.Menu>
@@ -169,15 +167,7 @@
           <ribbon:RibbonButton Name="ApplicationCommandsRedoButton"
                                Command="{x:Static views:DesignMainView.Redo}"
                                ribbon:RibbonControl.Icon="avares://Ssz.Operator.Core.Design/Resources/Images/redo.png"
-                               ToolTip.Tip="{x:Static p:Resources.RedoToolTip}" />
-          <ribbon:RibbonButton Name="ApplicationCommandsRunMultiPlatformButton"
-                               Command="{x:Static views:DesignMainView.RunMultiPlatform}"
-                               ribbon:RibbonControl.Icon="avares://Ssz.Operator.Core.Design/Resources/Images/RunMultiPlatform.png"
-                               ToolTip.Tip="{x:Static p:Resources.RunToolTip}" />
-          <ribbon:RibbonButton Name="ApplicationCommandsRunCurrentMultiPlatformButton"
-                               Command="{x:Static views:DesignMainView.RunCurrentMultiPlatform}"
-                               ribbon:RibbonControl.Icon="avares://Ssz.Operator.Core.Design/Resources/Images/RunCurrentMultiPlatform.png"
-                               ToolTip.Tip="{x:Static p:Resources.RunCurrentToolTip}" />
+                               ToolTip.Tip="{x:Static p:Resources.RedoToolTip}" />          
         </ribbon:RibbonGroupBox>
       </ribbon:RibbonTabItem>
 
