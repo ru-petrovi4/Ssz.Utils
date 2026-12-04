@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Threading;
@@ -169,7 +169,9 @@ namespace Ssz.Operator.Core.VisualEditors.Windows
 
                 if (!dialog.DialogResult) return null;
 
-                return dialog.SelectedObject as ICloneable;
+                // Taken when the operation was started: once the window is closed, its property grid
+                // holds nothing any more.
+                return dialog._startedObject as ICloneable;
             });
         }
 
@@ -209,6 +211,7 @@ namespace Ssz.Operator.Core.VisualEditors.Windows
 
         private void MainControlOnOkEvent()
         {
+            _startedObject = SelectedObject;
             _started = true;
             Close();
         }
@@ -224,6 +227,7 @@ namespace Ssz.Operator.Core.VisualEditors.Windows
         #region private fields
 
         private bool _started;
+        private object? _startedObject;
 
         #endregion
     }

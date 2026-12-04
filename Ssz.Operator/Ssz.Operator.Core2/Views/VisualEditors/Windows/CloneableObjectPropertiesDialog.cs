@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Res = Ssz.Operator.Core.Properties.Resources;
@@ -46,7 +46,7 @@ namespace Ssz.Operator.Core.VisualEditors.Windows
 
             if (!dialog.DialogResult) return null;
 
-            return dialog.MainControl.SelectedObject as ICloneable;
+            return dialog._editedObject as ICloneable;
         }
 
         #endregion
@@ -65,7 +65,10 @@ namespace Ssz.Operator.Core.VisualEditors.Windows
         {
             base.OnClosing(e);
 
-            if (_originalObject is null || _originalObject.Equals(MainControl.SelectedObject))
+            // Kept now: once the window is closed, its property grid holds nothing any more.
+            _editedObject = MainControl.SelectedObject;
+
+            if (_originalObject is null || _originalObject.Equals(_editedObject))
             {
                 DialogResult = false;
                 return;
@@ -103,6 +106,7 @@ namespace Ssz.Operator.Core.VisualEditors.Windows
         #region private fields
 
         private object? _originalObject;
+        private object? _editedObject;
         private bool _answered;
 
         #endregion
