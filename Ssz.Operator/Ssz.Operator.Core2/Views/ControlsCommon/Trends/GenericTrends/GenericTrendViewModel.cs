@@ -232,7 +232,7 @@ namespace Ssz.Operator.Core.ControlsCommon.Trends.GenericTrends
                 return genericDataEngine.ModelTagPropertyInfosCollection
                     .Where(pi => pi.PropertyPathToDisplay.Length > 1 && pi.PropertyPathToDisplay.StartsWith("."))
                     .Select(
-                        pi => pi.PropertyPathToDisplay.Substring(1)).ToArray();
+                        pi => pi.PropertyPathToDisplay.Substring(1)).Distinct().ToArray();
             }            
         }
 

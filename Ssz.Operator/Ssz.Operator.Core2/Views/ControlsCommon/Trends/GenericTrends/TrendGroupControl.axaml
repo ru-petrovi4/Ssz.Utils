@@ -130,7 +130,7 @@
             <DataTemplate>
               <TextBlock Text="{Binding Description}"
          Margin="2,0,2,0"
-         HorizontalAlignment="Left" />
+         HorizontalAlignment="Left" VerticalAlignment="Center" />
             </DataTemplate>
           </DataGridTemplateColumn.CellTemplate>
         </DataGridTemplateColumn>
@@ -138,7 +138,7 @@
         <DataGridTemplateColumn Header="Property">
           <DataGridTemplateColumn.CellTemplate>
             <DataTemplate>
-              <ComboBox SelectedItem="{Binding Generic_PropertyToDisplay, Mode=TwoWay}" ItemsSource="{Binding Generic_PropertyToDisplayCollection}"
+              <ComboBox SelectedItem="{Binding Generic_PropertyToDisplay, Mode=TwoWay}" ItemsSource="{Binding Generic_PropertyToDisplayCollection}" VerticalAlignment="Center"
                  Margin="2,0,2,0"
                                 />
             </DataTemplate>
@@ -149,7 +149,7 @@
             <DataTemplate>
               <TextBlock Text="{Binding ValueString}"
                          Margin="2,0,2,0"
-                         HorizontalAlignment="Left" />
+                         HorizontalAlignment="Left" VerticalAlignment="Center" />
             </DataTemplate>
           </DataGridTemplateColumn.CellTemplate>
         </DataGridTemplateColumn>
@@ -158,7 +158,7 @@
             <DataTemplate>
               <TextBlock Text="{Binding EU}"
                  Margin="2,0,2,0"
-                 HorizontalAlignment="Left" />
+                 HorizontalAlignment="Left" VerticalAlignment="Center" />
             </DataTemplate>
           </DataGridTemplateColumn.CellTemplate>
         </DataGridTemplateColumn>
