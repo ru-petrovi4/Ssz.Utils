@@ -4,64 +4,63 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:controlsCommon="clr-namespace:Ssz.Operator.Core.ControlsCommon"
-			 xmlns:vm="using:Ssz.Operator.Core.ControlsPlay.GenericPlay"
-			 x:CompileBindings="False"
+             x:CompileBindings="False"
              mc:Ignorable="d"
-             d:DesignHeight="300" d:DesignWidth="300" x:Name="UserControl">
-    <!--<DataGrid Name="MainDataGrid" AutoGenerateColumns="False" HeadersVisibility="None"
-              Background="{Binding Path=Background, ElementName=UserControl}"
-              RowBackground="{Binding Path=Background, ElementName=UserControl}"
-              Foreground="{Binding Path=Foreground, ElementName=UserControl}"
-              GridLinesVisibility="None" Padding="0" IsReadOnly="True"
-              SelectionMode="Single" DoubleTapped="MainDataGrid_DoubleTapped">
-        <DataGrid.Styles>
-			<Style Selector="DataGridRow">
-				<Setter Property="IsVisible" Value="{Binding IsVisible}" />
-			</Style>
-        </DataGrid.Styles>
-        <DataGrid.Columns>
-            <DataGridTemplateColumn Width="auto">
-                <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding Num}" Margin="10,0,10,0" />
-                    </DataTemplate>
-                </DataGridTemplateColumn.CellTemplate>
-            </DataGridTemplateColumn>
-            <DataGridTemplateColumn Width="auto">
-                <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate>
-                        <controlsCommon:AlarmRectView Margin="10,0,10,0" />
-                    </DataTemplate>
-                </DataGridTemplateColumn.CellTemplate>
-            </DataGridTemplateColumn>
-            <DataGridTemplateColumn Width="auto">
-                <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding OccurrenceTimeString}" Margin="10,0,10,0" />
-                    </DataTemplate>
-                </DataGridTemplateColumn.CellTemplate>
-            </DataGridTemplateColumn>
-            <DataGridTemplateColumn Width="auto">
-                <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding TagNameToDisplay}" Margin="10,0,10,0" />
-                    </DataTemplate>
-                </DataGridTemplateColumn.CellTemplate>
-            </DataGridTemplateColumn>
-            <DataGridTemplateColumn Width="auto">
-                <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding Desc}" Margin="10,0,10,0" />
-                    </DataTemplate>
-                </DataGridTemplateColumn.CellTemplate>
-            </DataGridTemplateColumn>
-            <DataGridTemplateColumn Width="auto">
-                <DataGridTemplateColumn.CellTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding CurrentAlarmConditionTypeToDisplay}" Margin="10,0,10,0" />
-                    </DataTemplate>
-                </DataGridTemplateColumn.CellTemplate>
-            </DataGridTemplateColumn>
-        </DataGrid.Columns>
-    </DataGrid>-->
+             d:DesignHeight="60" d:DesignWidth="800" x:Name="UserControl">
+  <!-- The generic alarm list: one row per alarm, newest first - number, alarm state, time, tag,
+       description and condition - with the background, the foreground and the font of the shape.
+       WPF had a DataGrid without headers here; a list box with columns shared by all the rows looks
+       the same and, unlike Avalonia's DataGrid, has no minimum row height, so that a strip of two
+       rows shows two rows. -->
+  <ListBox Name="MainListBox"
+           Background="{Binding #UserControl.Background}"
+           Foreground="{Binding #UserControl.Foreground}"
+           BorderThickness="0" Padding="0"
+           SelectionMode="Single"
+           Grid.IsSharedSizeScope="True"
+           ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+           DoubleTapped="MainListBoxOnDoubleTapped">
+    <ListBox.Styles>
+      <Style Selector="ListBoxItem">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="IsVisible" Value="{Binding IsVisible}" />
+        <Setter Property="Foreground" Value="{Binding #UserControl.Foreground}" />
+      </Style>
+      <Style Selector="ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{Binding #UserControl.Foreground}" />
+      </Style>
+      <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#20808080" />
+      </Style>
+      <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#40808080" />
+      </Style>
+      <Style Selector="TextBlock.cell">
+        <Setter Property="Margin" Value="10,0,10,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+      </Style>
+    </ListBox.Styles>
+    <ListBox.ItemTemplate>
+      <DataTemplate>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" SharedSizeGroup="Num" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="State" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="Time" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="Tag" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="Desc" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="Condition" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Classes="cell" Text="{Binding Num}" />
+          <controlsCommon:AlarmRectView Grid.Column="1" Margin="10,0,10,0" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="2" Classes="cell" Text="{Binding OccurrenceTimeString}" />
+          <TextBlock Grid.Column="3" Classes="cell" Text="{Binding TagNameToDisplay}" />
+          <TextBlock Grid.Column="4" Classes="cell" Text="{Binding Desc}" />
+          <TextBlock Grid.Column="5" Classes="cell" Text="{Binding CurrentAlarmConditionTypeToDisplay}" />
+        </Grid>
+      </DataTemplate>
+    </ListBox.ItemTemplate>
+  </ListBox>
 </UserControl>

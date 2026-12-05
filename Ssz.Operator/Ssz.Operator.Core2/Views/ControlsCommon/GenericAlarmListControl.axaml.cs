@@ -10,8 +10,6 @@ using Ssz.Operator.Core.ControlsPlay;
 using Ssz.Operator.Core.ControlsPlay.GenericPlay;
 using Ssz.Operator.Core.DataAccess;
 using Ssz.Utils.DataAccess;
-using Ssz.Operator.Core.Utils;
-//using Ssz.Utils.Wpf;
 
 namespace Ssz.Operator.Core.ControlsCommon
 {
@@ -22,84 +20,70 @@ namespace Ssz.Operator.Core.ControlsCommon
         public GenericAlarmListControl()
         {
             InitializeComponent();
-
-            //MainDataGrid.LoadingRow += MainDataGrid_LoadingRow;
-            //MainDataGrid.UnloadingRow += MainDataGrid_UnloadingRow;
         }
 
         public GenericAlarmListControl(IList itemsSource)
         {
             InitializeComponent();
 
-            //MainDataGrid.LoadingRow += MainDataGrid_LoadingRow;
-            //MainDataGrid.UnloadingRow += MainDataGrid_UnloadingRow;
-            
-            //MainDataGrid.ItemsSource = itemsSource;            
-        }        
+            MainListBox.ItemsSource = itemsSource;
+        }
 
         #endregion
 
         #region public functions
 
+        /// <summary>
+        ///     Acknowledges the alarms the list shows now, those scrolled out of sight being left, as
+        ///     the WPF list did.
+        /// </summary>
         public void AckAlarms()
         {
-            //var eventIds = new List<EventId>(200);
+            var eventIds = new List<EventId>(200);
+            var viewport = new Rect(MainListBox.Bounds.Size);
 
-            //for (var i = 0; i < _dataGridRows.Count; i += 1)
-            //{
-            //    var dataGridRow = _dataGridRows[i];
-            //    if (TreeHelper.IsUserVisible(dataGridRow, MainDataGrid))
-            //    {
-            //        var alarm = dataGridRow.DataContext as GenericDsAlarmInfoViewModel;
-            //        if (alarm?.EventId is not null)
-            //            eventIds.Add(alarm.EventId);
-            //    }
-            //}
+            foreach (Control container in MainListBox.GetRealizedContainers())
+            {
+                if (!container.IsVisible || container.DataContext is not GenericDsAlarmInfoViewModel alarm ||
+                    alarm.EventId is null)
+                    continue;
 
-            //if (eventIds.Count > 0) 
-            //    DsDataAccessProvider.Instance.AckAlarms("", "", eventIds.ToArray());
+                Point? topLeft = container.TranslatePoint(new Point(0, 0), MainListBox);
+                if (topLeft is null)
+                    continue;
+                if (!viewport.Intersects(new Rect(topLeft.Value, container.Bounds.Size)))
+                    continue;
+
+                eventIds.Add(alarm.EventId);
+            }
+
+            if (eventIds.Count > 0)
+                DsDataAccessProvider.Instance.AckAlarms(eventIds.ToArray());
         }
 
         #endregion
 
         #region private functions
 
-        //private void MainDataGrid_LoadingRow(object? sender, DataGridRowEventArgs e)
-        //{
-        //    _dataGridRows.Add(e.Row);
-        //}
-
-        //private void MainDataGrid_UnloadingRow(object? sender, DataGridRowEventArgs e)
-        //{
-        //    _dataGridRows.Remove(e.Row);
-        //}        
-
-        private void MainDataGrid_DoubleTapped(object? sender, Avalonia.Input.TappedEventArgs e)
+        /// <summary>
+        ///     Double click on an alarm shows the page of its tag.
+        /// </summary>
+        private void MainListBoxOnDoubleTapped(object? sender, TappedEventArgs e)
         {
-        //    if (sender is null) 
-        //        return;
+            if (MainListBox.SelectedItem is not GenericDsAlarmInfoViewModel selectedItem)
+                return;
 
-        //    var selectedItem = (GenericDsAlarmInfoViewModel)((DataGrid)sender).SelectedItem;
-        //    if (selectedItem is null)
-        //        return;
-
-        //    var dsPageDrawing = DsProject.Instance.AllDsPagesCacheFindDsPageDrawing(selectedItem.TagName)
-        //        .FirstOrDefault();
-        //    if (dsPageDrawing is not null && !dsPageDrawing.IsFaceplate)
-        //        CommandsManager.NotifyCommand(PlayDsProjectView.GetPlayWindow(this)?.MainFrame,
-        //            CommandsManager.JumpCommand,
-        //            new JumpDsCommandOptions
-        //            {
-        //                TargetWindow = TargetWindow.RootWindow,
-        //                FileRelativePath = DsProject.Instance.GetFileRelativePath(dsPageDrawing.FileFullName)
-        //            });
+            var dsPageDrawing = DsProject.Instance.AllDsPagesCacheFindDsPageDrawing(selectedItem.TagName)
+                .FirstOrDefault();
+            if (dsPageDrawing is not null && !dsPageDrawing.IsFaceplate)
+                CommandsManager.NotifyCommand(PlayDsProjectView.GetPlayWindow(this)?.MainFrame,
+                    CommandsManager.JumpCommand,
+                    new JumpDsCommandOptions
+                    {
+                        TargetWindow = TargetWindow.RootWindow,
+                        FileRelativePath = DsProject.Instance.GetFileRelativePath(dsPageDrawing.FileFullName)
+                    });
         }
-
-        #endregion
-
-        #region private fields
-
-        //private readonly List<DataGridRow> _dataGridRows = new();
 
         #endregion
     }
