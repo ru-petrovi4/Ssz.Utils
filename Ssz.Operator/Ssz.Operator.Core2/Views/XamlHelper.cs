@@ -250,10 +250,7 @@ namespace Ssz.Operator.Core
             {
                 try
                 {
-                    xaml = PrepareObsoleteXaml(xaml);
-                    if (string.IsNullOrWhiteSpace(xaml))
-                        return null;
-                    return AvaloniaRuntimeXamlLoader.Parse(xaml);                    
+                    return ParseCached(xaml, true);
                 }
                 catch (Exception ex)
                 {
@@ -286,10 +283,7 @@ namespace Ssz.Operator.Core
                     if (string.IsNullOrWhiteSpace(xamlWithoutDesc))
                         return null;
 
-                    return UIDispatcherInvoke<object?>(() =>
-                    {
-                        return AvaloniaRuntimeXamlLoader.Parse(xamlWithoutDesc);
-                    });
+                    return UIDispatcherInvoke<object?>(() => ParseCached(xamlWithoutDesc, false));
                 }
 
                 var xamlDesc = GetXamlDesc(xamlWithDesc);
@@ -1029,6 +1023,107 @@ namespace Ssz.Operator.Core
         #endregion
 
         #region private functions
+
+        /// <summary>
+        ///     Makes the object the XAML describes, compiling the XAML only the first time it is met.
+        ///     <para>
+        ///         Avalonia compiles XAML loaded at run time into IL, in a dynamic assembly of its own
+        ///         each time, which takes long and is never given back. The pages have many shapes with
+        ///         the same content (the buttons of one complex shape on every page, say), so compiling
+        ///         it anew for each of them made every jump to a page take seconds, and longer with
+        ///         every jump. So the XAML is compiled once as the content of a data template, and the
+        ///         template then builds a new instance of the content for each shape. A theme or a style
+        ///         (the look of the buttons of the project, say) is shared as it is. Anything else that a
+        ///         template cannot build is parsed each time, as before.
+        ///     </para>
+        /// </summary>
+        /// <param name="xaml">The XAML as stored.</param>
+        /// <param name="prepare">Whether it is still to go through <see cref="PrepareObsoleteXaml"/>.</param>
+        private static object? ParseCached(string xaml, bool prepare)
+        {
+            Func<object?>? factory;
+            lock (ParsedXamlFactories)
+                ParsedXamlFactories.TryGetValue(xaml, out factory);
+            if (factory is not null)
+                return factory();
+
+            string? preparedXaml = prepare ? PrepareObsoleteXaml(xaml) : xaml;
+            if (string.IsNullOrWhiteSpace(preparedXaml))
+            {
+                factory = () => null;
+            }
+            else
+            {
+                Avalonia.Controls.Templates.IDataTemplate? template = null;
+                try
+                {
+                    XDocument doc = XDocument.Parse(preparedXaml);
+                    XElement? root = doc.Root;
+                    if (root is not null)
+                    {
+                        // Avalonia takes the declarations of the namespaces only on the root
+                        // element, so those of the content go up to the template.
+                        XNamespace avaloniaNamespace = @"https://github.com/avaloniaui";
+                        var namespaceDeclarations = root.Attributes().Where(a => a.IsNamespaceDeclaration).ToList();
+                        foreach (XAttribute declaration in namespaceDeclarations)
+                            declaration.Remove();
+                        var templateElement = new XElement(avaloniaNamespace + @"DataTemplate");
+                        foreach (XAttribute declaration in namespaceDeclarations)
+                            templateElement.Add(new XAttribute(declaration));
+                        if (!namespaceDeclarations.Any(d => d.Name == XNamespace.Xmlns + @"x"))
+                            templateElement.Add(new XAttribute(XNamespace.Xmlns + @"x", @"http://schemas.microsoft.com/winfx/2006/xaml"));
+                        if (!namespaceDeclarations.Any(d => d.Name.LocalName == @"xmlns" && d.Name.Namespace == XNamespace.None))
+                            templateElement.Add(new XAttribute(@"xmlns", avaloniaNamespace.NamespaceName));
+                        templateElement.Add(root);
+                        template = AvaloniaRuntimeXamlLoader.Parse(
+                            templateElement.ToString(SaveOptions.DisableFormatting)) as Avalonia.Controls.Templates.IDataTemplate;
+                    }
+                }
+                catch (Exception)
+                {
+                    // Not something a template can hold; it is parsed each time below.
+                }
+
+                Control? first = null;
+                if (template is not null)
+                    try
+                    {
+                        first = template.Build(null);
+                    }
+                    catch (Exception)
+                    {
+                        first = null;
+                    }
+
+                if (first is not null)
+                {
+                    lock (ParsedXamlFactories)
+                        ParsedXamlFactories[xaml] = () => template!.Build(null);
+                    return first;
+                }
+
+                // A theme or a style is made to be shared by all the controls it is set to, so the one
+                // instance does for all of them.
+                object? parsed = AvaloniaRuntimeXamlLoader.Parse(preparedXaml);
+                if (parsed is Avalonia.Styling.ControlTheme || parsed is Avalonia.Styling.Style)
+                {
+                    lock (ParsedXamlFactories)
+                        ParsedXamlFactories[xaml] = () => parsed;
+                    return parsed;
+                }
+
+                factory = () => AvaloniaRuntimeXamlLoader.Parse(preparedXaml);
+                lock (ParsedXamlFactories)
+                    ParsedXamlFactories[xaml] = factory;
+                return parsed;
+            }
+
+            lock (ParsedXamlFactories)
+                ParsedXamlFactories[xaml] = factory;
+            return factory();
+        }
+
+        private static readonly Dictionary<string, Func<object?>> ParsedXamlFactories = new();
 
         private static T? UIDispatcherInvoke<T>(Func<T> func)
         {
