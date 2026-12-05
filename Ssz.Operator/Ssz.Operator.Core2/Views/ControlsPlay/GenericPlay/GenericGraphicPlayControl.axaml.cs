@@ -44,7 +44,6 @@ namespace Ssz.Operator.Core.ControlsPlay.GenericPlay
         {            
             var genericGraphicDsPageType =
                 (GenericGraphicDsPageType) (dsPageDrawingInfo.DsPageTypeObject ?? new GenericGraphicDsPageType()); // TEMPCODE
-            var genericEmulationAddon = DsProject.Instance.GetAddon<GenericEmulationAddon>();            
 
             string framesDsPageFileRelativePath;
             if (jumpInfo.JumpContext is string jumpContextString)
@@ -55,7 +54,7 @@ namespace Ssz.Operator.Core.ControlsPlay.GenericPlay
             {
                 framesDsPageFileRelativePath = genericGraphicDsPageType.FramesDsPageFileRelativePath;
                 if (string.IsNullOrEmpty(framesDsPageFileRelativePath))
-                    framesDsPageFileRelativePath = genericEmulationAddon.FramesDsPageFileRelativePath;
+                    framesDsPageFileRelativePath = GetDefaultFramesDsPageFileRelativePath();
                 if (string.IsNullOrEmpty(framesDsPageFileRelativePath) && RootPlayDsPageDrawingViewbox is not null)
                 {
                     var frameDsShapeView =
@@ -176,6 +175,15 @@ namespace Ssz.Operator.Core.ControlsPlay.GenericPlay
                 RootPlayDsPageDrawingViewbox?.Dispose();
                 RootPlayDsPageDrawingViewbox = rootPlayDsPageDrawingViewbox;
             }            
+        }
+
+        /// <summary>
+        ///     The page with frames the pages show in when they do not name one of their own: that of
+        ///     the generic emulation. A play control of an addon may take it from the addon instead.
+        /// </summary>
+        protected virtual string GetDefaultFramesDsPageFileRelativePath()
+        {
+            return DsProject.Instance.GetAddon<GenericEmulationAddon>().FramesDsPageFileRelativePath;
         }
 
         public override bool PrepareWindow(IPlayWindow newWindow,
