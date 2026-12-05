@@ -47,6 +47,17 @@ namespace Ssz.Operator.Core.Drawings
 
         public bool ExcludeFromTagSearch { get; private set; }
 
+        /// <summary>
+        ///     In play, the information of the page being jumped to is the parent of the page with
+        ///     frames that shows it, so it gives the constants of the root page: those of this page.
+        /// </summary>
+        public override DsConstant[]? HiddenDsConstantsCollection => new[]
+        {
+            new DsConstant(@"%(RootPageName)", Name),
+            new DsConstant(@"%(RootPageDesc)", !string.IsNullOrEmpty(Desc) ? Desc : " "),
+            new DsConstant(@"%(RootPageGroup)", !string.IsNullOrEmpty(Group) ? Group : " ")
+        };
+
         public GuidAndName DsPageTypeInfo { get; }
 
         public DsPageTypeBase? DsPageTypeObject { get; private set; }

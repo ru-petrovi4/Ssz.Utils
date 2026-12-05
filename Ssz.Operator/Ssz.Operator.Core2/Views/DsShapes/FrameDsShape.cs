@@ -31,6 +31,15 @@ namespace Ssz.Operator.Core.DsShapes
         #region public functions
 
         public const string DsShapeTypeNameToDisplay = "Frame";
+
+        /// <summary>
+        ///     In play, the parent of the page with frames when this is its main frame; its own parent
+        ///     is the page shown in the frame, so that the constants of that page (%(RootPageName)
+        ///     and the like) are found from the page with frames, as in WPF.
+        /// </summary>
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] // For XAML serialization
+        public GenericContainer FrameGenericContainer { get; } = new();
         public static readonly Guid DsShapeTypeGuid = new(@"7EB58611-F541-43F5-B399-D0B4144FCEB4");
 
         [DsCategory(ResourceStrings.MainCategory)]

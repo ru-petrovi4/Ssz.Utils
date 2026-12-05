@@ -141,6 +141,10 @@ namespace Ssz.Operator.Core.DsShapeViews
             {
                 DsPageDrawing = dsPageDrawing;
 
+                // The page with frames finds the constants of the root page (%(RootPageName) and
+                // the like) through its main frame, in the page that frame now shows.
+                ((FrameDsShape) DsShapeViewModel.DsShape).FrameGenericContainer.ParentItem = dsPageDrawing;
+
                 var disposable = Content as IDisposable;
                 if (disposable is not null) disposable.Dispose();
 

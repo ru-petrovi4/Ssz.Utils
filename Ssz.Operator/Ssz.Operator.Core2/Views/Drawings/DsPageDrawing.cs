@@ -247,8 +247,28 @@ namespace Ssz.Operator.Core.Drawings
                     new DsConstant(@"%(PageDesc)", !string.IsNullOrEmpty(Desc) ? Desc : " ");
                 _hiddenDsConstantsCollection[2] =
                     new DsConstant(@"%(PageGroup)", !string.IsNullOrEmpty(Group) ? Group : " ");
+                // The root page is the one shown in the main frame, or the page itself when it has
+                // no frames. A page with frames leaves them blank, so that they are looked for
+                // further up, where its main frame puts the page it shows (see IsMainPage).
+                _hiddenDsConstantsCollection[3] = new DsConstant(@"%(RootPageName)", _isMainPage ? Name : @"");
+                _hiddenDsConstantsCollection[4] =
+                    new DsConstant(@"%(RootPageDesc)", _isMainPage ? (!string.IsNullOrEmpty(Desc) ? Desc : " ") : @"");
+                _hiddenDsConstantsCollection[5] =
+                    new DsConstant(@"%(RootPageGroup)", _isMainPage ? (!string.IsNullOrEmpty(Group) ? Group : " ") : @"");
                 return _hiddenDsConstantsCollection;
             }
+        }
+
+        /// <summary>
+        ///     Whether the page is the root page in play: a page shown by itself or in the main frame
+        ///     of a page with frames, not the page with frames. Gives %(RootPageName) and the like.
+        /// </summary>
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] // For XAML serialization
+        public bool IsMainPage
+        {
+            get => _isMainPage;
+            set => _isMainPage = value;
         }
 
         public override string ToString()
@@ -397,7 +417,9 @@ namespace Ssz.Operator.Core.Drawings
 
         #region private fields
 
-        private readonly DsConstant[] _hiddenDsConstantsCollection = new DsConstant[3];
+        private readonly DsConstant[] _hiddenDsConstantsCollection = new DsConstant[6];
+
+        private bool _isMainPage;
 
         private DsPageTypeBase? _dsPageTypeObject;
 

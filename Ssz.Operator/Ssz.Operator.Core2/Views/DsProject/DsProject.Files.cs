@@ -362,6 +362,19 @@ namespace Ssz.Operator.Core
             {
                 dsPageDrawing.ParentItem = parentContainer ?? Instance;
                 dsPageDrawing.PlayWindow = playWindow;
+                dsPageDrawing.IsMainPage = true;
+
+                // As in WPF: a page with frames is not the root page; the constants of the root page
+                // are those of the page in its main frame, which it reaches through that frame.
+                foreach (DsShapes.FrameDsShape frameDsShape in dsPageDrawing.FindDsShapes<DsShapes.FrameDsShape>())
+                {
+                    if (String.IsNullOrEmpty(frameDsShape.FrameName))
+                    {
+                        frameDsShape.FrameGenericContainer.ParentItem = dsPageDrawing.ParentItem;
+                        dsPageDrawing.ParentItem = frameDsShape.FrameGenericContainer;
+                        dsPageDrawing.IsMainPage = false;
+                    }
+                }
             }
 
             return dsPageDrawing;
