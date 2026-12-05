@@ -61,9 +61,9 @@ namespace Ssz.Operator.Core.ControlsCommon.Trends.GenericTrends
             SyncLegendSelection();
         }
 
-        public void Jump(IEnumerable<DsTrendItem> trendItemInfos)
+        public void Jump(IEnumerable<DsTrendItem> trendItemInfos, IPlayWindow? playWindow = null)
         {
-            ((GenericTrendsViewModel)DataContext!).Display(trendItemInfos);
+            ((GenericTrendsViewModel)DataContext!).Display(trendItemInfos, playWindow);
 
             SyncLegendSelection();
         }

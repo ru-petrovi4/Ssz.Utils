@@ -46,6 +46,47 @@ namespace Ssz.Operator.Core.ControlsCommon.Trends.GenericTrends
         public Grid? AdditionalGrid { get; private set; }
         public Axis? YAxis { get; private set; }
 
+        /// <summary>
+        ///     The background of the chart, axes included, as the trend shape sets it; the template's
+        ///     black when null.
+        /// </summary>
+        public IBrush? ChartBackground
+        {
+            get => _chartBackground;
+            set
+            {
+                _chartBackground = value;
+                ApplyChartBrushes();
+            }
+        }
+
+        /// <summary>
+        ///     The color of the grid lines; the template's when null.
+        /// </summary>
+        public IBrush? ChartGridBrush
+        {
+            get => _chartGridBrush;
+            set
+            {
+                _chartGridBrush = value;
+                ApplyChartBrushes();
+            }
+        }
+
+        /// <summary>
+        ///     The color of the time axis; the template's when null. The value axis takes the color
+        ///     of the selected trend.
+        /// </summary>
+        public IBrush? ChartAxisBrush
+        {
+            get => _chartAxisBrush;
+            set
+            {
+                _chartAxisBrush = value;
+                ApplyChartBrushes();
+            }
+        }
+
         public bool DisableMouseZoom = false;
         //public ValuesControl RightCurrentValuesControl { get; } = new ValuesControl();        
 
@@ -215,7 +256,44 @@ namespace Ssz.Operator.Core.ControlsCommon.Trends.GenericTrends
             YAxis = e.NameScope.Find(YAxis_PART) as Axis;
 
             UpdateSelectedItemBindings();
+
+            // The shape may have set its colors before the template was there.
+            ApplyChartBrushes();
         }
+
+        private void ApplyChartBrushes()
+        {
+            if (Plot is null)
+                return;
+
+            if (_chartBackground is not null)
+            {
+                Plot.Background = _chartBackground;
+                if (_chartBackground is Brush plotAreaBrush)
+                    Plot.PlotAreaBackground = plotAreaBrush;
+            }
+
+            if (_chartGridBrush is ISolidColorBrush gridBrush)
+            {
+                if (XAxis is not null)
+                    XAxis.MajorGridlineColor = gridBrush.Color;
+                if (YAxis is not null)
+                    YAxis.MajorGridlineColor = gridBrush.Color;
+            }
+
+            if (_chartAxisBrush is ISolidColorBrush axisBrush && XAxis is not null)
+            {
+                XAxis.AxislineColor = axisBrush.Color;
+                XAxis.TextColor = axisBrush.Color;
+                XAxis.TicklineColor = axisBrush.Color;
+            }
+
+            Plot.InvalidatePlot(false);
+        }
+
+        private IBrush? _chartBackground;
+        private IBrush? _chartGridBrush;
+        private IBrush? _chartAxisBrush;
 
         protected override void RefreshLines()
         {

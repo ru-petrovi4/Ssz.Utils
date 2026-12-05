@@ -1,6 +1,7 @@
 using Ssz.Operator.Core.ControlsCommon.Trends.GenericTrends;
 using Ssz.Operator.Core.ControlsPlay;
 using Ssz.Operator.Core.DsShapes;
+using Ssz.Operator.Core.DsShapes.Trends;
 
 namespace Ssz.Operator.Core.DsShapeViews;
 
@@ -39,7 +40,11 @@ public class TrendGroupDsShapeView : DsShapeViewBase
 
         if (propertyName is null || propertyName == nameof(dsShape.DsTrendItemsCollection))
         {
-            Control.Jump(dsShape.DsTrendItemsCollection);
+            // As in WPF: the items find the constants of the shape (%(TAG) of a faceplate, say)
+            // through it, and the trends belong to the window the shape is shown in.
+            foreach (DsTrendItem dsTrendItem in dsShape.DsTrendItemsCollection)
+                dsTrendItem.ParentItem = dsShape;
+            Control.Jump(dsShape.DsTrendItemsCollection, Frame?.PlayWindow);
         }
 
         if (propertyName is null || propertyName == nameof(dsShape.Background))
@@ -47,12 +52,16 @@ public class TrendGroupDsShapeView : DsShapeViewBase
             Control.Background = dsShape.Background.GetBrush(dsShape.Container);
         }
 
+        // The chart takes its colors when its template is applied, which is after the shape has
+        // first set them, so they go through the plot view, which keeps them.
         if (propertyName is null || propertyName == nameof(dsShape.ChartBackground))
-        {
-            if (Control.MainGenericTrendsPlotView.Plot is not null)
-                Control.MainGenericTrendsPlotView.Plot.PlotAreaBackground =
-                    dsShape.ChartBackground.GetBrush(dsShape.Container);
-        }
+            Control.MainGenericTrendsPlotView.ChartBackground = dsShape.ChartBackground.GetBrush(dsShape.Container);
+
+        if (propertyName is null || propertyName == nameof(dsShape.ChartGridBrush))
+            Control.MainGenericTrendsPlotView.ChartGridBrush = dsShape.ChartGridBrush.GetBrush(dsShape.Container);
+
+        if (propertyName is null || propertyName == nameof(dsShape.ChartAxisBrush))
+            Control.MainGenericTrendsPlotView.ChartAxisBrush = dsShape.ChartAxisBrush.GetBrush(dsShape.Container);
 
         if (propertyName is null || propertyName == nameof(dsShape.TrendsInfoTableVisibility))
         {

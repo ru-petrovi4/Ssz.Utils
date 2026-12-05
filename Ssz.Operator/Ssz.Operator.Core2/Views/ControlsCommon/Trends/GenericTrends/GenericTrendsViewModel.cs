@@ -94,12 +94,18 @@ namespace Ssz.Operator.Core.ControlsCommon.Trends.GenericTrends
 
         public override void Display(IEnumerable<DsTrendItem> trendItemInfos)
         {
+            Display(trendItemInfos, null);
+        }
+
+        /// <param name="playWindow">The window the trends are shown in; the last active root window when null.</param>
+        public void Display(IEnumerable<DsTrendItem> trendItemInfos, IPlayWindow? playWindow)
+        {
             var trends = trendItemInfos
                 .Where(trendItemInfo => !String.IsNullOrEmpty(trendItemInfo.TagName))
                 .Select(trendItemInfo =>
             {        
                 // showAlarmLevels: the plot draws the Lo/Hi and LoLo/HiHi limits of the selected trend.
-                return new Trend(trendItemInfo, true, PlayDsProjectView.LastActiveRootPlayWindow);
+                return new Trend(trendItemInfo, true, playWindow ?? PlayDsProjectView.LastActiveRootPlayWindow);
             }).ToArray();
 
             if (_trends != null)
