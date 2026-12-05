@@ -12,7 +12,9 @@ using System.Threading.Tasks;
 
 namespace Ssz.Operator.Core.ControlsCommon.Trends.GenericTrends
 {
-    public class YAxisControl : TemplatedControl
+    // A plain Control: Avalonia does not call Render on a TemplatedControl without a template, so as
+    // one this drew nothing. The font is the inherited one of the text elements.
+    public class YAxisControl : Avalonia.Controls.Control
     {
         #region public functions
 
@@ -73,7 +75,7 @@ namespace Ssz.Operator.Core.ControlsCommon.Trends.GenericTrends
         private FormattedText GetFormattedText(string? text, IBrush? brush)
         {
             return new FormattedText(text ?? @"", CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
-                new Typeface(FontFamily, FontStyle, FontWeight, FontStretch), 10, brush);
+                new Typeface(GetValue(Avalonia.Controls.Documents.TextElement.FontFamilyProperty), GetValue(Avalonia.Controls.Documents.TextElement.FontStyleProperty), GetValue(Avalonia.Controls.Documents.TextElement.FontWeightProperty), GetValue(Avalonia.Controls.Documents.TextElement.FontStretchProperty)), 10, brush);
         }
 
         #endregion

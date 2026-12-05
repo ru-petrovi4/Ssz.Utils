@@ -601,7 +601,7 @@ namespace Ssz.Operator.Core.ControlsCommon.Trends.GenericTrends
 
                 var dataValues = new List<string>();
                 dataValues.Add(new Any(true).ValueAsString(true));
-                dataValues.Add(new Any(time).ValueAsString(true));
+                dataValues.Add(time.ToString("G", System.Globalization.CultureInfo.CurrentCulture)); // The local date and time to the second, as WPF showed it.
                 foreach (TrendViewModel trendViewModel in viewModel.Items)
                 {
                     var value = trendViewModel.GetValue(time);
