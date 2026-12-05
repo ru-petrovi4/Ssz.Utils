@@ -118,6 +118,27 @@ namespace Ssz.Operator.Core.DsShapes
             {
                 switch (block.Version)
                 {                    
+                    case 1:
+                        // Written by the older WPF editors: no text stretch, and the alignment of the
+                        // text was that of the content.
+                        try
+                        {
+                            reader.ReadOwnedData(TextInfo, context);
+                            TextAlignment = TreeHelper.GetTextAlignment_FromWpf(reader.ReadInt32());
+                            TextWrapping = TreeHelper.GetTextWrapping_FromWpf(reader.ReadInt32());
+                        }
+                        catch (BlockEndingException)
+                        {
+                        }
+
+                        if (base.HorizontalContentAlignment == HorizontalAlignment.Center)
+                            TextAlignment = TextAlignment.Center;
+                        else if (base.HorizontalContentAlignment == HorizontalAlignment.Left)
+                            TextAlignment = TextAlignment.Left;
+                        else if (base.HorizontalContentAlignment == HorizontalAlignment.Right)
+                            TextAlignment = TextAlignment.Right;
+                        base.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+                        break;
                     case 2:
                         try
                         {

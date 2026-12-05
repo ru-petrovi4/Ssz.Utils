@@ -197,6 +197,20 @@ namespace Ssz.Operator.Core.Drawings
             {
                 switch (block.Version)
                 {                    
+                    case 1:
+                        // Versions 1 to 3 were written by the older WPF editors.
+                        base.DeserializeOwnedData(reader, context);
+
+                        CenterRelativePosition = new Point(0.5, 0.5);
+                        break;
+                    case 2:
+                    case 3:
+                        base.DeserializeOwnedData(reader, context);
+
+                        CenterRelativePosition = reader.ReadPoint();
+
+                        VerifyCenterPointPosition();
+                        break;
                     case 4:
                         base.DeserializeOwnedData(reader, context);
 

@@ -210,6 +210,48 @@ namespace Ssz.Operator.Core.DsShapes
             {
                 switch (block.Version)
                 {                    
+                    case 1:
+                        // Versions 1 to 3 were written by the older WPF editors.
+                        try
+                        {
+                            CommandToListen = reader.ReadString();
+                            reader.ReadOwnedData(CommandToListenDsCommand, context);
+                            CommandToListenOptions = (CommandListenerOptions) reader.ReadInt32();
+                        }
+                        catch (BlockEndingException)
+                        {
+                        }
+
+                        break;
+                    case 2:
+                        try
+                        {
+                            CommandToListen = reader.ReadString();
+                            CommandToListenOptions = (CommandListenerOptions) reader.ReadInt32();
+                            reader.ReadOwnedData(CommandToListenDsCommand, context);
+                            reader.ReadOwnedData(LoadedDsCommand, context);
+                            reader.ReadOwnedData(UnloadedDsCommand, context);
+                        }
+                        catch (BlockEndingException)
+                        {
+                        }
+
+                        break;
+                    case 3:
+                        try
+                        {
+                            CommandToListen = reader.ReadString();
+                            CommandToListenOptions = (CommandListenerOptions) reader.ReadInt32();
+                            reader.ReadOwnedData(CommandToListenDsCommand, context);
+                            reader.ReadOwnedData(LoadedDsCommand, context);
+                            reader.ReadOwnedData(EachSecondDsCommand, context);
+                            reader.ReadOwnedData(UnloadedDsCommand, context);
+                        }
+                        catch (BlockEndingException)
+                        {
+                        }
+
+                        break;
                     case 4:
                         CommandToListen = reader.ReadString();
                         CommandToListenOptions = (CommandListenerOptions) reader.ReadInt32();

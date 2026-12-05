@@ -107,6 +107,20 @@ namespace Ssz.Operator.Core.DsShapes
             {
                 switch (block.Version)
                 {                    
+                    case 1:
+                        // Written by the older WPF editors, which gave a trivial button a padding of 2.
+                        try
+                        {
+                            reader.ReadOwnedData(ContentInfo, context);
+                            reader.ReadOwnedData(PressedContentInfo, context);
+                            if (StyleInfo.TypeString == ButtonStyleInfoSupplier.TrivialStyleTypeString)
+                                Padding = new Thickness(2);
+                        }
+                        catch (BlockEndingException)
+                        {
+                        }
+
+                        break;
                     case 2:
                         try
                         {

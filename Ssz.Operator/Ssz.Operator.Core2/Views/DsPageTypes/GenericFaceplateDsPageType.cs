@@ -185,7 +185,10 @@ namespace Ssz.Operator.Core.DsPageTypes
                             FrameName = reader.ReadString();
                             WindowShowInTaskbar = (DefaultFalseTrue) reader.ReadInt32();
                             WindowTopmost = (DefaultFalseTrue) reader.ReadInt32();
-                            AutoCloseMs = reader.ReadInt32();
+                            // The older files end before it; asked rather than caught, so that the
+                            // debugger is not stopped on every faceplate.
+                            if (!reader.IsBlockEnding())
+                                AutoCloseMs = reader.ReadInt32();
                         }
                         catch (BlockEndingException)
                         {

@@ -103,6 +103,19 @@ namespace Ssz.Operator.Core
             {
                 switch (block.Version)
                 {                    
+                    case 1:
+                        // Written by the older WPF editors: only the category of the window.
+                        try
+                        {
+                            PlayWindowClassInfo.WindowCategory = reader.ReadString();
+                            WindowsMaxCount = reader.ReadInt32();
+                            CloseWindowsOnParentJump = reader.ReadBoolean();
+                        }
+                        catch (BlockEndingException)
+                        {
+                        }
+
+                        break;
                     case 2:
                         try
                         {

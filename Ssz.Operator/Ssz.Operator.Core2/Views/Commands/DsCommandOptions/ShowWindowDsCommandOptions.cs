@@ -184,7 +184,10 @@ namespace Ssz.Operator.Core.Commands.DsCommandOptions
             {
                 switch (block.Version)
                 {                    
+                    case 7:
                     case 8:
+                        // Written by the WPF editors: the position of the content rather than that of
+                        // the window, which is not kept; version 8 added the auto close.
                         try
                         {
                             ShowOnTouchScreen = (DefaultFalseTrue)reader.ReadInt32();
@@ -202,7 +205,9 @@ namespace Ssz.Operator.Core.Commands.DsCommandOptions
                             FrameName = reader.ReadString();
                             WindowShowInTaskbar = (DefaultFalseTrue)reader.ReadInt32();
                             WindowTopmost = (DefaultFalseTrue)reader.ReadInt32();
-                            ParentWindow = (TargetWindow)reader.ReadInt32();                            
+                            ParentWindow = (TargetWindow)reader.ReadInt32();
+                            if (block.Version >= 8)
+                                AutoCloseMs = reader.ReadInt32();
                         }
                         catch (BlockEndingException)
                         {

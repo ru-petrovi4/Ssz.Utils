@@ -200,7 +200,41 @@ namespace Ssz.Operator.Core.DsShapes
             using (Block block = reader.EnterBlock())
             {
                 switch (block.Version)
-                {                    
+                {
+                    case 3:
+                        // Written by the older WPF editors: version 4 without the placement of the
+                        // tooltip.
+                        try
+                        {
+                            if (LoadXamlContent)
+                            {
+                                string dsFontString = reader.ReadString();
+                                DsFont =
+                                    NameValueCollectionValueSerializer<DsFont>.Instance.ConvertFromString(dsFontString,
+                                            null)
+                                        as
+                                        DsFont;
+                            }
+                            else
+                            {
+                                reader.SkipString();
+                            }
+
+                            reader.ReadOwnedData(BackgroundInfo, context);
+                            reader.ReadOwnedData(ForegroundInfo, context);
+                            BorderThickness = reader.ReadThickness();
+                            Padding = reader.ReadThickness();
+                            reader.ReadOwnedData(BorderBrushInfo, context);
+                            HorizontalContentAlignment = TreeHelper.GetHorizontalAlignment_FromWpf(reader.ReadInt32());
+                            VerticalContentAlignment = TreeHelper.GetVerticalAlignment_FromWpf(reader.ReadInt32());
+                            reader.ReadOwnedData(StyleInfo, context);
+                            ToolTipFileRelativePath = reader.ReadString();
+                            reader.ReadOwnedData(ToolTipTextInfo, context);
+                        }
+                        catch (BlockEndingException)
+                        {
+                        }
+                        break;
                     case 4:
                         try
                         {

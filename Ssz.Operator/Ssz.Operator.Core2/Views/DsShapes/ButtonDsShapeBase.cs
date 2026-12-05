@@ -220,6 +220,42 @@ namespace Ssz.Operator.Core.DsShapes
             {
                 switch (block.Version)
                 {                       
+                    case 4:
+                        // Written by the older WPF editors: no pointer commands, and at first
+                        // no right click command either.
+                        try
+                        {
+                            reader.ReadOwnedData(ClickDsCommand, context);
+                            reader.ReadOwnedData(DoubleClickDsCommand, context);
+                            reader.ReadOwnedData(HoldDsCommand, context);
+                            HoldCommandDelayMs = reader.ReadInt32();
+                            HoldCommandIntervalMs = reader.ReadInt32();
+                            reader.ReadOwnedData(IsDefaultInfo, context);
+                            reader.ReadOwnedData(IsCancelInfo, context);
+                            if (!reader.IsBlockEnding())
+                                reader.ReadOwnedData(RightClickDsCommand, context);
+                        }
+                        catch (BlockEndingException)
+                        {
+                        }
+                        break;
+                    case 5:
+                        // Written by the older WPF editors: no pointer commands.
+                        try
+                        {
+                            reader.ReadOwnedData(ClickDsCommand, context);
+                            reader.ReadOwnedData(DoubleClickDsCommand, context);
+                            reader.ReadOwnedData(HoldDsCommand, context);
+                            HoldCommandDelayMs = reader.ReadInt32();
+                            HoldCommandIntervalMs = reader.ReadInt32();
+                            reader.ReadOwnedData(IsDefaultInfo, context);
+                            reader.ReadOwnedData(IsCancelInfo, context);
+                            reader.ReadOwnedData(RightClickDsCommand, context);
+                        }
+                        catch (BlockEndingException)
+                        {
+                        }
+                        break;
                     case 6:
                         try
                         {

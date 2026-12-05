@@ -527,8 +527,10 @@ namespace Ssz.Operator.Core.Addons
 
             try
             {
-                var catalog = new AggregateCatalog();
-                catalog.Catalogs.Add(new DirectoryCatalog(dllFileInfo.DirectoryName ?? "", dllFileInfo.Name));
+                // The addon is loaded from its file here: a directory catalog would first ask for it
+                // by name, which fails with an exception for every addon (they are not among the
+                // dependencies of the application) before it loads the file all the same.
+                var catalog = new AssemblyCatalog(System.Reflection.Assembly.LoadFrom(dllFileInfo.FullName));
                 using (var container = new CompositionContainer(catalog))
                 {
                     var addon = container.GetExportedValues<AddonBase>().FirstOrDefault();

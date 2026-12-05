@@ -1071,7 +1071,7 @@ namespace Ssz.Operator.Core
                 {
                     XDocument doc = XDocument.Parse(preparedXaml);
                     XElement? root = doc.Root;
-                    if (root is not null)
+                    if (root is not null && !IsKnownNonControlElement(root))
                     {
                         // Avalonia takes the declarations of the namespaces only on the root
                         // element, so those of the content go up to the template.
@@ -1136,6 +1136,41 @@ namespace Ssz.Operator.Core
         }
 
         private static readonly Dictionary<string, Func<object?>> ParsedXamlFactories = new();
+
+        /// <summary>
+        ///     Whether the element is one of Avalonia's that is not a control (a theme, a style, a brush,
+        ///     a geometry...), which a data template cannot build. Trying would only throw and catch
+        ///     an exception, which the debugger shows each time. Elements of other namespaces are
+        ///     not known here and are tried.
+        /// </summary>
+        private static bool IsKnownNonControlElement(XElement element)
+        {
+            if (element.Name.NamespaceName != @"https://github.com/avaloniaui")
+                return false;
+
+            Type? type = FindAvaloniaType(element.Name.LocalName);
+            return type is not null && !typeof(Control).IsAssignableFrom(type);
+        }
+
+        private static Type? FindAvaloniaType(string name)
+        {
+            lock (AvaloniaTypesByName)
+            {
+                if (AvaloniaTypesByName.Count == 0)
+                    foreach (System.Reflection.Assembly assembly in new[]
+                             {
+                                 typeof(Control).Assembly, typeof(AvaloniaObject).Assembly,
+                                 typeof(Avalonia.Styling.ControlTheme).Assembly, typeof(IBrush).Assembly
+                             }.Distinct())
+                    foreach (Type t in assembly.GetExportedTypes())
+                        if (t.Namespace is not null && t.Namespace.StartsWith(@"Avalonia") && !t.IsNested)
+                            AvaloniaTypesByName.TryAdd(t.Name, t);
+
+                return AvaloniaTypesByName.TryGetValue(name, out Type? type) ? type : null;
+            }
+        }
+
+        private static readonly Dictionary<string, Type> AvaloniaTypesByName = new();
 
         private static T? UIDispatcherInvoke<T>(Func<T> func)
         {
