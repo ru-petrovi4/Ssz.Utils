@@ -10,7 +10,7 @@ using Ssz.Operator.Core.ControlsCommon.Trends.GenericTrends;
 
 namespace Ssz.Operator.Core.ControlsCommon.Trends
 {    
-    public abstract class TrendsViewModel : ViewModelBase, IDisposable
+    public abstract class TrendsViewModel : ViewModelBase, IDisposable, ITimeScrollableTrends
     {
         #region construction and destruction
 
