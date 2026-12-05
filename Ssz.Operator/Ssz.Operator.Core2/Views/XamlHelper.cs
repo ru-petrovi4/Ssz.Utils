@@ -1047,7 +1047,19 @@ namespace Ssz.Operator.Core
             if (factory is not null)
                 return factory();
 
-            string? preparedXaml = prepare ? PrepareObsoleteXaml(xaml) : xaml;
+            string? preparedXaml;
+            try
+            {
+                preparedXaml = prepare ? PrepareObsoleteXaml(xaml) : xaml;
+            }
+            catch (System.Xml.XmlException ex)
+            {
+                // Not XML: said once, with the beginning of the text to find it by, and then taken
+                // for nothing wherever it is met again.
+                DsProject.LoggersSet.Logger.LogError(ex, @"XAML that is not XML: " +
+                    (xaml.Length > 200 ? xaml.Substring(0, 200) + @"..." : xaml));
+                preparedXaml = null;
+            }
             if (string.IsNullOrWhiteSpace(preparedXaml))
             {
                 factory = () => null;
