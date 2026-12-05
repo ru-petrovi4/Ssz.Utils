@@ -107,6 +107,51 @@ namespace Ssz.Operator.Core
         
         public CaseInsensitiveOrderedDictionary<List<object?>> WindowVariables { get; } = new();
 
+        /// <summary>
+        ///     Gives the window the thin title bar of a tool window, with only the close button, as
+        ///     WPF did for its tool windows. Avalonia has no such window style, so on Windows it is
+        ///     set on the native window; elsewhere the window keeps its title bar, the minimize and
+        ///     maximize buttons being taken away by the caller.
+        /// </summary>
+        public void SetToolWindowStyle()
+        {
+            if (!OperatingSystem.IsWindows())
+                return;
+
+            IntPtr hwnd = TryGetPlatformHandle()?.Handle ?? IntPtr.Zero;
+            if (hwnd == IntPtr.Zero)
+                return;
+
+            try
+            {
+                // The thinner title bar must not change the room the page has, so the window is
+                // made smaller by what its client area grew.
+                GetClientRect(hwnd, out RECT clientBefore);
+
+                long exStyle = GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64();
+                // As WPF did: a tool window that is to be on the taskbar keeps its button there.
+                exStyle |= WS_EX_TOOLWINDOW;
+                if (ShowInTaskbar)
+                    exStyle |= WS_EX_APPWINDOW;
+                SetWindowLongPtr(hwnd, GWL_EXSTYLE, new IntPtr(exStyle));
+                SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 0, 0,
+                    SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
+
+                GetClientRect(hwnd, out RECT clientAfter);
+                GetWindowRect(hwnd, out RECT windowRect);
+                int dw = (clientAfter.Right - clientAfter.Left) - (clientBefore.Right - clientBefore.Left);
+                int dh = (clientAfter.Bottom - clientAfter.Top) - (clientBefore.Bottom - clientBefore.Top);
+                if (dw != 0 || dh != 0)
+                    SetWindowPos(hwnd, IntPtr.Zero, 0, 0,
+                        windowRect.Right - windowRect.Left - dw, windowRect.Bottom - windowRect.Top - dh,
+                        SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
+            }
+            catch (Exception)
+            {
+                // The window is then shown with the usual title bar.
+            }
+        }
+
         #endregion
 
         #region protected functions
@@ -127,6 +172,39 @@ namespace Ssz.Operator.Core
         #endregion
 
         #region private fields
+
+        private const int GWL_EXSTYLE = -20;
+        private const long WS_EX_TOOLWINDOW = 0x00000080;
+        private const long WS_EX_APPWINDOW = 0x00040000;
+        private const uint SWP_NOSIZE = 0x0001;
+        private const uint SWP_NOMOVE = 0x0002;
+        private const uint SWP_NOZORDER = 0x0004;
+        private const uint SWP_NOACTIVATE = 0x0010;
+        private const uint SWP_FRAMECHANGED = 0x0020;
+
+        [System.Runtime.InteropServices.DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")]
+        private static extern IntPtr GetWindowLongPtr(IntPtr hWnd, int nIndex);
+
+        [System.Runtime.InteropServices.DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")]
+        private static extern IntPtr SetWindowLongPtr(IntPtr hWnd, int nIndex, IntPtr dwNewLong);
+
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+        private struct RECT
+        {
+            public int Left, Top, Right, Bottom;
+        }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+        private static extern bool GetClientRect(IntPtr hWnd, out RECT rect);
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+        private static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+        private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int x, int y, int cx, int cy, uint uFlags);
 
         private readonly List<CancellationTokenSource> _autoClose_CancellationTokenSources = new();
 

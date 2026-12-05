@@ -356,36 +356,36 @@ public class WindowsManager
             }
         }
 
-        //if (showWindowDsCommandOptions.WindowStyle != PlayWindowStyle.Default)
-        //{
-        //    newWindow.WindowStyle = (WindowStyle)showWindowDsCommandOptions.WindowStyle;
-        //    switch (newWindow.WindowStyle)
-        //    {
-        //        case WindowStyle.None:
-        //            var windowChrome = new WindowChrome();
-        //            windowChrome.CornerRadius = new CornerRadius(0);
-        //            windowChrome.CaptionHeight = 0;
-        //            windowChrome.GlassFrameThickness = new Thickness(0);
-        //            windowChrome.NonClientFrameEdges = NonClientFrameEdges.None;
-        //            windowChrome.ResizeBorderThickness = new Thickness(10);
-        //            WindowChrome.SetWindowChrome(newWindow, windowChrome);
-        //            newWindow.AllowsTransparency = true;
-        //            newWindow.Background = Brushes.Transparent;
-        //            newWindow.PlayControlWrapper.Margin = new Thickness(10);
-        //            newWindow.PlayControlWrapper.Effect = new DropShadowEffect
-        //            {
-        //                Color = Color.FromRgb(200, 200, 200),
-        //                Direction = 270,
-        //                BlurRadius = 10,
-        //                ShadowDepth = 3
-        //            };
-        //            break;
-        //    }
-        //}
-        if (showWindowDsCommandOptions.WindowResizeMode != PlayWindowResizeMode.Default)
+        // The look of the window, as WPF gave it. A tool window has a thin title bar with only the
+        // close button: it is what faceplates open in, and a faceplate is often narrower than the
+        // buttons of a full title bar, which then leave nowhere to take the window by. Its native
+        // style is set once the window is shown, Avalonia setting the styles of its own before.
+        switch (showWindowDsCommandOptions.WindowStyle)
         {
-            newWindow.CanResize = showWindowDsCommandOptions.WindowResizeMode == 
-                PlayWindowResizeMode.CanResize || showWindowDsCommandOptions.WindowResizeMode == PlayWindowResizeMode.CanResizeWithGrip;
+            case PlayWindowStyle.None:
+                newWindow.WindowDecorations = WindowDecorations.None;
+                break;
+            case PlayWindowStyle.ToolWindow:
+                newWindow.CanMinimize = false;
+                newWindow.CanMaximize = false;
+                break;
+        }
+        // As in WPF: no resizing takes the minimize and maximize buttons too, CanMinimize keeps the first.
+        switch (showWindowDsCommandOptions.WindowResizeMode)
+        {
+            case PlayWindowResizeMode.NoResize:
+                newWindow.CanResize = false;
+                newWindow.CanMinimize = false;
+                newWindow.CanMaximize = false;
+                break;
+            case PlayWindowResizeMode.CanMinimize:
+                newWindow.CanResize = false;
+                newWindow.CanMaximize = false;
+                break;
+            case PlayWindowResizeMode.CanResize:
+            case PlayWindowResizeMode.CanResizeWithGrip:
+                newWindow.CanResize = true;
+                break;
         }
         if (showWindowDsCommandOptions.WindowShowInTaskbar != DefaultFalseTrue.Default)
         {
@@ -417,6 +417,9 @@ public class WindowsManager
         }
 
         newWindow.Show(); // Owner = null; // Windows must be independable 
+
+        if (showWindowDsCommandOptions.WindowStyle == PlayWindowStyle.ToolWindow)
+            newWindow.SetToolWindowStyle();
 
         newWindow.PlayControlWrapper.Width = Double.NaN;
         newWindow.PlayControlWrapper.Height = Double.NaN;

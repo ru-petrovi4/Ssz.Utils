@@ -43,12 +43,21 @@ namespace Ssz.Operator.Core.DsShapeViews
                         var mainBorder = (Border)Content!;
                         if (propertyName is null || propertyName == nameof(dsShape.DsChartItemsCollection))
                         {
-                            var stackPanel = new StackPanel { Orientation = Orientation.Horizontal };
+                            // The bars are laid out in a square of one unit that the viewbox stretches,
+                            // a bar being as wide as its share. Avalonia rounds layout to whole pixels
+                            // by default (WPF did not), which in that square would make every share
+                            // nought or the whole, so the rounding is turned off here.
+                            var stackPanel = new StackPanel
+                            {
+                                Orientation = Orientation.Horizontal,
+                                UseLayoutRounding = false
+                            };
                             stackPanel.Width = 1.0;
                             stackPanel.Height = 1.0;
                             mainBorder.Child = new Viewbox
                             {
                                 Stretch = Stretch.Fill,
+                                UseLayoutRounding = false,
                                 Child = stackPanel
                             };
 
@@ -56,7 +65,8 @@ namespace Ssz.Operator.Core.DsShapeViews
                             {
                                 var rect = new Rectangle
                                 {
-                                    VerticalAlignment = VerticalAlignment.Stretch
+                                    VerticalAlignment = VerticalAlignment.Stretch,
+                                    UseLayoutRounding = false
                                 };
                                 stackPanel.Children.Add(rect);
                                 rect.SetBindingOrConst(dsShape.Container, Shape.FillProperty, dsChartItem.DsBrush,
