@@ -65,6 +65,9 @@ public partial class PlayApp : Application
     {
         AvaloniaXamlLoader.Load(this);
 
+        // The rows of the tables no longer go under their scroll bars.
+        Ssz.Operator.Core.ControlsCommon.DataGridScrollBars.Install();
+
         TypeDescriptor.AddAttributes(typeof(FontFamily), new TypeConverterAttribute(typeof(FontFamilyTypeConverter)));
         //TypeDescriptor.AddAttributes(typeof(SolidColorBrush.), new TypeConverterAttribute(typeof(SolidColorBrushTypeConverter)));
         TypeDescriptor.AddAttributes(typeof(Avalonia.Media.Color), new TypeConverterAttribute(typeof(ColorTypeConverter)));

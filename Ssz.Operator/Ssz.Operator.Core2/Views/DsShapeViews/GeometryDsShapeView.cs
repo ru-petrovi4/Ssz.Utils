@@ -198,6 +198,20 @@ namespace Ssz.Operator.Core.DsShapeViews
                 dsShape.WidthInitialNotRounded, dsShape.HeightInitialNotRounded, dsShape.StrokeThickness);
             _path.Data = geometry;
 
+            // A geometry with no height (a horizontal line) or no width (a vertical one) cannot be
+            // stretched that way. WPF then gave the path the thickness of its stroke and centred it in
+            // the shape; Avalonia drew it along the top or left edge, where it showed as a stray line
+            // (the "horizontal line" of the pump status boxes, meant to lie on the edge of the square
+            // in their middle).
+            Rect bounds = geometry?.Bounds ?? default;
+            bool editing = DsShapeViewModel.GeometryEditingMode;
+            _path.VerticalAlignment = !editing && geometry is not null && bounds.Height == 0 && bounds.Width > 0
+                ? Avalonia.Layout.VerticalAlignment.Center
+                : Avalonia.Layout.VerticalAlignment.Stretch;
+            _path.HorizontalAlignment = !editing && geometry is not null && bounds.Width == 0 && bounds.Height > 0
+                ? Avalonia.Layout.HorizontalAlignment.Center
+                : Avalonia.Layout.HorizontalAlignment.Stretch;
+
             if (GeometryChanged is not null) 
                 GeometryChanged();
         }
