@@ -60,19 +60,18 @@ namespace Ssz.Operator.Core
         {
             if (!OperatingSystem.IsBrowser())
             {
-                // TODO
-                //var fi = AddonsManager.GetAssemblyFileInfo(Buzzer.GetType().Assembly);
-                //if (fi != null && fi.DirectoryName != null)
-                //{
-                //    string soundFile = Path.Combine(fi.DirectoryName, "Resources", "Buzzer.wav");
-                //    fi = new FileInfo(soundFile);
-                //    if (fi.Exists)
-                //    {
-                //        Buzzer.ClearCustomSoundConfiguration();
-                //        Buzzer.SetCustomSoundConfiguration(BuzzerStateEnum.ProcessAlarmMediumPriority, soundFile);
-                //        Buzzer.SetCustomSoundConfiguration(BuzzerStateEnum.ProcessAlarmHighPriority, soundFile);
-                //    }
-                //}
+                // The alarm sound of the core, Resources\Buzzer.wav next to its dll, as in WPF: without
+                // it the buzzer had nothing to play. An addon may set sounds of its own after this.
+                string? directory = Path.GetDirectoryName(typeof(Buzzer).Assembly.Location);
+                if (String.IsNullOrEmpty(directory))
+                    directory = AppContext.BaseDirectory;
+                string soundFile = Path.Combine(directory, "Resources", "Buzzer.wav");
+                if (File.Exists(soundFile))
+                {
+                    Buzzer.ClearCustomSoundConfiguration();
+                    Buzzer.SetCustomSoundConfiguration(BuzzerStateEnum.ProcessAlarmMediumPriority, soundFile);
+                    Buzzer.SetCustomSoundConfiguration(BuzzerStateEnum.ProcessAlarmHighPriority, soundFile);
+                }
             }
         }
 

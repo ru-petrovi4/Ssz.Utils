@@ -16,6 +16,10 @@
     <None Update="Resources\compass.mtl">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <!-- The alarm sound, played from the file as in WPF. -->
+    <None Update="Resources\Buzzer.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
   <ItemGroup>
