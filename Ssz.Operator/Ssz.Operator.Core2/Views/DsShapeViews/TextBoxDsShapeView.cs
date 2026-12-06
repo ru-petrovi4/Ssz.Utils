@@ -23,11 +23,13 @@ namespace Ssz.Operator.Core.DsShapeViews
             : base(new TextBox(), dsShape, frame)
         {
             KeepOwnBrushesInEveryState();
+            LookAsWpfTextBox();
 
             if (!VisualDesignMode)
             {
                 Control.TextChanged += TextBox_OnTextChanged;
                 Control.LostFocus += TextBox_OnLostFocus;
+                Control.GotFocus += TextBox_OnGotFocus;
                 Control.KeyDown += TextBox_OnKeyDown;
                 Control.PointerReleased += TextBox_OnPointerReleased;
             }
@@ -41,6 +43,7 @@ namespace Ssz.Operator.Core.DsShapeViews
                 {
                     Control.TextChanged -= TextBox_OnTextChanged;
                     Control.LostFocus -= TextBox_OnLostFocus;
+                    Control.GotFocus -= TextBox_OnGotFocus;
                     Control.KeyDown -= TextBox_OnKeyDown;
                     Control.PointerReleased -= TextBox_OnPointerReleased;
                 }
@@ -158,6 +161,39 @@ namespace Ssz.Operator.Core.DsShapeViews
             }
         }
 
+        /// <summary>
+        ///     What a WPF TextBox had of its own and Avalonia's has not, the drawings being made for it:
+        ///     <para>
+        ///         2 pixels between its padding and the text, left and right, where WPF keeps room for the
+        ///         caret. Labels are drawn with a padding of -2 to undo them, and without them their text
+        ///         went 2 pixels past the box and was cut ("PV" read "P\"), long text wrapped elsewhere, and
+        ///         values touched the frame.
+        ///     </para>
+        ///     <para>
+        ///         A white background with a grey border, where the shape sets none: Fluent's is a
+        ///         half-transparent white, which made the value boxes grey.
+        ///     </para>
+        ///     These are styles, so the brushes a shape sets, local values, still win.
+        /// </summary>
+        private void LookAsWpfTextBox()
+        {
+            Styles.Add(new Style(x => x.OfType<TextBox>())
+            {
+                Setters =
+                {
+                    new Setter(TextBox.BackgroundProperty, Brushes.White),
+                    new Setter(TextBox.BorderBrushProperty, new SolidColorBrush(Color.FromRgb(0xAB, 0xAD, 0xB3)))
+                }
+            });
+            Styles.Add(new Style(x => x.OfType<TextBox>().Template().OfType<Avalonia.Controls.Presenters.TextPresenter>().Name("PART_TextPresenter"))
+            {
+                Setters =
+                {
+                    new Setter(MarginProperty, new Thickness(2, 0, 2, 0))
+                }
+            });
+        }
+
         private void TextBox_OnTextChanged(object? sender, TextChangedEventArgs e)
         {
             if (Control.IsReadOnly) 
@@ -166,12 +202,24 @@ namespace Ssz.Operator.Core.DsShapeViews
                 ((ValueConverterBase)_textBindingExpression.Item2.Converter!)
                         .DisableUpdatingTarget)
                     return;
+            // The value comes in selected, ready to be typed over, as in WPF; but WPF showed the
+            // selection of the box with the focus only, and Avalonia shows it in every box.
+            if (Control.IsFocused)
+                Control.SelectAll();
+        }
+
+        private void TextBox_OnGotFocus(object? sender, FocusChangedEventArgs e)
+        {
+            if (Control.IsReadOnly)
+                return;
             Control.SelectAll();
         }
 
         private void TextBox_OnLostFocus(object? sender,
             RoutedEventArgs args)
         {
+            Control.ClearSelection();
+
             if (_textBindingExpression.Item2 is null) 
                 return;
             ((ValueConverterBase)_textBindingExpression.Item2.Converter!)

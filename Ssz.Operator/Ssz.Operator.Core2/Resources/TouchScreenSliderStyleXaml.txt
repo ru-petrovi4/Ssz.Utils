@@ -1,61 +1,102 @@
-<!--<ControlTheme TargetType="{x:Type Slider}" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">        
-        <Setter Property="OverridesDefaultStyle"
-          Value="true" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type Slider}">
-                    <Grid>
-                        <Border x:Name="TrackBackground"
-            Margin="0"
-            CornerRadius="2"
-            Height="4"
-            BorderThickness="1">
-                            <Border.BorderBrush>
-                                <LinearGradientBrush StartPoint="0,0"
-                             EndPoint="0,1">
-                                    <LinearGradientBrush.GradientStops>
-                                        <GradientStopCollection>
-                                            <GradientStop Color="#FFCCCCCC"
-                            Offset="0.0" />
-                                            <GradientStop Color="#FF444444"
-                            Offset="1.0" />
-                                        </GradientStopCollection>
-                                    </LinearGradientBrush.GradientStops>
-                                </LinearGradientBrush>
-                            </Border.BorderBrush>
-                            <Border.Background>
-                                <LinearGradientBrush StartPoint="0,0"
-                             EndPoint="0,1">
-                                    <LinearGradientBrush.GradientStops>
-                                        <GradientStopCollection>
-                                            <GradientStop Color="White"
-                            Offset="0.0" />
-                                            <GradientStop Color="#FFC5CBF9"
-                            Offset="1.0" />
-                                        </GradientStopCollection>
-                                    </LinearGradientBrush.GradientStops>
-                                </LinearGradientBrush>
-                            </Border.Background>
-                        </Border>
-                        <Track x:Name="PART_Track">
-                            <Track.DecreaseRepeatButton>
-                                <RepeatButton Style="{StaticResource SliderButtonStyle}"
-                      Command="Slider.DecreaseLarge" />
-                            </Track.DecreaseRepeatButton>
-                            <Track.Thumb>
-                                <Thumb Style="{StaticResource TouchScreenSliderThumbStyle}" />
-                            </Track.Thumb>
-                            <Track.IncreaseRepeatButton>
-                                <RepeatButton Style="{StaticResource SliderButtonStyle}"
-                      Command="Slider.IncreaseLarge" />
-                            </Track.IncreaseRepeatButton>
-                        </Track>
-                    </Grid>
+<ControlTheme TargetType="Slider" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Ported from the WPF style: a thin rounded track and a round thumb as wide as the slider is high. -->
+    <ControlTheme.Resources>
+        <!-- The round thumb, with the states of the WPF one: the top of its gradient darkens under the
+             pointer and when pressed. -->
+        <ControlTheme x:Key="TouchScreenSliderThumb" TargetType="Thumb">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Ellipse Name="Ellipse" StrokeThickness="1">
+                        <Ellipse.Stroke>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                <GradientStop Color="#FFCCCCCC" Offset="0.0" />
+                                <GradientStop Color="#FF444444" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Ellipse.Stroke>
+                        <Ellipse.Fill>
+                            <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                                <GradientStop Color="White" Offset="0" />
+                                <GradientStop Color="#FF7381F9" Offset="1" />
+                            </LinearGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
                 </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-        <Setter Property="MinWidth"
-              Value="104" />
-        <Setter Property="MinHeight"
-              Value="21" />
-    </ControlTheme>-->
+            </Setter>
+            <Style Selector="^:pointerover /template/ Ellipse#Ellipse">
+                <Setter Property="Fill">
+                    <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                        <GradientStop Color="#FF3843C4" Offset="0" />
+                        <GradientStop Color="#FF7381F9" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter>
+            </Style>
+            <Style Selector="^:pressed /template/ Ellipse#Ellipse">
+                <Setter Property="Fill">
+                    <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                        <GradientStop Color="#FF211AA9" Offset="0" />
+                        <GradientStop Color="#FF7381F9" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter>
+            </Style>
+            <Style Selector="^:disabled /template/ Ellipse#Ellipse">
+                <Setter Property="Fill">
+                    <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                        <GradientStop Color="#FFC5CBF9" Offset="0" />
+                        <GradientStop Color="#FF7381F9" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter>
+            </Style>
+        </ControlTheme>
+    </ControlTheme.Resources>
+    <Setter Property="MinWidth" Value="104" />
+    <Setter Property="MinHeight" Value="21" />
+    <Setter Property="Template">
+        <ControlTemplate TargetType="Slider">
+            <Grid>
+                <Border Name="TrackBackground" Margin="0" CornerRadius="2" Height="4" BorderThickness="1">
+                    <Border.BorderBrush>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                            <GradientStop Color="#FFCCCCCC" Offset="0.0" />
+                            <GradientStop Color="#FF444444" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Border.BorderBrush>
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                            <GradientStop Color="White" Offset="0.0" />
+                            <GradientStop Color="#FFC5CBF9" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+                <!-- WPF tied the track to the slider by itself; Avalonia needs the bindings. -->
+                <Track Name="PART_Track"
+                       Orientation="{TemplateBinding Orientation}"
+                       Minimum="{TemplateBinding Minimum}"
+                       Maximum="{TemplateBinding Maximum}"
+                       Value="{TemplateBinding Value, Mode=TwoWay}"
+                       IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+                    <Track.DecreaseButton>
+                        <RepeatButton Name="PART_DecreaseButton" Focusable="False">
+                            <RepeatButton.Template>
+                                <ControlTemplate>
+                                    <Border Background="Transparent" />
+                                </ControlTemplate>
+                            </RepeatButton.Template>
+                        </RepeatButton>
+                    </Track.DecreaseButton>
+                    <Track.IncreaseButton>
+                        <RepeatButton Name="PART_IncreaseButton" Focusable="False">
+                            <RepeatButton.Template>
+                                <ControlTemplate>
+                                    <Border Background="Transparent" />
+                                </ControlTemplate>
+                            </RepeatButton.Template>
+                        </RepeatButton>
+                    </Track.IncreaseButton>
+                    <Track.Thumb>
+                        <Thumb Name="thumb" Theme="{StaticResource TouchScreenSliderThumb}" Width="{Binding $self.Bounds.Height}" />
+                    </Track.Thumb>
+                </Track>
+            </Grid>
+        </ControlTemplate>
+    </Setter>
+</ControlTheme>

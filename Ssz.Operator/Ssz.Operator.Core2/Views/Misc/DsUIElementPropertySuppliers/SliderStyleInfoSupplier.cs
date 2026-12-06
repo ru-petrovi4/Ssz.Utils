@@ -33,8 +33,8 @@ namespace Ssz.Operator.Core
                     return "";
                 case ClassicStyleTypeString:
                     return Resources.ClassicSliderStyleXaml;
-                //case TouchScreenStyleTypeString:
-                //    return Resources.TouchScreenSliderStyleXaml;
+                case TouchScreenStyleTypeString:
+                    return Resources.TouchScreenSliderStyleXaml;
                 case ContentStyleTypeString:
                     return Resources.ContentSliderStyleXaml;
                 case CustomTypeString:
@@ -49,8 +49,8 @@ namespace Ssz.Operator.Core
             if (string.IsNullOrWhiteSpace(propertyXamlString)) return DefaultTypeString;
             if (StringHelper.CompareIgnoreCase(propertyXamlString, Resources.ClassicSliderStyleXaml))
                 return ClassicStyleTypeString;
-            //if (StringHelper.CompareIgnoreCase(propertyXamlString, Resources.TouchScreenSliderStyleXaml))
-            //    return TouchScreenStyleTypeString;
+            if (StringHelper.CompareIgnoreCase(propertyXamlString, Resources.TouchScreenSliderStyleXaml))
+                return TouchScreenStyleTypeString;
             if (StringHelper.CompareIgnoreCase(propertyXamlString, Resources.ContentSliderStyleXaml))
                 return ContentStyleTypeString;
             return CustomTypeString;

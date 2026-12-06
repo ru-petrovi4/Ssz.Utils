@@ -1279,8 +1279,10 @@ namespace Ssz.Operator.Core
             if (string.IsNullOrEmpty(xaml))
                 return null;
 
+            // A WPF Style, kept by the drawings of the WPF editor in the Custom styles of their shapes:
+            // the plain ones become ControlThemes, the others are left out as before.
             if (xaml.StartsWith("<Style "))
-                return null;            
+                return WpfStyleConverter.TryConvert(xaml);
 
             xaml = xaml.Replace("xmlns=\"http://schemas.microsoft.com/" + "winfx/2006/xaml/presentation\"", "xmlns=\"https://github.com/avaloniaui\""); // Splitted because of replace issues in VS Editor
 

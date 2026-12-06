@@ -1,35 +1,47 @@
-<!--<ControlTheme TargetType="{x:Type Slider}" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:dsShapeViews="clr-namespace:Ssz.Operator.Core.DsShapeViews;assembly=Ssz.Operator.Core">        
-	<Setter Property="OverridesDefaultStyle"
-          Value="true" />        
-	<Setter Property="Template">
-		<Setter.Value>
-			<ControlTemplate TargetType="{x:Type Slider}">
-				<Grid>                        
-					<Track x:Name="PART_Track">
-						<Track.DecreaseRepeatButton>
-							<RepeatButton Style="{StaticResource SliderButtonStyle}"
-                                    Command="Slider.DecreaseLarge" />
-						</Track.DecreaseRepeatButton>
-						<Track.Thumb>
-							<Thumb>
-								<Thumb.Template>
-									<ControlTemplate TargetType="{x:Type Thumb}">
-										<ContentControl Content="{Binding ThumbContent, 
-											 RelativeSource={RelativeSource Mode=FindAncestor, 
-											 AncestorType={x:Type dsShapeViews:SliderDsShapeView }}}"
-											 Width="{TemplateBinding ActualHeight}" />
-									</ControlTemplate>
-								</Thumb.Template>
-							</Thumb>
-						</Track.Thumb>
-						<Track.IncreaseRepeatButton>
-							<RepeatButton Style="{StaticResource SliderButtonStyle}"
-                                    Command="Slider.IncreaseLarge" />
-						</Track.IncreaseRepeatButton>
-					</Track>
-				</Grid>
-			</ControlTemplate>
-		</Setter.Value>
-	</Setter>        
-</ControlTheme>-->
+<ControlTheme TargetType="Slider" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dsShapeViews="clr-namespace:Ssz.Operator.Core.DsShapeViews;assembly=Ssz.Operator.Core">
+    <!-- Ported from the WPF style: no track, and the thumb shows the content set in the shape (its Xaml),
+         as wide as the slider is high. -->
+    <Setter Property="Template">
+        <ControlTemplate TargetType="Slider">
+            <Grid>
+                <!-- WPF tied the track to the slider by itself; Avalonia needs the bindings. -->
+                <Track Name="PART_Track"
+                       Orientation="{TemplateBinding Orientation}"
+                       Minimum="{TemplateBinding Minimum}"
+                       Maximum="{TemplateBinding Maximum}"
+                       Value="{TemplateBinding Value, Mode=TwoWay}"
+                       IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+                    <Track.DecreaseButton>
+                        <RepeatButton Name="PART_DecreaseButton" Focusable="False">
+                            <RepeatButton.Template>
+                                <ControlTemplate>
+                                    <Border Background="Transparent" />
+                                </ControlTemplate>
+                            </RepeatButton.Template>
+                        </RepeatButton>
+                    </Track.DecreaseButton>
+                    <Track.IncreaseButton>
+                        <RepeatButton Name="PART_IncreaseButton" Focusable="False">
+                            <RepeatButton.Template>
+                                <ControlTemplate>
+                                    <Border Background="Transparent" />
+                                </ControlTemplate>
+                            </RepeatButton.Template>
+                        </RepeatButton>
+                    </Track.IncreaseButton>
+                    <Track.Thumb>
+                        <Thumb Width="{Binding $self.Bounds.Height}">
+                            <Thumb.Template>
+                                <ControlTemplate>
+                                    <ContentControl Background="Transparent"
+                                                    Content="{Binding $parent[dsShapeViews:SliderDsShapeView].ThumbContent}" />
+                                </ControlTemplate>
+                            </Thumb.Template>
+                        </Thumb>
+                    </Track.Thumb>
+                </Track>
+            </Grid>
+        </ControlTemplate>
+    </Setter>
+</ControlTheme>
