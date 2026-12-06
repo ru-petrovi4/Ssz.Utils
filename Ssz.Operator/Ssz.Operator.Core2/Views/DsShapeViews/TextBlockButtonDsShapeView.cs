@@ -67,11 +67,9 @@ namespace Ssz.Operator.Core.DsShapeViews
                 }
             }
 
-            if (propertyName is null || propertyName == nameof(dsShape.BackgroundInfo))
-                _textBlock.SetBindingOrConst(dsShape.Container, TextBlock.BackgroundProperty,
-                    dsShape.BackgroundInfo,
-                    BindingMode.OneWay,
-                    UpdateSourceTrigger.Default, VisualDesignMode);
+            // The background is the button's alone. WPF set it on the text as well, but through the
+            // property of Control, which a TextBlock does not take: the text had none. Given to the text
+            // here, it covered the face of the button with a flat colour, hiding its gloss.
             if (propertyName is null || propertyName == nameof(dsShape.ForegroundInfo))
                 _textBlock.SetBindingOrConst(dsShape.Container, TextBlock.ForegroundProperty,
                     dsShape.ForegroundInfo,

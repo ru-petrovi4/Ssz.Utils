@@ -143,6 +143,10 @@ namespace Ssz.Operator.Core.DsShapeViews
                     {
                     }
 
+                // The Default style was the look of WPF's own theme, which Fluent's is not.
+                if (theme is null && string.IsNullOrWhiteSpace(propertyXamlString))
+                    theme = WpfDefaultThemes.For(Control);
+
                 if (theme is not null)
                     Control.SetConst(dsShape.Container, ThemeProperty, theme);
             }
