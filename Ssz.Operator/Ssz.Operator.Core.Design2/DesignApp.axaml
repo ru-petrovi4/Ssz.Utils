@@ -16,6 +16,8 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="avares://Ssz.Operator.Core.Design/Controls/Ribbon/Ribbon.axaml" />
                 <ResourceInclude Source="avares://Ssz.Operator.Core.Design/Resources/ContextMenus.axaml" />
+                <!-- Windows 10/11 system colours for the Classic theme, as WPF had them. -->
+                <ResourceInclude Source="avares://Ssz.Operator.Core/Resources/WindowsSystemColors.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

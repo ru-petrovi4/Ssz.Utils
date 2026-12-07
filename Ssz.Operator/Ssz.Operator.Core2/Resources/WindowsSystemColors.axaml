@@ -1,0 +1,69 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:common="using:Classic.CommonControls">
+    <!-- The system colours of Windows 10 and 11, as WPF read them from Windows, for the Classic theme,
+         whose own are those of Windows 2000: the buttons of the Classic style were grey (#D4D0C8) where
+         WPF drew them near white (#F0F0F0), with lighter 3D edges. -->
+    <Color x:Key="{x:Static common:SystemColors.ActiveBorderColorKey}">#FFB4B4B4</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.ActiveBorderBrushKey}" Color="#FFB4B4B4" />
+    <Color x:Key="{x:Static common:SystemColors.ActiveCaptionColorKey}">#FF99B4D1</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.ActiveCaptionBrushKey}" Color="#FF99B4D1" />
+    <Color x:Key="{x:Static common:SystemColors.ActiveCaptionTextColorKey}">#FF000000</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.ActiveCaptionTextBrushKey}" Color="#FF000000" />
+    <Color x:Key="{x:Static common:SystemColors.AppWorkspaceColorKey}">#FFABABAB</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.AppWorkspaceBrushKey}" Color="#FFABABAB" />
+    <Color x:Key="{x:Static common:SystemColors.ControlColorKey}">#FFF0F0F0</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.ControlBrushKey}" Color="#FFF0F0F0" />
+    <Color x:Key="{x:Static common:SystemColors.ControlDarkColorKey}">#FFA0A0A0</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.ControlDarkBrushKey}" Color="#FFA0A0A0" />
+    <Color x:Key="{x:Static common:SystemColors.ControlDarkDarkColorKey}">#FF696969</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.ControlDarkDarkBrushKey}" Color="#FF696969" />
+    <Color x:Key="{x:Static common:SystemColors.ControlLightColorKey}">#FFE3E3E3</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.ControlLightBrushKey}" Color="#FFE3E3E3" />
+    <Color x:Key="{x:Static common:SystemColors.ControlLightLightColorKey}">#FFFFFFFF</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.ControlLightLightBrushKey}" Color="#FFFFFFFF" />
+    <Color x:Key="{x:Static common:SystemColors.ControlTextColorKey}">#FF000000</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.ControlTextBrushKey}" Color="#FF000000" />
+    <Color x:Key="{x:Static common:SystemColors.DesktopColorKey}">#FF000000</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.DesktopBrushKey}" Color="#FF000000" />
+    <Color x:Key="{x:Static common:SystemColors.GradientActiveCaptionColorKey}">#FFB9D1EA</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.GradientActiveCaptionBrushKey}" Color="#FFB9D1EA" />
+    <Color x:Key="{x:Static common:SystemColors.GradientInactiveCaptionColorKey}">#FFD7E4F2</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.GradientInactiveCaptionBrushKey}" Color="#FFD7E4F2" />
+    <Color x:Key="{x:Static common:SystemColors.GrayTextColorKey}">#FF6D6D6D</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.GrayTextBrushKey}" Color="#FF6D6D6D" />
+    <Color x:Key="{x:Static common:SystemColors.HighlightColorKey}">#FF0078D7</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.HighlightBrushKey}" Color="#FF0078D7" />
+    <Color x:Key="{x:Static common:SystemColors.HighlightTextColorKey}">#FFFFFFFF</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.HighlightTextBrushKey}" Color="#FFFFFFFF" />
+    <Color x:Key="{x:Static common:SystemColors.HotTrackColorKey}">#FF0066CC</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.HotTrackBrushKey}" Color="#FF0066CC" />
+    <Color x:Key="{x:Static common:SystemColors.InactiveBorderColorKey}">#FFF4F7FC</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.InactiveBorderBrushKey}" Color="#FFF4F7FC" />
+    <Color x:Key="{x:Static common:SystemColors.InactiveCaptionColorKey}">#FFBFCDDB</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.InactiveCaptionBrushKey}" Color="#FFBFCDDB" />
+    <Color x:Key="{x:Static common:SystemColors.InactiveCaptionTextColorKey}">#FF000000</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.InactiveCaptionTextBrushKey}" Color="#FF000000" />
+    <Color x:Key="{x:Static common:SystemColors.InfoColorKey}">#FFFFFFE1</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.InfoBrushKey}" Color="#FFFFFFE1" />
+    <Color x:Key="{x:Static common:SystemColors.InfoTextColorKey}">#FF000000</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.InfoTextBrushKey}" Color="#FF000000" />
+    <Color x:Key="{x:Static common:SystemColors.MenuColorKey}">#FFF0F0F0</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.MenuBrushKey}" Color="#FFF0F0F0" />
+    <Color x:Key="{x:Static common:SystemColors.MenuBarColorKey}">#FFF0F0F0</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.MenuBarBrushKey}" Color="#FFF0F0F0" />
+    <Color x:Key="{x:Static common:SystemColors.MenuHighlightColorKey}">#FF3399FF</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.MenuHighlightBrushKey}" Color="#FF3399FF" />
+    <Color x:Key="{x:Static common:SystemColors.MenuTextColorKey}">#FF000000</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.MenuTextBrushKey}" Color="#FF000000" />
+    <Color x:Key="{x:Static common:SystemColors.ScrollBarColorKey}">#FFC8C8C8</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.ScrollBarBrushKey}" Color="#FFC8C8C8" />
+    <Color x:Key="{x:Static common:SystemColors.WindowColorKey}">#FFFFFFFF</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.WindowBrushKey}" Color="#FFFFFFFF" />
+    <Color x:Key="{x:Static common:SystemColors.WindowFrameColorKey}">#FF646464</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.WindowFrameBrushKey}" Color="#FF646464" />
+    <Color x:Key="{x:Static common:SystemColors.WindowTextColorKey}">#FF000000</Color>
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.WindowTextBrushKey}" Color="#FF000000" />
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.InactiveSelectionHighlightBrushKey}" Color="#FFF0F0F0" />
+    <SolidColorBrush x:Key="{x:Static common:SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#FF000000" />
+</ResourceDictionary>
