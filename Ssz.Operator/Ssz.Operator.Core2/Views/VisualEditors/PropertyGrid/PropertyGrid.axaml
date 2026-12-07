@@ -95,6 +95,7 @@
                 <TextBlock Grid.Column="0" VerticalAlignment="Center"
                            TextTrimming="CharacterEllipsis"
                            IsVisible="{Binding HasDisplayName}"
+                           Foreground="{Binding NameForeground}"
                            Text="{Binding DisplayName}" />
                 <editors:PropertyValueEditor Grid.Column="{Binding EditorColumn}"
                                              Grid.ColumnSpan="{Binding EditorColumnSpan}" />
@@ -113,6 +114,7 @@
             <TextBlock Grid.Column="0" VerticalAlignment="Center"
                        TextTrimming="CharacterEllipsis"
                        IsVisible="{Binding HasDisplayName}"
+                       Foreground="{Binding NameForeground}"
                        Text="{Binding DisplayName}" />
             <editors:PropertyValueEditor Grid.Column="{Binding EditorColumn}"
                                          Grid.ColumnSpan="{Binding EditorColumnSpan}"

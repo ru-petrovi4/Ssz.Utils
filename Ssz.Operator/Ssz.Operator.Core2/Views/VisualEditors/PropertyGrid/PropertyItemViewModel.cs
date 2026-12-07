@@ -4,7 +4,9 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Media;
 using Avalonia.Threading;
 using Ssz.Operator.Core.ViewModels;
 using Ssz.Operator.Core.VisualEditors.PropertyGridTypeEditors;
@@ -299,6 +301,26 @@ namespace Ssz.Operator.Core.VisualEditors
         public bool IsEnum => PropertyType.IsEnum;
 
         /// <summary>
+        ///     The colour of the name of the property, as in the WPF grid: blue when the property is
+        ///     not a plain value - a data binding that takes its value from the data source, or a list
+        ///     that holds something - grey when it cannot be changed, and the colour of the theme
+        ///     otherwise.
+        /// </summary>
+        public object? NameForeground
+        {
+            get
+            {
+                if (GetValueSafe() is System.Collections.IList list)
+                    return list.Count > 0 ? CompoundValueBrush : AvaloniaProperty.UnsetValue;
+
+                if (IsExpandable)
+                    return IsValueEditorEnabled ? AvaloniaProperty.UnsetValue : CompoundValueBrush;
+
+                return IsReadOnly ? ReadOnlyValueBrush : AvaloniaProperty.UnsetValue;
+            }
+        }
+
+        /// <summary>
         ///     Whether the row opens into the properties of the value itself, which is how the data
         ///     bindings and the brushes of a shape are edited.
         /// </summary>
@@ -437,6 +459,7 @@ namespace Ssz.Operator.Core.VisualEditors
             OnPropertyChanged(nameof(SelectedSourceItem));
             OnPropertyChanged(nameof(ObjectValue));
             OnPropertyChanged(nameof(IsValueEditorEnabled));
+            OnPropertyChanged(nameof(NameForeground));
         }
 
         private object? GetValueSafe()
@@ -478,9 +501,11 @@ namespace Ssz.Operator.Core.VisualEditors
         /// </summary>
         private void ObserveObjectValue()
         {
-            if (_valuePropertyPath is null && _isValueEditorEnabledPropertyPath is null) return;
-
             object? objectValue = GetValueSafe();
+            // A list is followed too: the colour of its name says whether it holds anything.
+            if (_valuePropertyPath is null && _isValueEditorEnabledPropertyPath is null &&
+                objectValue is not System.Collections.IList) return;
+
             if (ReferenceEquals(objectValue, _observedObjectValue)) return;
 
             _objectValueSubscription?.Dispose();
@@ -504,6 +529,9 @@ namespace Ssz.Operator.Core.VisualEditors
         #endregion
 
         #region private fields
+
+        private static readonly IBrush CompoundValueBrush = Brushes.Blue;
+        private static readonly IBrush ReadOnlyValueBrush = Brushes.Gray;
 
         private readonly string? _valuePropertyPath;
         private readonly string? _isValueEditorEnabledPropertyPath;
