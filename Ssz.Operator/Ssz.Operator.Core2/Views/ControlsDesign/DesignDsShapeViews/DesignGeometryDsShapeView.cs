@@ -146,12 +146,32 @@ namespace Ssz.Operator.Core.ControlsDesign
             if (width <= 0.0 || height <= 0.0) return false;
 
             Rect bounds = geometry.Bounds;
-            if (bounds.Width <= 0.0 || bounds.Height <= 0.0) return false;
+            if (bounds.Width <= 0.0 && bounds.Height <= 0.0) return false;
 
-            var scaleX = bounds.Width / width;
-            var scaleY = bounds.Height / height;
-            var geometryPoint = new Point(bounds.X + dsShapePoint.X * scaleX,
-                bounds.Y + dsShapePoint.Y * scaleY);
+            // A straight horizontal or vertical line has no extent across itself. The view draws it
+            // through the middle of the shape (as WPF did), so across the line the point is measured
+            // from the middle, at the scale along the line.
+            double scaleX, scaleY;
+            Point geometryPoint;
+            if (bounds.Height <= 0.0)
+            {
+                scaleX = scaleY = bounds.Width / width;
+                geometryPoint = new Point(bounds.X + dsShapePoint.X * scaleX,
+                    bounds.Y + (dsShapePoint.Y - height / 2.0) * scaleY);
+            }
+            else if (bounds.Width <= 0.0)
+            {
+                scaleX = scaleY = bounds.Height / height;
+                geometryPoint = new Point(bounds.X + (dsShapePoint.X - width / 2.0) * scaleX,
+                    bounds.Y + dsShapePoint.Y * scaleY);
+            }
+            else
+            {
+                scaleX = bounds.Width / width;
+                scaleY = bounds.Height / height;
+                geometryPoint = new Point(bounds.X + dsShapePoint.X * scaleX,
+                    bounds.Y + dsShapePoint.Y * scaleY);
+            }
 
             if (geometry.FillContains(geometryPoint)) return true;
 

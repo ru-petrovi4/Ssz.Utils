@@ -1,0 +1,46 @@
+<!-- The lists of the editor (pages, shapes, the shapes of the drawing) show the selection of the
+     editor itself: the main item dark blue with white text, the other selected items light blue.
+     The selection of the list control is hidden, so that an item is not highlighted twice, and the
+     rows are as dense as in the WPF editor. -->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <SolidColorBrush x:Key="TreeViewItemBackgroundSelected" Color="Transparent" />
+    <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPointerOver" Color="#1A000000" />
+    <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPressed" Color="#1A000000" />
+    <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedDisabled" Color="Transparent" />
+    <SolidColorBrush x:Key="TreeViewItemBorderBrushSelected" Color="Transparent" />
+    <SolidColorBrush x:Key="TreeViewItemBorderBrushSelectedPointerOver" Color="Transparent" />
+    <SolidColorBrush x:Key="TreeViewItemBorderBrushSelectedPressed" Color="Transparent" />
+    <SolidColorBrush x:Key="TreeViewItemForegroundSelected" Color="Black" />
+    <SolidColorBrush x:Key="TreeViewItemForegroundSelectedPointerOver" Color="Black" />
+    <SolidColorBrush x:Key="TreeViewItemForegroundSelectedPressed" Color="Black" />
+    <x:Double x:Key="TreeViewItemMinHeight">20</x:Double>
+    <Thickness x:Key="TreeViewItemBorderThemeThickness">0</Thickness>
+  </Styles.Resources>
+
+  <!-- The colour of an item fills the whole row, not just its text. -->
+  <Style Selector="TreeView.designList TreeViewItem /template/ ContentPresenter#PART_HeaderPresenter">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+
+  <Style Selector="ListBox.designList ListBoxItem">
+    <Setter Property="Padding" Value="4,0" />
+    <Setter Property="MinHeight" Value="20" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="ListBox.designList ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="ListBox.designList ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#1A000000" />
+  </Style>
+  <Style Selector="ListBox.designList ListBoxItem:selected:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#1A000000" />
+  </Style>
+</Styles>

@@ -8,6 +8,9 @@
              mc:Ignorable="d"
              x:Class="Ssz.Operator.Core.Design.Views.DsPagesListView"
              x:DataType="controls:DsPagesListViewModel">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://Ssz.Operator.Core.Design/Views/DesignListStyles.axaml" />
+  </UserControl.Styles>
   <Grid RowDefinitions="Auto,*">
 
     <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="2" Spacing="4">
@@ -27,7 +30,7 @@
       </Button>
     </StackPanel>
 
-    <TreeView Grid.Row="1" Name="DsPagesTreeView" Margin="0,4,0,0"
+    <TreeView Grid.Row="1" Name="DsPagesTreeView" Classes="designList" Margin="0,4,0,0"
               ItemsSource="{Binding DsPagesTreeViewItemsSource}">
       <TreeView.ItemContainerTheme>
         <!-- The groups decide themselves whether they are open, as they did in the WPF editor. -->

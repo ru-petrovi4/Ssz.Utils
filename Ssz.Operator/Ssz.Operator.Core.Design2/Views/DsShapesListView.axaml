@@ -9,6 +9,9 @@
              mc:Ignorable="d"
              x:Class="Ssz.Operator.Core.Design.Views.DsShapesListView"
              x:DataType="controls:DsShapesListViewModel">
+  <UserControl.Styles>
+    <StyleInclude Source="avares://Ssz.Operator.Core.Design/Views/DesignListStyles.axaml" />
+  </UserControl.Styles>
   <Grid RowDefinitions="Auto,*">
 
     <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="2" Spacing="4">
@@ -28,7 +31,7 @@
       </Button>
     </StackPanel>
 
-    <TreeView Grid.Row="1" Name="DsShapesTreeView" Margin="0,4,0,0"
+    <TreeView Grid.Row="1" Name="DsShapesTreeView" Classes="designList" Margin="0,4,0,0"
               ItemsSource="{Binding DsShapesTreeViewItemsSource}">
       <TreeView.ItemContainerTheme>
         <ControlTheme TargetType="TreeViewItem" BasedOn="{StaticResource {x:Type TreeViewItem}}">
