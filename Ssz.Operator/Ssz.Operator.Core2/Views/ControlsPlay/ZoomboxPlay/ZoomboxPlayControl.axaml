@@ -3,6 +3,7 @@
     x:Class="Ssz.Operator.Core.ControlsPlay.ZoomboxPlay.ZoomboxPlayControl"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lic="clr-namespace:Cdt.Operator.Licensing"
     xmlns:p="clr-namespace:Ssz.Operator.Core.Properties"
     xmlns:paz="using:Avalonia.Controls.PanAndZoom">
     <Grid>
@@ -55,7 +56,7 @@
                 ToolTip.Tip="{x:Static p:Resources.ZoomboxBackButtonToolTip}"
                 Click="BackOnClick">
                 <Image Width="18" Height="18" Stretch="Uniform"
-                    Source="avares://Ssz.Operator.Core/Resources/Images/Back.png" />
+                    Source="{lic:LicensedImage 'avares://Ssz.Operator.Core/Resources/Images/Back.png'}" />
             </Button>
             <Button
                 x:Name="Forward"
@@ -67,7 +68,7 @@
                 ToolTip.Tip="{x:Static p:Resources.ZoomboxForwardButtonToolTip}"
                 Click="ForwardOnClick">
                 <Image Width="18" Height="18" Stretch="Uniform"
-                    Source="avares://Ssz.Operator.Core/Resources/Images/Forward.png" />
+                    Source="{lic:LicensedImage 'avares://Ssz.Operator.Core/Resources/Images/Forward.png'}" />
             </Button>
             <Button
                 x:Name="Home"
@@ -79,7 +80,7 @@
                 ToolTip.Tip="{x:Static p:Resources.ZoomboxHomeButtonToolTip}"
                 Click="HomeOnClick">
                 <Image Width="18" Height="18" Stretch="Uniform"
-                    Source="avares://Ssz.Operator.Core/Resources/Images/Home.png" />
+                    Source="{lic:LicensedImage 'avares://Ssz.Operator.Core/Resources/Images/Home.png'}" />
             </Button>
             <TextBlock
                 x:Name="InfoTextBlock"

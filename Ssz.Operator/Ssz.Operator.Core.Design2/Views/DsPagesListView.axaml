@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lic="clr-namespace:Cdt.Operator.Licensing"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:p="using:Ssz.Operator.Core.Design.Properties"
@@ -18,7 +19,7 @@
               Click="RefreshDsPagesButtonOnClick">
         <StackPanel Orientation="Horizontal" Spacing="5">
           <Image Width="16" Height="16"
-                 Source="avares://Ssz.Operator.Core.Design/Resources/Images/Refresh.png" />
+                 Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Refresh.png'}" />
           <TextBlock VerticalAlignment="Center" Text="{x:Static p:Resources.RefreshDsPagesButtonText}" />
         </StackPanel>
       </Button>
@@ -26,7 +27,7 @@
               ToolTip.Tip="{x:Static p:Resources.SyncWithActiveDrawingButtonToolTip}"
               Click="SyncWithActiveDrawingButtonOnClick">
         <Image Width="16" Height="16"
-               Source="avares://Ssz.Operator.Core.Design/Resources/Images/Sync.png" />
+               Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Sync.png'}" />
       </Button>
     </StackPanel>
 
@@ -58,28 +59,28 @@
                 <MenuItem Header="{x:Static p:Resources.OpenDsPagesText}"
                           Command="{x:Static views:DesignMainView.OpenDsPages}">
                   <MenuItem.Icon>
-                    <Image Width="16" Height="16" Source="avares://Ssz.Operator.Core.Design/Resources/Images/Open.png" />
+                    <Image Width="16" Height="16" Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Open.png'}" />
                   </MenuItem.Icon>
                 </MenuItem>
                 <MenuItem Header="{x:Static p:Resources.OpenFilesLocationOfDsPagesText}"
                           Command="{x:Static views:DesignMainView.OpenFilesLocationOfDsPages}"
                           CommandParameter="{Binding DrawingInfo}">
                   <MenuItem.Icon>
-                    <Image Width="16" Height="16" Source="avares://Ssz.Operator.Core.Design/Resources/Images/Properties.png" />
+                    <Image Width="16" Height="16" Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Properties.png'}" />
                   </MenuItem.Icon>
                 </MenuItem>
                 <MenuItem Header="{x:Static p:Resources.UpdateComplexDsShapesOnDsPagesText}"
                           Command="{x:Static views:DesignMainView.UpdateComplexDsShapesOnDsPages}"
                           CommandParameter="{Binding DrawingInfo}">
                   <MenuItem.Icon>
-                    <Image Width="16" Height="16" Source="avares://Ssz.Operator.Core.Design/Resources/Images/UpdateComplexDsShape.png" />
+                    <Image Width="16" Height="16" Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/UpdateComplexDsShape.png'}" />
                   </MenuItem.Icon>
                 </MenuItem>
                 <MenuItem Header="{x:Static p:Resources.DeleteDsPagesText}"
                           Command="{x:Static views:DesignMainView.DeleteDsPages}"
                           CommandParameter="{Binding DrawingInfo}">
                   <MenuItem.Icon>
-                    <Image Width="16" Height="16" Source="avares://Ssz.Operator.Core.Design/Resources/Images/Delete.png" />
+                    <Image Width="16" Height="16" Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Delete.png'}" />
                   </MenuItem.Icon>
                 </MenuItem>
                 <Separator />
@@ -87,14 +88,14 @@
                           Command="{x:Static views:DesignMainView.RenameDsPage}"
                           CommandParameter="{Binding DrawingInfo}">
                   <MenuItem.Icon>
-                    <Image Width="16" Height="16" Source="avares://Ssz.Operator.Core.Design/Resources/Images/Rename.png" />
+                    <Image Width="16" Height="16" Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Rename.png'}" />
                   </MenuItem.Icon>
                 </MenuItem>
                 <MenuItem Header="{x:Static p:Resources.SetAsDsProjectStartDsPageText}"
                           Command="{x:Static views:DesignMainView.SetAsDsProjectStartDsPage}"
                           CommandParameter="{Binding DrawingInfo}">
                   <MenuItem.Icon>
-                    <Image Width="16" Height="16" Source="avares://Ssz.Operator.Core.Design/Resources/Images/Properties.png" />
+                    <Image Width="16" Height="16" Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Properties.png'}" />
                   </MenuItem.Icon>
                 </MenuItem>
                 <Separator />
@@ -141,14 +142,14 @@
                           Command="{x:Static views:DesignMainView.ShowDsPageTypeObjectPropertiesCommand}"
                           CommandParameter="{Binding DrawingInfo}">
                   <MenuItem.Icon>
-                    <Image Width="16" Height="16" Source="avares://Ssz.Operator.Core.Design/Resources/Images/Properties.png" />
+                    <Image Width="16" Height="16" Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Properties.png'}" />
                   </MenuItem.Icon>
                 </MenuItem>
                 <MenuItem Header="{x:Static p:Resources.DsPageProperties}"
                           Command="{x:Static views:DesignMainView.ShowDrawingPropertiesCommand}"
                           CommandParameter="{Binding DrawingInfo}">
                   <MenuItem.Icon>
-                    <Image Width="16" Height="16" Source="avares://Ssz.Operator.Core.Design/Resources/Images/Properties.png" />
+                    <Image Width="16" Height="16" Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Properties.png'}" />
                   </MenuItem.Icon>
                 </MenuItem>
               </ContextMenu>

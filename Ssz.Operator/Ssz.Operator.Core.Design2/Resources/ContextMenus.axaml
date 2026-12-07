@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:lic="clr-namespace:Cdt.Operator.Licensing"
                     xmlns:p="using:Ssz.Operator.Core.Design.Properties"
                     xmlns:commonRes="using:Ssz.Operator.Core.Properties"
                     xmlns:core="using:Ssz.Operator.Core"
@@ -15,21 +16,21 @@
               Command="{x:Static views:DesignMainView.Cut}">
       <MenuItem.Icon>
         <Image Width="16" Height="16"
-               Source="avares://Ssz.Operator.Core.Design/Resources/Images/Cut.png" />
+               Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Cut.png'}" />
       </MenuItem.Icon>
     </MenuItem>
     <MenuItem Header="{x:Static commonRes:Resources.Copy}"
               Command="{x:Static views:DesignMainView.Copy}">
       <MenuItem.Icon>
         <Image Width="16" Height="16"
-               Source="avares://Ssz.Operator.Core.Design/Resources/Images/Copy.png" />
+               Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Copy.png'}" />
       </MenuItem.Icon>
     </MenuItem>
     <MenuItem Header="{x:Static commonRes:Resources.Delete}"
               Command="{x:Static views:DesignMainView.Delete}">
       <MenuItem.Icon>
         <Image Width="16" Height="16"
-               Source="avares://Ssz.Operator.Core.Design/Resources/Images/Delete.png" />
+               Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Delete.png'}" />
       </MenuItem.Icon>
     </MenuItem>
 
@@ -40,28 +41,28 @@
                 Command="{x:Static core:DesignDsProjectViewModel.Group}">
         <MenuItem.Icon>
           <Image Width="16" Height="16"
-                 Source="avares://Ssz.Operator.Core.Design/Resources/Images/Group.png" />
+                 Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Group.png'}" />
         </MenuItem.Icon>
       </MenuItem>
       <MenuItem Header="{x:Static p:Resources.UngroupMenuItemHeader}"
                 Command="{x:Static core:DesignDsProjectViewModel.Ungroup}">
         <MenuItem.Icon>
           <Image Width="16" Height="16"
-                 Source="avares://Ssz.Operator.Core.Design/Resources/Images/Ungroup.png" />
+                 Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Ungroup.png'}" />
         </MenuItem.Icon>
       </MenuItem>
       <MenuItem Header="{x:Static p:Resources.UngroupAndReplaceConstantsMenuItemHeader}"
                 Command="{x:Static core:DesignDsProjectViewModel.UngroupAndReplaceConstants}">
         <MenuItem.Icon>
           <Image Width="16" Height="16"
-                 Source="avares://Ssz.Operator.Core.Design/Resources/Images/Ungroup.png" />
+                 Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Ungroup.png'}" />
         </MenuItem.Icon>
       </MenuItem>
       <MenuItem Header="{x:Static p:Resources.ConvertToComplexDsShapeMenuItemHeader}"
                 Command="{x:Static core:DesignDsProjectViewModel.ConvertToComplexDsShape}">
         <MenuItem.Icon>
           <Image Width="16" Height="16"
-                 Source="avares://Ssz.Operator.Core.Design/Resources/Images/Ungroup.png" />
+                 Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Ungroup.png'}" />
         </MenuItem.Icon>
       </MenuItem>
     </MenuItem>
@@ -71,28 +72,28 @@
                 Command="{x:Static core:DesignDsProjectViewModel.SendToBack}">
         <MenuItem.Icon>
           <Image Width="16" Height="16"
-                 Source="avares://Ssz.Operator.Core.Design/Resources/Images/SendToBack.png" />
+                 Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/SendToBack.png'}" />
         </MenuItem.Icon>
       </MenuItem>
       <MenuItem Header="{x:Static p:Resources.SendBackward}"
                 Command="{x:Static core:DesignDsProjectViewModel.SendBackward}">
         <MenuItem.Icon>
           <Image Width="16" Height="16"
-                 Source="avares://Ssz.Operator.Core.Design/Resources/Images/SendBackward.png" />
+                 Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/SendBackward.png'}" />
         </MenuItem.Icon>
       </MenuItem>
       <MenuItem Header="{x:Static p:Resources.BringForward}"
                 Command="{x:Static core:DesignDsProjectViewModel.BringForward}">
         <MenuItem.Icon>
           <Image Width="16" Height="16"
-                 Source="avares://Ssz.Operator.Core.Design/Resources/Images/BringForward.png" />
+                 Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/BringForward.png'}" />
         </MenuItem.Icon>
       </MenuItem>
       <MenuItem Header="{x:Static p:Resources.BringToFront}"
                 Command="{x:Static core:DesignDsProjectViewModel.BringToFront}">
         <MenuItem.Icon>
           <Image Width="16" Height="16"
-                 Source="avares://Ssz.Operator.Core.Design/Resources/Images/BringToFront.png" />
+                 Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/BringToFront.png'}" />
         </MenuItem.Icon>
       </MenuItem>
     </MenuItem>
@@ -102,35 +103,35 @@
                 Command="{x:Static core:DesignDsProjectViewModel.DsShapeDock}">
         <MenuItem.Icon>
           <Image Width="16" Height="16"
-                 Source="avares://Ssz.Operator.Core.Design/Resources/Images/Dock.png" />
+                 Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Dock.png'}" />
         </MenuItem.Icon>
       </MenuItem>
       <MenuItem Header="{x:Static p:Resources.DsShapeDockLeft}"
                 Command="{x:Static core:DesignDsProjectViewModel.DsShapeDockLeft}">
         <MenuItem.Icon>
           <Image Width="16" Height="16"
-                 Source="avares://Ssz.Operator.Core.Design/Resources/Images/Dock.png" />
+                 Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Dock.png'}" />
         </MenuItem.Icon>
       </MenuItem>
       <MenuItem Header="{x:Static p:Resources.DsShapeDockTop}"
                 Command="{x:Static core:DesignDsProjectViewModel.DsShapeDockTop}">
         <MenuItem.Icon>
           <Image Width="16" Height="16"
-                 Source="avares://Ssz.Operator.Core.Design/Resources/Images/Dock.png" />
+                 Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Dock.png'}" />
         </MenuItem.Icon>
       </MenuItem>
       <MenuItem Header="{x:Static p:Resources.DsShapeDockRight}"
                 Command="{x:Static core:DesignDsProjectViewModel.DsShapeDockRight}">
         <MenuItem.Icon>
           <Image Width="16" Height="16"
-                 Source="avares://Ssz.Operator.Core.Design/Resources/Images/Dock.png" />
+                 Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Dock.png'}" />
         </MenuItem.Icon>
       </MenuItem>
       <MenuItem Header="{x:Static p:Resources.DsShapeDockBottom}"
                 Command="{x:Static core:DesignDsProjectViewModel.DsShapeDockBottom}">
         <MenuItem.Icon>
           <Image Width="16" Height="16"
-                 Source="avares://Ssz.Operator.Core.Design/Resources/Images/Dock.png" />
+                 Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Dock.png'}" />
         </MenuItem.Icon>
       </MenuItem>
     </MenuItem>
@@ -140,14 +141,14 @@
                 Command="{x:Static core:DesignDsProjectViewModel.DsShapeLock}">
         <MenuItem.Icon>
           <Image Width="16" Height="16"
-                 Source="avares://Ssz.Operator.Core.Design/Resources/Images/LockClosed.png" />
+                 Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/LockClosed.png'}" />
         </MenuItem.Icon>
       </MenuItem>
       <MenuItem Header="{x:Static p:Resources.DsShapeUnlock}"
                 Command="{x:Static core:DesignDsProjectViewModel.DsShapeUnlock}">
         <MenuItem.Icon>
           <Image Width="16" Height="16"
-                 Source="avares://Ssz.Operator.Core.Design/Resources/Images/LockOpen.png" />
+                 Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/LockOpen.png'}" />
         </MenuItem.Icon>
       </MenuItem>
     </MenuItem>
@@ -158,7 +159,7 @@
               Command="{x:Static views:DesignMainView.OpenDsShapeDrawingFromComplexDsShape}">
       <MenuItem.Icon>
         <Image Width="16" Height="16"
-               Source="avares://Ssz.Operator.Core.Design/Resources/Images/CreateDsShapeDrawing.png" />
+               Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/CreateDsShapeDrawing.png'}" />
       </MenuItem.Icon>
     </MenuItem>
 
@@ -167,7 +168,7 @@
               CommandParameter="DsShape">
       <MenuItem.Icon>
         <Image Width="16" Height="16"
-               Source="avares://Ssz.Operator.Core.Design/Resources/Images/GeometryEditingMode.png" />
+               Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/GeometryEditingMode.png'}" />
       </MenuItem.Icon>
     </MenuItem>
 
@@ -176,7 +177,7 @@
               CommandParameter="DsShape">
       <MenuItem.Icon>
         <Image Width="16" Height="16"
-               Source="avares://Ssz.Operator.Core.Design/Resources/Images/Properties.png" />
+               Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Properties.png'}" />
       </MenuItem.Icon>
     </MenuItem>
   </ContextMenu>
@@ -192,7 +193,7 @@
               Command="{x:Static views:DesignMainView.Paste}">
       <MenuItem.Icon>
         <Image Width="16" Height="16"
-               Source="avares://Ssz.Operator.Core.Design/Resources/Images/Paste.png" />
+               Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Paste.png'}" />
       </MenuItem.Icon>
     </MenuItem>
     <MenuItem Header="{x:Static p:Resources.SelectAllMenuItemHeader}"
@@ -204,7 +205,7 @@
               CommandParameter="Drawing">
       <MenuItem.Icon>
         <Image Width="16" Height="16"
-               Source="avares://Ssz.Operator.Core.Design/Resources/Images/Properties.png" />
+               Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Properties.png'}" />
       </MenuItem.Icon>
     </MenuItem>
   </ContextMenu>

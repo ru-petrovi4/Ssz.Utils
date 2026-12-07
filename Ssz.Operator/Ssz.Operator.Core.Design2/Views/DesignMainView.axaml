@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lic="clr-namespace:Cdt.Operator.Licensing"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:p="using:Ssz.Operator.Core.Design.Properties"
@@ -47,14 +48,14 @@
                     Header="{x:Static p:Resources.NewMenu}"
                     ToolTip.Tip="{x:Static p:Resources.NewToolTip}">
             <MenuItem.Icon>
-              <Image Source="avares://Ssz.Operator.Core.Design/Resources/Images/New.png" />
+              <Image Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/New.png'}" />
             </MenuItem.Icon>
           </MenuItem>
           <MenuItem Command="{x:Static views:DesignMainView.Open}"
                     Header="{x:Static p:Resources.OpenMenu}"
                     ToolTip.Tip="{x:Static p:Resources.OpenToolTip}">
             <MenuItem.Icon>
-              <Image Source="avares://Ssz.Operator.Core.Design/Resources/Images/Open.png" />
+              <Image Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Open.png'}" />
             </MenuItem.Icon>
           </MenuItem>
           <Separator />
@@ -62,21 +63,21 @@
                     Header="{x:Static p:Resources.ExportToXamlMenu}"
                     ToolTip.Tip="{x:Static p:Resources.ExportToXamlToolTip}">
             <MenuItem.Icon>
-              <Image Source="avares://Ssz.Operator.Core.Design/Resources/Images/ExportToXaml.png" />
+              <Image Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/ExportToXaml.png'}" />
             </MenuItem.Icon>
           </MenuItem>
           <MenuItem Command="{x:Static views:DesignMainView.ImportFromXaml}"
                     Header="{x:Static p:Resources.ImportFromXamlMenu}"
                     ToolTip.Tip="{x:Static p:Resources.ImportFromXamlToolTip}">
             <MenuItem.Icon>
-              <Image Source="avares://Ssz.Operator.Core.Design/Resources/Images/ImportFromXaml.png" />
+              <Image Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/ImportFromXaml.png'}" />
             </MenuItem.Icon>
           </MenuItem>
           <MenuItem Command="{x:Static views:DesignMainView.AddDsPagesAndDsShapesFromLibrary}"
                     Header="{x:Static p:Resources.AddDsPagesAndDsShapesFromLibraryMenu}"
                     ToolTip.Tip="{x:Static p:Resources.AddDsPagesAndDsShapesFromLibraryToolTip}">
             <MenuItem.Icon>
-              <Image Source="avares://Ssz.Operator.Core.Design/Resources/Images/Add.png" />
+              <Image Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Add.png'}" />
             </MenuItem.Icon>
           </MenuItem>
           <Separator />
@@ -84,21 +85,21 @@
                     Header="{x:Static p:Resources.FindMenu}"
                     ToolTip.Tip="{x:Static p:Resources.FindToolTip}">
             <MenuItem.Icon>
-              <Image Source="avares://Ssz.Operator.Core.Design/Resources/Images/Find.png" />
+              <Image Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Find.png'}" />
             </MenuItem.Icon>
           </MenuItem>
           <MenuItem Command="{x:Static views:DesignMainView.Replace}"
                     Header="{x:Static p:Resources.ReplaceMenu}"
                     ToolTip.Tip="{x:Static p:Resources.ReplaceToolTip}">
             <MenuItem.Icon>
-              <Image Source="avares://Ssz.Operator.Core.Design/Resources/Images/Find.png" />
+              <Image Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Find.png'}" />
             </MenuItem.Icon>
           </MenuItem>
           <MenuItem Command="{x:Static views:DesignMainView.Properties}"
                     Header="{x:Static p:Resources.PropertiesMenu}"
                     ToolTip.Tip="{x:Static p:Resources.PropertiesToolTip}">
             <MenuItem.Icon>
-              <Image Source="avares://Ssz.Operator.Core.Design/Resources/Images/Properties.png" />
+              <Image Source="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Properties.png'}" />
             </MenuItem.Icon>
           </MenuItem>
         </StackPanel>
@@ -138,35 +139,35 @@
         <ribbon:RibbonGroupBox>
           <ribbon:RibbonButton Name="ApplicationCommandsSaveButton"
                                Command="{x:Static views:DesignMainView.Save}"
-                               ribbon:RibbonControl.Icon="avares://Ssz.Operator.Core.Design/Resources/Images/Save.png"
+                               ribbon:RibbonControl.Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Save.png'}"
                                ToolTip.Tip="{x:Static p:Resources.SaveToolTip}" />
           <ribbon:RibbonButton Name="ApplicationCommandsSaveAsButton"
                                Command="{x:Static views:DesignMainView.SaveAs}"
-                               ribbon:RibbonControl.Icon="avares://Ssz.Operator.Core.Design/Resources/Images/SaveAs.png"
+                               ribbon:RibbonControl.Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/SaveAs.png'}"
                                ToolTip.Tip="{x:Static p:Resources.SaveAsToolTip}" />
           <ribbon:RibbonButton Name="ApplicationCommandsPrintButton"
                                Command="{x:Static views:DesignMainView.Print}"
-                               ribbon:RibbonControl.Icon="avares://Ssz.Operator.Core.Design/Resources/Images/Print.png"
+                               ribbon:RibbonControl.Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Print.png'}"
                                ToolTip.Tip="{x:Static p:Resources.PrintToolTip}" />
           <ribbon:RibbonButton Name="ApplicationCommandsSaveAllButton"
                                Command="{x:Static views:DesignMainView.SaveAll}"
-                               ribbon:RibbonControl.Icon="avares://Ssz.Operator.Core.Design/Resources/Images/SaveAll.png"
+                               ribbon:RibbonControl.Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/SaveAll.png'}"
                                ToolTip.Tip="{x:Static p:Resources.SaveAllToolTip}" />
           <ribbon:RibbonButton Name="ApplicationCommandsRunButton"
                                Command="{x:Static views:DesignMainView.Run}"
-                               ribbon:RibbonControl.Icon="avares://Ssz.Operator.Core.Design/Resources/Images/Run.png"
+                               ribbon:RibbonControl.Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Run.png'}"
                                ToolTip.Tip="{x:Static p:Resources.RunToolTip}" />
           <ribbon:RibbonButton Name="ApplicationCommandsRunCurrentButton"
                                Command="{x:Static views:DesignMainView.RunCurrent}"
-                               ribbon:RibbonControl.Icon="avares://Ssz.Operator.Core.Design/Resources/Images/RunCurrent.png"
+                               ribbon:RibbonControl.Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/RunCurrent.png'}"
                                ToolTip.Tip="{x:Static p:Resources.RunCurrentToolTip}" />
           <ribbon:RibbonButton Name="ApplicationCommandsUndoButton"
                                Command="{x:Static views:DesignMainView.Undo}"
-                               ribbon:RibbonControl.Icon="avares://Ssz.Operator.Core.Design/Resources/Images/undo.png"
+                               ribbon:RibbonControl.Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/undo.png'}"
                                ToolTip.Tip="{x:Static p:Resources.UndoToolTip}" />
           <ribbon:RibbonButton Name="ApplicationCommandsRedoButton"
                                Command="{x:Static views:DesignMainView.Redo}"
-                               ribbon:RibbonControl.Icon="avares://Ssz.Operator.Core.Design/Resources/Images/redo.png"
+                               ribbon:RibbonControl.Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/redo.png'}"
                                ToolTip.Tip="{x:Static p:Resources.RedoToolTip}" />          
         </ribbon:RibbonGroupBox>
       </ribbon:RibbonTabItem>
@@ -176,27 +177,27 @@
         <ribbon:RibbonGroupBox Header="{x:Static p:Resources.DsPagesAndDsShapesGroupHeader}">
           <ribbon:RibbonButton Command="{x:Static views:DesignMainView.NewDsPageDrawing}"
                                Header="{x:Static p:Resources.NewDsPageButtonText}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/New.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/New.png'}"
                                ToolTip.Tip="{x:Static p:Resources.NewDsPageToolTip}" />
           <ribbon:RibbonButton Command="{x:Static views:DesignMainView.NewDsShapeDrawing}"
                                Header="{x:Static p:Resources.NewDsShapeButtonText}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/New.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/New.png'}"
                                ToolTip.Tip="{x:Static p:Resources.NewDsShapeToolTip}" />
           <ribbon:RibbonButton Command="{x:Static views:DesignMainView.UpdateComplexDsShapesOnAllDsPages}"
                                Header="{x:Static p:Resources.UpdateComplexDsShapesText}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/UpdateComplexDsShapes.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/UpdateComplexDsShapes.png'}"
                                ToolTip.Tip="{x:Static p:Resources.UpdateComplexDsShapesToolTip}" />
         </ribbon:RibbonGroupBox>
 
         <ribbon:RibbonGroupBox Header="{x:Static p:Resources.DsShapeGeometryGroupHeader}">
           <ribbon:RibbonButton Command="{x:Static core:DesignDsProjectViewModel.RotateCounterClockwise}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/RotateCounterClockwise.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/RotateCounterClockwise.png'}"
                                ToolTip.Tip="{x:Static p:Resources.RotateCounterClockwiseToolTip}" />
           <ribbon:RibbonButton Command="{x:Static core:DesignDsProjectViewModel.FlipHorizontal}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/FlipHorizontal.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/FlipHorizontal.png'}"
                                ToolTip.Tip="{x:Static p:Resources.FlipHorizontalToolTip}" />
           <ribbon:RibbonButton Command="{x:Static core:DesignDsProjectViewModel.RotateClockwise}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/RotateClockwise.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/RotateClockwise.png'}"
                                ToolTip.Tip="{x:Static p:Resources.RotateClockwiseToolTip}" />
         </ribbon:RibbonGroupBox>
 
@@ -204,7 +205,7 @@
           <StackPanel Orientation="Horizontal" Margin="2" Spacing="2" VerticalAlignment="Center">
             <ribbon:RibbonToggleButton Name="DiscreteModeButton"
                                        Command="{x:Static views:DesignMainView.DiscreteMode}"
-                                       Icon="avares://Ssz.Operator.Core.Design/Resources/Images/DiscreteMode.png"
+                                       Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/DiscreteMode.png'}"
                                        ToolTip.Tip="{x:Static p:Resources.DiscreteModeToolTip}" />
 
             <!-- The step is typed in the box; the list beside it only offers the usual values, as
@@ -227,43 +228,43 @@
         <ribbon:RibbonGroupBox Header="{x:Static p:Resources.AlignmentGroupHeader}">
           <ribbon:RibbonButton Name="AlignLeftButton" SizeDefinition="Small"
                                Command="{x:Static core:DesignDsProjectViewModel.AlignLeft}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/AlignObjectsLeft.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/AlignObjectsLeft.png'}"
                                ToolTip.Tip="{x:Static p:Resources.AlignLeftToolTip}" />
           <ribbon:RibbonButton Name="AlignHorizontalCentersButton" SizeDefinition="Small"
                                Command="{x:Static core:DesignDsProjectViewModel.AlignHorizontalCenters}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/AlignObjectsCenteredHorizontal.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/AlignObjectsCenteredHorizontal.png'}"
                                ToolTip.Tip="{x:Static p:Resources.AlignHorizontalCentersToolTip}" />
           <ribbon:RibbonButton Name="AlignRightButton" SizeDefinition="Small"
                                Command="{x:Static core:DesignDsProjectViewModel.AlignRight}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/AlignObjectsRight.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/AlignObjectsRight.png'}"
                                ToolTip.Tip="{x:Static p:Resources.AlignRightToolTip}" />
           <ribbon:RibbonButton Name="AlignTopButton" SizeDefinition="Small"
                                Command="{x:Static core:DesignDsProjectViewModel.AlignTop}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/AlignObjectsTop.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/AlignObjectsTop.png'}"
                                ToolTip.Tip="{x:Static p:Resources.AlignTopToolTip}" />
           <ribbon:RibbonButton Name="AlignVerticalCentersButton" SizeDefinition="Small"
                                Command="{x:Static core:DesignDsProjectViewModel.AlignVerticalCenters}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/AlignObjectsCenteredVertical.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/AlignObjectsCenteredVertical.png'}"
                                ToolTip.Tip="{x:Static p:Resources.AlignVerticalCentersToolTip}" />
           <ribbon:RibbonButton Name="AlignBottomButton" SizeDefinition="Small"
                                Command="{x:Static core:DesignDsProjectViewModel.AlignBottom}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/AlignObjectsBottom.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/AlignObjectsBottom.png'}"
                                ToolTip.Tip="{x:Static p:Resources.AlignBottomToolTip}" />
           <ribbon:RibbonButton Name="DistributeHorizontalButton" SizeDefinition="Small"
                                Command="{x:Static core:DesignDsProjectViewModel.DistributeHorizontal}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/DistributeObjectsHorizontal.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/DistributeObjectsHorizontal.png'}"
                                ToolTip.Tip="{x:Static p:Resources.DistributeHorizontalToolTip}" />
           <ribbon:RibbonButton Name="DistributeVerticalButton" SizeDefinition="Small"
                                Command="{x:Static core:DesignDsProjectViewModel.DistributeVertical}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/DistributeObjectsVertical.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/DistributeObjectsVertical.png'}"
                                ToolTip.Tip="{x:Static p:Resources.DistributeVerticalToolTip}" />
           <ribbon:RibbonButton Name="EqualizeWidthButton" SizeDefinition="Small"
                                Command="{x:Static core:DesignDsProjectViewModel.EqualizeWidth}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/EqualizeWidth.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/EqualizeWidth.png'}"
                                ToolTip.Tip="{x:Static p:Resources.EqualizeWidthToolTip}" />
           <ribbon:RibbonButton Name="EqualizeHeightButton" SizeDefinition="Small"
                                Command="{x:Static core:DesignDsProjectViewModel.EqualizeHeight}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/EqualizeHeight.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/EqualizeHeight.png'}"
                                ToolTip.Tip="{x:Static p:Resources.EqualizeHeightToolTip}" />
         </ribbon:RibbonGroupBox>
 
@@ -287,7 +288,7 @@
                         Margin="0,2,0,0">
               <ribbon:RibbonButton Name="CenterButton" SizeDefinition="Small"
                                    Click="ButtonCenterOnClick"
-                                   Icon="avares://Ssz.Operator.Core.Design/Resources/Images/Center.png"
+                                   Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Center.png'}"
                                    ToolTip.Tip="{x:Static p:Resources.CenterToolTip}" />
               <ribbon:RibbonButton Name="Button100Percent" SizeDefinition="Small"
                                    Click="Button100PercentOnClick"
@@ -295,7 +296,7 @@
                                    ToolTip.Tip="{x:Static p:Resources.Button100PercentToolTip}" />
               <ribbon:RibbonButton Name="FullDrawingButton" SizeDefinition="Small"
                                    Click="ButtonFullDrawingOnClick"
-                                   Icon="avares://Ssz.Operator.Core.Design/Resources/Images/FullDrawing.png"
+                                   Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/FullDrawing.png'}"
                                    ToolTip.Tip="{x:Static p:Resources.ButtonFullDrawingToolTip}" />
             </StackPanel>
           </Grid>
@@ -308,7 +309,7 @@
                                        VerticalAlignment="Center"
                                        Header="{x:Static p:Resources.ShowHideDsShapesInfoButtonLabel}"
                                        Command="{x:Static views:DesignMainView.ShowHideDsShapesInfoTooltips}"
-                                       Icon="avares://Ssz.Operator.Core.Design/Resources/Images/DebugInfo.png"
+                                       Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/DebugInfo.png'}"
                                        ToolTip.Tip="{x:Static p:Resources.ShowHideDsShapesInfoButtonToolTip}" />
             <TextBlock Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center"
                        Text="{x:Static p:Resources.ShowHideDsShapesInfoFontSize}" />
@@ -332,15 +333,15 @@
                                Header="{x:Static p:Resources.DsPagesToolkitGroupHeader}">
           <ribbon:RibbonButton Command="{x:Static views:DesignMainView.CreateDsPages}"
                                Header="{x:Static p:Resources.CreateDsPagesButtonLabel}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/Add.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Add.png'}"
                                ToolTip.Tip="{x:Static p:Resources.CreateDsPagesToolTip}" />
           <ribbon:RibbonButton Command="{x:Static views:DesignMainView.UpdateDsPages}"
                                Header="{x:Static p:Resources.UpdateDsPagesButtonLabel}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/update.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/update.png'}"
                                ToolTip.Tip="{x:Static p:Resources.UpdateDsPagesToolTip}" />
           <ribbon:RibbonButton Command="{x:Static views:DesignMainView.UpdateComplexDsShapesExtended}"
                                Header="{x:Static p:Resources.UpdateComplexDsShapesExtendedText}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/UpdateComplexDsShapes.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/UpdateComplexDsShapes.png'}"
                                ToolTip.Tip="{x:Static p:Resources.UpdateComplexDsShapesExtendedToolTip}" />
         </ribbon:RibbonGroupBox>
       </ribbon:RibbonTabItem>
@@ -350,19 +351,19 @@
         <ribbon:RibbonGroupBox Header="{x:Static p:Resources.DebugDsPagesGroupHeader}">
           <ribbon:RibbonButton Command="{x:Static views:DesignMainView.DebugFindDuplicates}"
                                Header="{x:Static p:Resources.DebugFindDuplicatesButtonLabel}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/tag.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/tag.png'}"
                                ToolTip.Tip="{x:Static p:Resources.DebugFindDuplicatesToolTip}" />
           <ribbon:RibbonButton Command="{x:Static views:DesignMainView.DebugFindIncorrectDsPagesRefs}"
                                Header="{x:Static p:Resources.DebugFindIncorrectDsPagesRefsButtonLabel}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/Link.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Link.png'}"
                                ToolTip.Tip="{x:Static p:Resources.DebugFindIncorrectDsPagesRefsToolTip}" />
           <ribbon:RibbonButton Command="{x:Static views:DesignMainView.DebugFindIncorrectOpcTags}"
                                Header="{x:Static p:Resources.DebugFindIncorrectOpcTagsButtonLabel}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/tag.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/tag.png'}"
                                ToolTip.Tip="{x:Static p:Resources.DebugFindIncorrectOpcTagsToolTip}" />
           <ribbon:RibbonButton Command="{x:Static views:DesignMainView.DebugFindIncorrectExpressions}"
                                Header="{x:Static p:Resources.DebugFindIncorrectExpressionsButtonLabel}"
-                               Icon="avares://Ssz.Operator.Core.Design/Resources/Images/Link.png"
+                               Icon="{lic:LicensedImage 'avares://Ssz.Operator.Core.Design/Resources/Images/Link.png'}"
                                ToolTip.Tip="{x:Static p:Resources.DebugFindIncorrectExpressionsToolTip}" />
         </ribbon:RibbonGroupBox>
       </ribbon:RibbonTabItem>

@@ -15,7 +15,24 @@
 
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
-    <AvaloniaResource Include="Resources\Images\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Images are NOT baked into the assembly as avares resources. They ship as loose files under
+         _lic\<AssemblyName>\Resources\Images\... next to the app, encrypted at publish, and are loaded
+         only through the licence (see LicensedImageLoader / {lic:LicensedImage ...}). The <AssemblyName>
+         folder prevents collisions with Ssz.Operator.Core (which has images of the same names). -->
+    <None Include="Resources\Images\**" Pack="false">
+      <Link>_lic\Ssz.Operator.Core.Design\Resources\Images\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Shared licence client (native P/Invoke) + the image markup extension, source-linked like MasterKey.cs. -->
+    <Compile Include="..\..\..\deltasimoperator\Cdt.Operator.Multiplatform.Addons\Licensing\Client\OperatorLicense.cs" Link="Licensing\OperatorLicense.cs" />
+    <Compile Include="..\..\..\deltasimoperator\Cdt.Operator.Multiplatform.Addons\Licensing\Client\LicensedImage.cs" Link="Licensing\LicensedImage.cs" />
   </ItemGroup>
 
   <ItemGroup>
