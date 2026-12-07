@@ -20,8 +20,9 @@ namespace Ssz.Operator.Core.VisualEditors.Windows
     ///     removed and put in order, and the properties of the chosen one on the right.
     ///     <para>
     ///         Ported from the collection dialog of the Xceed toolkit the WPF editor used. The items are
-    ///         edited as copies; the collection is only changed when the author presses OK or closes the
-    ///         window (closing accepts, as in every editor dialog), and is left as it was on Cancel.
+    ///         edited as copies; the collection is only changed when the author presses OK, and is left
+    ///         as it was on Cancel, Escape or closing the window - as in the Xceed dialog, which had OK
+    ///         and Cancel too, unlike the other editor dialogs that accept on close.
     ///     </para>
     /// </summary>
     public class MiscTypeCloneableObjectsCollectionEditorDialog : EditorDialogWindow
@@ -60,7 +61,7 @@ namespace Ssz.Operator.Core.VisualEditors.Windows
         {
             base.OnClosing(e);
 
-            if (_cancelled) DialogResult = false;
+            DialogResult = _accepted;
         }
 
         #endregion
@@ -159,7 +160,11 @@ namespace Ssz.Operator.Core.VisualEditors.Windows
                 HorizontalContentAlignment = HorizontalAlignment.Center,
                 IsDefault = true
             };
-            okButton.Click += (_, _) => Close();
+            okButton.Click += (_, _) =>
+            {
+                _accepted = true;
+                Close();
+            };
             var cancelButton = new Button
             {
                 Content = Res.CancelButtonText,
@@ -168,11 +173,7 @@ namespace Ssz.Operator.Core.VisualEditors.Windows
                 HorizontalContentAlignment = HorizontalAlignment.Center,
                 IsCancel = true
             };
-            cancelButton.Click += (_, _) =>
-            {
-                _cancelled = true;
-                Close();
-            };
+            cancelButton.Click += (_, _) => Close();
             var bottom = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
@@ -290,7 +291,7 @@ namespace Ssz.Operator.Core.VisualEditors.Windows
         private Button _downButton = null!;
         private ListBox _listBox = null!;
         private PropertyGrid _propertyGrid = null!;
-        private bool _cancelled;
+        private bool _accepted;
 
         #endregion
 
