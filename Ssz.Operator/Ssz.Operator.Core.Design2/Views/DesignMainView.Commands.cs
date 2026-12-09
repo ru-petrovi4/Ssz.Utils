@@ -1232,6 +1232,11 @@ public partial class DesignMainView
         ToolkitOperation? toolkitOperation = Addons.AddonsManager.GetToolkitOperations()
             .FirstOrDefault(o => StringHelper.CompareIgnoreCase(o.GetType().Name, toolkitOperationName));
         if (toolkitOperation is null) return;
+        if (!toolkitOperation.IsLicensed)
+        {
+            MessageBoxHelper.ShowError(@"Toolkit is not licensed. The operation is not available.");
+            return;
+        }
 
         ToolkitOperation o = toolkitOperation;
         DoToolkitOperationAsync(
@@ -1251,6 +1256,9 @@ public partial class DesignMainView
 
         foreach (ToolkitOperation toolkitOperation in Addons.AddonsManager.GetToolkitOperations())
         {
+            // An operation whose addon licence is not held is left out of the ribbon entirely.
+            if (!toolkitOperation.IsLicensed) continue;
+
             Controls.Ribbon.RibbonGroupBox? group = groups.FirstOrDefault(
                 rg => StringHelper.CompareIgnoreCase(rg.Header as string, toolkitOperation.RibbonGroup));
             if (group is null)
