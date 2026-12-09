@@ -203,12 +203,16 @@ namespace Ssz.Operator.Core.DsShapeViews
             // the shape; Avalonia drew it along the top or left edge, where it showed as a stray line
             // (the "horizontal line" of the pump status boxes, meant to lie on the edge of the square
             // in their middle).
+            // This must NOT depend on GeometryEditingMode: that mode turns on once the shape grows past
+            // 25px in both dimensions (SetGeometryEditingMode), so gating the centring on !editing made a
+            // straight line jump from the centre to the edge the moment a resize crossed that threshold.
+            // The point editor (HitTestPath) also measures such a line from the middle, so centring it in
+            // every mode keeps the drawn line and its control points together.
             Rect bounds = geometry?.Bounds ?? default;
-            bool editing = DsShapeViewModel.GeometryEditingMode;
-            _path.VerticalAlignment = !editing && geometry is not null && bounds.Height == 0 && bounds.Width > 0
+            _path.VerticalAlignment = geometry is not null && bounds.Height <= 0 && bounds.Width > 0
                 ? Avalonia.Layout.VerticalAlignment.Center
                 : Avalonia.Layout.VerticalAlignment.Stretch;
-            _path.HorizontalAlignment = !editing && geometry is not null && bounds.Width == 0 && bounds.Height > 0
+            _path.HorizontalAlignment = geometry is not null && bounds.Width <= 0 && bounds.Height > 0
                 ? Avalonia.Layout.HorizontalAlignment.Center
                 : Avalonia.Layout.HorizontalAlignment.Stretch;
 
