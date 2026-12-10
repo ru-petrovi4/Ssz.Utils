@@ -377,6 +377,7 @@ public partial class PlayApp : Application
 
         foreach (AddonBase addon in AddonsManager.AddonsCollection.ObservableCollection)
         {
+            if (!addon.IsLicensed) continue;
             addon.InitializeInPlayMode();
         }
 
@@ -468,6 +469,7 @@ public partial class PlayApp : Application
 
         foreach (AddonBase addon in AddonsManager.AddonsCollection.ObservableCollection)
         {
+            if (!addon.IsLicensed) continue;
             addon.CloseInPlayMode();
         }
 

@@ -49,6 +49,22 @@ namespace Ssz.Operator.Core.Addons
         [PropertyOrder(4)]
         public string DllFileFullName { get; set; } = @"";
 
+        /// <summary>
+        ///     The licence option this addon needs to work. For now every addon shares <c>DSOA</c>; later an
+        ///     addon may override this with its own code. Checked the same way in the designer and in play.
+        /// </summary>
+        [Browsable(false)] public virtual string LicenseOptionCode => @"DSOA";
+
+        /// <summary>
+        ///     Whether the addon may contribute anything (pages, shapes, commands, play controls, keyboards,
+        ///     toolkit operations). A built-in addon compiled into the core is always on; an addon loaded from
+        ///     a DLL works only while its option is held - and, in a developer build with no native library,
+        ///     always (see <see cref="Cdt.Operator.Licensing.OperatorLicense" />).
+        /// </summary>
+        [Browsable(false)] public bool IsLicensed =>
+            string.IsNullOrEmpty(DllFileFullName) ||
+            Cdt.Operator.Licensing.OperatorLicense.IsOptionLicensed(LicenseOptionCode);
+
         [Browsable(false)] public virtual bool Is64BitProcessSupported => true;
 
         [Browsable(false)] public virtual bool IsAutoSwitchOnForNewDsProjects => false;

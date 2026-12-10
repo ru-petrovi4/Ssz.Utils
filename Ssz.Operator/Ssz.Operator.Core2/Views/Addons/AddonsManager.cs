@@ -157,6 +157,7 @@ namespace Ssz.Operator.Core.Addons
             if (dsPageTypeGuid == Guid.Empty) return null;
             foreach (AddonBase addon in AddonsCollection.ObservableCollection)
             {
+                if (!addon.IsLicensed) continue;
                 var dsPageTypes = addon.GetDsPageTypes();
                 if (dsPageTypes is not null)
                     foreach (DsPageTypeBase dsPageType in dsPageTypes)
@@ -172,6 +173,7 @@ namespace Ssz.Operator.Core.Addons
             if (dsPageTypeGuid == Guid.Empty) return null;
             foreach (AddonBase addon in AddonsCollection.ObservableCollection)
             {
+                if (!addon.IsLicensed) continue;
                 var dsPageTypes = addon.GetDsPageTypes();
                 if (dsPageTypes is not null)
                     foreach (DsPageTypeBase dsPageType in dsPageTypes)
@@ -186,6 +188,7 @@ namespace Ssz.Operator.Core.Addons
         {
             foreach (AddonBase addon in AddonsCollection.ObservableCollection)
             {
+                if (!addon.IsLicensed) continue;
                 var dsPageTypes = addon.GetDsPageTypes();
                 if (dsPageTypes is not null)
                     foreach (DsPageTypeBase dsPageType in dsPageTypes)
@@ -201,6 +204,7 @@ namespace Ssz.Operator.Core.Addons
             var keyboardsInfo = new List<VirtualKeyboardInfo>();
             foreach (AddonBase addon in AddonsCollection.ObservableCollection)
             {
+                if (!addon.IsLicensed) continue;
                 var supportedKeyboardInAddon = addon.GetVirtualKeyboardsInfo();
                 if (supportedKeyboardInAddon is not null)
                     keyboardsInfo.AddRange(supportedKeyboardInAddon);
@@ -212,6 +216,7 @@ namespace Ssz.Operator.Core.Addons
         public static Control? NewVirtualKeyboardControl(string virtualKeyboardType)
         {
             return AddonsCollection.ObservableCollection
+                .Where(addon => addon.IsLicensed)
                 .Select(factory => factory.NewVirtualKeyboardControl(virtualKeyboardType))
                 .FirstOrDefault(result => result is not null);
         }
@@ -331,6 +336,7 @@ namespace Ssz.Operator.Core.Addons
         public static PlayControlBase? NewPlayControl(Guid typeGuid, IPlayWindow window)
         {
             return AddonsCollection.ObservableCollection
+                .Where(addon => addon.IsLicensed)
                 .Select(factory => factory.NewPlayControl(typeGuid, window))
                 .FirstOrDefault(result => result is not null);
         }
@@ -435,7 +441,23 @@ namespace Ssz.Operator.Core.Addons
                     }
             }
 
-            return result;
+            // Drop the contributions (shapes, commands, data engines, toolkit operations...) of any addon
+            // whose licence is not held. All addons currently need the same option (DSOA); each contribution
+            // is matched to its addon by the assembly it comes from.
+            return result.Where(value => value is null ||
+                                         IsAddonAssemblyLicensed(value!.GetType().Assembly)).ToList();
+        }
+
+        /// <summary>
+        ///     Whether the addon that an exported value comes from is licensed. A value whose assembly is not
+        ///     one of the loaded addons (should not happen for container exports) is allowed through.
+        /// </summary>
+        private static bool IsAddonAssemblyLicensed(System.Reflection.Assembly assembly)
+        {
+            foreach (AddonBase addon in AddonsCollection.ObservableCollection)
+                if (ReferenceEquals(addon.GetType().Assembly, assembly))
+                    return addon.IsLicensed;
+            return true;
         }
 
         private static AddonBase[] GetAvailableAdditionalAddonsUnconditionally()
