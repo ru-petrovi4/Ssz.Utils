@@ -50,6 +50,11 @@ namespace Ssz.Dcs.Addons.OpcUaServer
         public static readonly string IdleUnsubscribeSeconds_OptionName = @"%(OpcUaServer_IdleUnsubscribeSeconds)";
 
         /// <summary>
+        ///     Default certificate stores directory, relative to the server working directory.
+        /// </summary>
+        public const string DefaultPkiDirectory = @"OpcUaCertificates";
+
+        /// <summary>
         ///     Nodes definition file in the addon configuration directory.
         ///     Columns: ElementId, Folder path (segments separated by '/'), Display name, Description.
         /// </summary>
@@ -86,7 +91,7 @@ namespace Ssz.Dcs.Addons.OpcUaServer
             (UserName_OptionName, Properties.Resources.UserName_Option, @""),
             (Password_OptionName, Properties.Resources.Password_Option, @""),
             (AutoAcceptClientCertificates_OptionName, Properties.Resources.AutoAcceptClientCertificates_Option, @"true"),
-            (PkiDirectory_OptionName, Properties.Resources.PkiDirectory_Option, @"OpcUa\pki"),
+            (PkiDirectory_OptionName, Properties.Resources.PkiDirectory_Option, DefaultPkiDirectory),
             (IdleUnsubscribeSeconds_OptionName, Properties.Resources.IdleUnsubscribeSeconds_Option, @"120"),
         };
 
@@ -107,7 +112,8 @@ namespace Ssz.Dcs.Addons.OpcUaServer
                 DataAccessProvider = dataAccessProvider;
 
                 _serverHost = new OpcUaServerHost(options, dataAccessProvider, Dispatcher!, ServiceProvider.GetRequiredService<ILoggerFactory>());
-                _ = _serverHost.StartAsync();
+                _lastStartAttemptUtc = DateTime.UtcNow;
+                _serverHost.Start();
 
                 CsvDb.CsvFileChanged += (sender, args) =>
                 {
@@ -156,6 +162,16 @@ namespace Ssz.Dcs.Addons.OpcUaServer
         public override Task DoWorkAsync(DateTime nowUtc, CancellationToken cancellationToken)
         {
             OpcUaServerHost? serverHost = _serverHost;
+
+            // Failed start (certificate, endpoint port is busy...) is retried, the central server restart is not needed.
+            if (serverHost is not null && !serverHost.IsRunning && !serverHost.IsStarting &&
+                nowUtc - _lastStartAttemptUtc >= RestartPeriod)
+            {
+                _lastStartAttemptUtc = nowUtc;
+                _logger?.LogInformation("OPC UA server is not running, starting. Last error: {LastError}", serverHost.LastError);
+                serverHost.Start();
+            }
+
             if (serverHost is not null && serverHost.IsRunning)
             {
                 if (nowUtc - _lastCleanupUtc >= CleanupPeriod)
@@ -248,8 +264,9 @@ namespace Ssz.Dcs.Addons.OpcUaServer
             options.AutoAcceptClientCertificates = new Any(OptionsSubstituted.TryGetValue(AutoAcceptClientCertificates_OptionName) ?? @"true").ValueAsBoolean(false);
 
             string pkiDirectory = (OptionsSubstituted.TryGetValue(PkiDirectory_OptionName) ?? @"").Trim();
+            // Existing installations keep the value saved in options.csv (former default OpcUa\pki).
             if (pkiDirectory == @"")
-                pkiDirectory = @"OpcUa\pki";
+                pkiDirectory = DefaultPkiDirectory;
             pkiDirectory = Path.GetFullPath(Environment.ExpandEnvironmentVariables(pkiDirectory));
             // Every addon instance is a separate OPC UA application with its own certificate.
             if (!String.IsNullOrEmpty(InstanceId))
@@ -377,6 +394,11 @@ namespace Ssz.Dcs.Addons.OpcUaServer
 
         private static readonly TimeSpan CleanupPeriod = TimeSpan.FromSeconds(10);
 
+        /// <summary>
+        ///     Retry period of a failed OPC UA server start.
+        /// </summary>
+        private static readonly TimeSpan RestartPeriod = TimeSpan.FromSeconds(30);
+
         private ILogger? _logger;
 
         private OpcUaServerHost? _serverHost;
@@ -384,6 +406,8 @@ namespace Ssz.Dcs.Addons.OpcUaServer
         private string? _initializeError;
 
         private DateTime _lastCleanupUtc;
+
+        private DateTime _lastStartAttemptUtc;
 
         #endregion
     }
