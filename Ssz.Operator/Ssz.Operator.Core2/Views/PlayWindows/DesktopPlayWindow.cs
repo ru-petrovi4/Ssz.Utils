@@ -35,7 +35,10 @@ namespace Ssz.Operator.Core
             ParentWindow = parentWindow;
             RootWindowNum = rootWindowNum;
 
-            Content = PlayControlWrapper = new PlayControlWrapper(this); // Because of threading issues
+            PlayControlWrapper = new PlayControlWrapper(this); // Because of threading issues
+            // Float the operator sign-in badge over the play screen (it hides itself when sign-in
+            // is not configured).
+            Content = Authentication.OperatorIndicatorControl.WrapWithIndicator(PlayControlWrapper);
 
             MainFrame = new Frame(this, @"");
 

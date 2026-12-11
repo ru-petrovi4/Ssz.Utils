@@ -220,4 +220,40 @@
   <data name="Play_StartFailed" xml:space="preserve">
     <value>Не удалось запустить приложение</value>
   </data>
+  <data name="Play_WriteValueNotPermitted" xml:space="preserve">
+    <value>Нет прав на запись этого значения. Войдите под учётной записью с правом записи.</value>
+  </data>
+  <data name="Login_Title" xml:space="preserve">
+    <value>Вход оператора</value>
+  </data>
+  <data name="Login_UserName" xml:space="preserve">
+    <value>Логин</value>
+  </data>
+  <data name="Login_Password" xml:space="preserve">
+    <value>Пароль</value>
+  </data>
+  <data name="Login_SignInButton" xml:space="preserve">
+    <value>Войти</value>
+  </data>
+  <data name="Login_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Login_CurrentWindowsUser" xml:space="preserve">
+    <value>Текущий пользователь Windows</value>
+  </data>
+  <data name="Login_Rejected" xml:space="preserve">
+    <value>Сервер отклонил логин или пароль.</value>
+  </data>
+  <data name="Login_ServerUnavailable" xml:space="preserve">
+    <value>Сервер идентификации недоступен. Вход продолжается в фоне.</value>
+  </data>
+  <data name="Login_InProgress" xml:space="preserve">
+    <value>Выполняется вход…</value>
+  </data>
+  <data name="Operator_NotSignedIn" xml:space="preserve">
+    <value>Вход не выполнен</value>
+  </data>
+  <data name="Operator_SignOut" xml:space="preserve">
+    <value>Выйти</value>
+  </data>
 </root>

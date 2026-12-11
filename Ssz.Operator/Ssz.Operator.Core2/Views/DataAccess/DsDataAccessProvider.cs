@@ -49,7 +49,8 @@ namespace Ssz.Operator.Core.DataAccess
             string clientApplicationName,
             string systemNameToConnect,
             CaseInsensitiveOrderedDictionary<string?> contextParams,
-            IDispatcher? callbackDispatcher)
+            IDispatcher? callbackDispatcher,
+            string? accessToken = null)
         {
             if (Instance is not null)
                 await Instance.DisposeAsync();
@@ -75,15 +76,25 @@ namespace Ssz.Operator.Core.DataAccess
 
             if (OperatingSystem.IsBrowser())
             {
-                string accessToken = await AccessTokenInterop.WaitForAccessTokenAsync();
-                Instance.AccessToken = accessToken;
-                if (!String.IsNullOrEmpty(accessToken))
+                // In the browser the host page supplies the token; outside it the token, if any,
+                // comes from the operator sign-in (the accessToken argument).
+                string browserAccessToken = await AccessTokenInterop.WaitForAccessTokenAsync();
+                Instance.AccessToken = browserAccessToken;
+                if (!String.IsNullOrEmpty(browserAccessToken))
                 {
                     AccessTokenInterop.AccessTokenChanged += at => Instance.AccessToken = at;
                 }
             }
+            else if (!String.IsNullOrEmpty(accessToken))
+            {
+                // Set before Initialize so the very first connection to the server already carries
+                // the signed-in operator's token.
+                Instance.AccessToken = accessToken;
+            }
 
-            string userName = DsProject.Instance.UserName;
+            string userName = Authentication.OperatorSession.IsAuthenticated
+                ? Authentication.OperatorSession.UserName
+                : DsProject.Instance.UserName;
             if (string.IsNullOrEmpty(userName))
                 try
                 {
@@ -133,7 +144,30 @@ namespace Ssz.Operator.Core.DataAccess
 
             if (PlayDsProjectView.EventSourceModel.IsInitialized)
                 PlayDsProjectView.EventSourceModel.Close();
-        }        
+        }
+
+        /// <summary>
+        ///     Re-establish the connection with a different access token, keeping the same provider
+        ///     instance (and so its subscribers). Called when the operator signs in, changes or signs
+        ///     out: the server reads the token when the connection is established, so the connection
+        ///     has to be remade (closed and opened) rather than merely re-tokened. Does nothing before
+        ///     the first <see cref="StaticInitialize"/>.
+        /// </summary>
+        /// <param name="accessToken">The new token, or null to connect unauthenticated.</param>
+        public static async Task StaticReinitializeAsync(string? accessToken)
+        {
+            if (Instance is null || !Instance.IsInitialized)
+                return;
+
+            Instance.AccessToken = accessToken ?? @"";
+
+            // Keep the UserName context param in step with who is signed in (informational: the
+            // server authenticates by the token). ContextParams is reused by ReInitializeAsync.
+            if (Authentication.OperatorSession.IsAuthenticated)
+                Instance.ContextParams[@"UserName"] = Authentication.OperatorSession.UserName;
+
+            await Instance.ReInitializeAsync();
+        }
 
         #endregion
 

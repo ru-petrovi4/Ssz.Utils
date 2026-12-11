@@ -365,5 +365,77 @@ namespace Ssz.Operator.Core.Properties {
                 return ResourceManager.GetString("Play_StartFailed", resourceCulture);
             }
         }
+
+        public static string Play_WriteValueNotPermitted {
+            get {
+                return ResourceManager.GetString("Play_WriteValueNotPermitted", resourceCulture);
+            }
+        }
+
+        public static string Login_Title {
+            get {
+                return ResourceManager.GetString("Login_Title", resourceCulture);
+            }
+        }
+
+        public static string Login_UserName {
+            get {
+                return ResourceManager.GetString("Login_UserName", resourceCulture);
+            }
+        }
+
+        public static string Login_Password {
+            get {
+                return ResourceManager.GetString("Login_Password", resourceCulture);
+            }
+        }
+
+        public static string Login_SignInButton {
+            get {
+                return ResourceManager.GetString("Login_SignInButton", resourceCulture);
+            }
+        }
+
+        public static string Login_Cancel {
+            get {
+                return ResourceManager.GetString("Login_Cancel", resourceCulture);
+            }
+        }
+
+        public static string Login_CurrentWindowsUser {
+            get {
+                return ResourceManager.GetString("Login_CurrentWindowsUser", resourceCulture);
+            }
+        }
+
+        public static string Login_Rejected {
+            get {
+                return ResourceManager.GetString("Login_Rejected", resourceCulture);
+            }
+        }
+
+        public static string Login_ServerUnavailable {
+            get {
+                return ResourceManager.GetString("Login_ServerUnavailable", resourceCulture);
+            }
+        }
+
+        public static string Login_InProgress {
+            get {
+                return ResourceManager.GetString("Login_InProgress", resourceCulture);
+            }
+        }
+
+        public static string Operator_NotSignedIn {
+            get {
+                return ResourceManager.GetString("Operator_NotSignedIn", resourceCulture);
+            }
+        }
+
+        public static string Operator_SignOut {
+            get {
+                return ResourceManager.GetString("Operator_SignOut", resourceCulture);
+            }
+        }
     }
 }

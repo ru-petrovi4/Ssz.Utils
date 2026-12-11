@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Threading;
+using Ssz.Operator.Core.Authentication;
 using Ssz.Operator.Core.Constants;
 using Ssz.Operator.Core.ControlsPlay;
 
@@ -496,8 +497,14 @@ namespace Ssz.Operator.Core.DataAccess
                                 }
                             }, _writtenValueGuid, _cancellationTokenSource.Token);
 
-                            var t = DsDataAccessProvider.Instance.WriteAsync(this,
-                                new ValueStatusTimestamp(new Any(value), StatusCodes.Good, DateTime.UtcNow));
+                            var valueStatusTimestamp =
+                                new ValueStatusTimestamp(new Any(value), StatusCodes.Good, DateTime.UtcNow);
+                            // Carry the signed-in operator's token with the value. The server decides
+                            // whether the write is allowed: it may accept it, or refuse it when the token
+                            // is missing or lacks the right. An empty string means nobody is signed in.
+                            valueStatusTimestamp.AccessToken = OperatorSession.AccessToken ?? @"";
+                            var t = DsDataAccessProvider.Instance.WriteAsync(this, valueStatusTimestamp);
+                            WritePermissionNotifier.ReportIfNotPermitted(t, _dataSourceIdString);
                         }
 
                         break;

@@ -140,7 +140,11 @@ public partial class PlayApp : Application
 
             DsDataAccessProvider.ServiceProvider = Host.Services;
 
-            StartupLogger = Host.Services.GetRequiredService<ILogger<PlayApp>>();            
+            // Build the operator sign-in mechanism, if the application layer provided one. Writes
+            // afterwards carry the signed-in operator's token for the server to authorize.
+            Authentication.OperatorSession.Create(Host.Services);
+
+            StartupLogger = Host.Services.GetRequiredService<ILogger<PlayApp>>();
             IConfiguration configuration = Host.Services.GetRequiredService<IConfiguration>();
             CultureHelper.InitializeUICulture(configuration, StartupLogger);
 

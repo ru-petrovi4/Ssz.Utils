@@ -220,4 +220,40 @@
   <data name="Play_StartFailed" xml:space="preserve">
     <value>The application could not be started</value>
   </data>
+  <data name="Play_WriteValueNotPermitted" xml:space="preserve">
+    <value>You are not allowed to write this value. Sign in with an account that has write rights.</value>
+  </data>
+  <data name="Login_Title" xml:space="preserve">
+    <value>Operator sign-in</value>
+  </data>
+  <data name="Login_UserName" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="Login_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Login_SignInButton" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Login_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Login_CurrentWindowsUser" xml:space="preserve">
+    <value>Current Windows account</value>
+  </data>
+  <data name="Login_Rejected" xml:space="preserve">
+    <value>The server refused the login or password.</value>
+  </data>
+  <data name="Login_ServerUnavailable" xml:space="preserve">
+    <value>The identity server is unavailable. The sign-in continues in the background.</value>
+  </data>
+  <data name="Login_InProgress" xml:space="preserve">
+    <value>Signing in…</value>
+  </data>
+  <data name="Operator_NotSignedIn" xml:space="preserve">
+    <value>Not signed in</value>
+  </data>
+  <data name="Operator_SignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
 </root>
