@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Ssz/">
+    <Project Path="../Ssz.Utils.Avalonia/Ssz.Utils.Avalonia.csproj" />
+    <Project Path="../Ssz.Utils/Ssz.Utils.csproj" />
+  </Folder>
+  <Project Path="Ssz.Operator.Core.Design2/Ssz.Operator.Core.Design.csproj" />
+  <Project Path="Ssz.Operator.Core2/Ssz.Operator.Core.csproj" />
+  <Project Path="Ssz.Operator.Design.Browser/Ssz.Operator.Design.Browser.csproj" />
+  <Project Path="Ssz.Operator.Play.Browser/Ssz.Operator.Play.Browser.csproj" />
+</Solution>
