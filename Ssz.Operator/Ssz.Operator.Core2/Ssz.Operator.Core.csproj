@@ -36,13 +36,7 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </None>
-  </ItemGroup>
-
-  <ItemGroup>
-    <!-- Shared licence client (native P/Invoke) + the image markup extension, source-linked like MasterKey.cs. -->
-    <Compile Include="..\..\..\deltasimoperator\Cdt.Operator.Multiplatform.Addons\Licensing\Client\OperatorLicense.cs" Link="Licensing\OperatorLicense.cs" />
-    <Compile Include="..\..\..\deltasimoperator\Cdt.Operator.Multiplatform.Addons\Licensing\Client\LicensedImage.cs" Link="Licensing\LicensedImage.cs" />
-  </ItemGroup>
+  </ItemGroup>  
 	
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="12.1.6" />
