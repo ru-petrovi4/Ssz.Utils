@@ -12,7 +12,7 @@ namespace Ssz.Dcs.CentralServer
         {
             if (operation.RequestBody is not null)
             {
-                if (operation.RequestBody.Content!.TryGetValue("application/*+json", out OpenApiMediaType? openApiMediaType))
+                if (operation.RequestBody.Content!.TryGetValue("application/*+json", out IOpenApiMediaType? openApiMediaType))
                 {
                     operation.RequestBody.Content.Clear();
                     operation.RequestBody.Content.Add("application/vnd.api+json", openApiMediaType);
