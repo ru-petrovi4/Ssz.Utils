@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:lic="clr-namespace:Cdt.Operator.Licensing"
+                    xmlns:lic="clr-namespace:Ssz.Operator.Core.Licensing;assembly=Ssz.Operator.Core"
                     xmlns:p="using:Ssz.Operator.Core.Design.Properties"
                     xmlns:commonRes="using:Ssz.Operator.Core.Properties"
                     xmlns:core="using:Ssz.Operator.Core"

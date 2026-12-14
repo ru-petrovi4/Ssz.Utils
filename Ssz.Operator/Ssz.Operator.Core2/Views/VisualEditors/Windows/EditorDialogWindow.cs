@@ -72,7 +72,7 @@ namespace Ssz.Operator.Core.VisualEditors.Windows
                 {
                     // Loaded through the licence from an encrypted loose file (see LicensedImageLoader),
                     // not from an avares resource baked into the assembly.
-                    var iconBitmap = Cdt.Operator.Licensing.LicensedImageLoader.LoadBitmap(
+                    var iconBitmap = Ssz.Operator.Core.Licensing.LicensedImageLoader.LoadBitmap(
                         @"avares://Ssz.Operator.Core/Resources/Images/Properties.png");
                     if (iconBitmap is not null)
                         _dialogIcon = new WindowIcon(iconBitmap);

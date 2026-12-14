@@ -59,11 +59,11 @@ namespace Ssz.Operator.Core.Addons
         ///     Whether the addon may contribute anything (pages, shapes, commands, play controls, keyboards,
         ///     toolkit operations). A built-in addon compiled into the core is always on; an addon loaded from
         ///     a DLL works only while its option is held - and, in a developer build with no native library,
-        ///     always (see <see cref="Cdt.Operator.Licensing.OperatorLicense" />).
+        ///     always (see <see cref="Ssz.Operator.Core.Licensing.OperatorLicensing" />).
         /// </summary>
         [Browsable(false)] public bool IsLicensed =>
             string.IsNullOrEmpty(DllFileFullName) ||
-            Cdt.Operator.Licensing.OperatorLicense.IsOptionLicensed(LicenseOptionCode);
+            Ssz.Operator.Core.Licensing.OperatorLicensing.IsOptionLicensed(LicenseOptionCode);
 
         [Browsable(false)] public virtual bool Is64BitProcessSupported => true;
 

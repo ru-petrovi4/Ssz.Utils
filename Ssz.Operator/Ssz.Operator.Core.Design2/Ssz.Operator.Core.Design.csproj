@@ -29,11 +29,6 @@
     </None>
   </ItemGroup>
 
-  <ItemGroup>
-    <!-- Shared licence client (native P/Invoke) + the image markup extension, source-linked like MasterKey.cs. -->
-    <Compile Include="..\..\..\deltasimoperator\Cdt.Operator.Multiplatform.Addons\Licensing\Client\OperatorLicense.cs" Link="Licensing\OperatorLicense.cs" />
-    <Compile Include="..\..\..\deltasimoperator\Cdt.Operator.Multiplatform.Addons\Licensing\Client\LicensedImage.cs" Link="Licensing\LicensedImage.cs" />
-  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Dock.Avalonia" Version="12.1.5" />
