@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
+		<TargetFrameworks>netstandard2.0;net11.0</TargetFrameworks>
 		<AssemblyVersion>4.5.3.3</AssemblyVersion>
 		<FileVersion>4.5.3.3</FileVersion>
 		<Version>4.5.3.3</Version>
@@ -242,7 +242,7 @@
 		<DefineConstants>Core</DefineConstants>
 	</PropertyGroup>
 
-	<PropertyGroup Condition=" '$(TargetFramework)' == 'net10.0'">
+	<PropertyGroup Condition=" '$(TargetFramework)' == 'net11.0'">
 		<DefineConstants>Core</DefineConstants>
 	</PropertyGroup>
 
@@ -284,7 +284,7 @@
 		<PackageReference Include="System.Xml.XPath.XmlDocument" Version="4.7.0" />
 	</ItemGroup>
 
-	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
     <PackageReference Include="System.Drawing.Common" Version="9.0.3" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.3" />
 	</ItemGroup>	

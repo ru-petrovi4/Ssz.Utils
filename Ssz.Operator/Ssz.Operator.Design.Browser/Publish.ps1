@@ -8,7 +8,7 @@
 
 [CmdletBinding()]
 param(
-    # Where to put the published files. Default: bin\<Configuration>\net10.0-browser\publish
+    # Where to put the published files. Default: bin\<Configuration>\net11.0-browser\publish
     [string] $PublishDir,
 
     [string] $Configuration = 'Release',
@@ -32,7 +32,7 @@ $ErrorActionPreference = 'Stop'
 
 $projectFile = Join-Path $PSScriptRoot 'Ssz.Operator.Design.Browser.csproj'
 if (-not $PublishDir) {
-    $PublishDir = Join-Path $PSScriptRoot "bin\$Configuration\net10.0-browser\publish"
+    $PublishDir = Join-Path $PSScriptRoot "bin\$Configuration\net11.0-browser\publish"
 }
 
 if (-not (Test-Path $projectFile)) {

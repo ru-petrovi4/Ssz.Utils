@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>	
-	  <TargetFrameworks>net10.0-windows</TargetFrameworks>
+	  <TargetFrameworks>net11.0-windows</TargetFrameworks>
 	  <LangVersion>Latest</LangVersion>
     <Nullable>Enable</Nullable>
     <UseWPF>true</UseWPF>    
@@ -100,7 +100,7 @@
     <PackageReference Include="Microsoft.VisualBasic" Version="10.3.0" />
   </ItemGroup>
   <ItemGroup>
-    <Reference Include="System.Windows.Forms" Condition="'$(TargetFramework)' != 'net10.0-windows'" />
+    <Reference Include="System.Windows.Forms" Condition="'$(TargetFramework)' != 'net11.0-windows'" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="Properties\Resources.Designer.cs">
