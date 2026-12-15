@@ -6,12 +6,14 @@ using Ssz.Packaging.Targets.Astra;
 namespace Ssz.Packaging.NukeBuild;
 
 /// <summary>
-///     Signs executable files of .deb packages for Astra Linux SE (closed software environment, digsig).
+///     Builds .deb packages for Astra Linux SE (closed software environment, digsig): first signs executable files
+///     (<see cref="SignAstra"/>), then packs the signed files into .deb (<see cref="PackDebAstra"/>).
 ///     Files are signed on a remote Astra Linux machine with bsign-integrator (see AstraSignTask),
 ///     the secret key and its password never leave that machine.
 ///     Signed copies are placed into <see cref="AstraSignedDirectory"/>, source directories are not modified.
+///     For plain .deb packages without signing use <see cref="IPackDeb"/>.
 /// </summary>
-public interface ISignAstra : ILinuxPackagesBuild
+public interface IPackDebAstra : IDebPackagesBuild
 {
     [Parameter("ssh host (or alias from ~/.ssh/config) of the Astra Linux signing machine with bsign-integrator; key-based ssh login is required")]
     string? AstraSignSshHost => TryGetValue(() => AstraSignSshHost);
@@ -26,13 +28,20 @@ public interface ISignAstra : ILinuxPackagesBuild
     string? AstraSignRootKeyFiles => TryGetValue(() => AstraSignRootKeyFiles) ??
         "/etc/digsig/primary_key_2018.gpg /etc/digsig/partners_rbt_root_key_2018.gpg";
 
+    /// <summary>
+    ///     Signed copies of program files, one subdirectory per package (<see cref="LinuxPackage.FileName"/>).
+    /// </summary>
     AbsolutePath AstraSignedDirectory => TemporaryDirectory / "AstraSigned";
 
-    IEnumerable<LinuxPackage> AstraSignPackages => LinuxPackages;
+    /// <summary>
+    ///     Directory for .deb packages. Default: <see cref="ILinuxPackagesBuild.PackagesOutputDirectory"/>.
+    ///     If the build also implements <see cref="IPackDeb"/>, the directories must differ: the file names are the same.
+    /// </summary>
+    AbsolutePath DebAstraOutputDirectory => PackagesOutputDirectory;
 
     Target SignAstra => _ => _
         .Description("Signs executable files of .deb packages for Astra Linux SE")
-        .DependsOn<ILinuxPackagesBuild>(x => x.PreparePackageFiles)        
+        .DependsOn<ILinuxPackagesBuild>(x => x.PreparePackageFiles)
         .Requires(() => AstraSignSshHost)
         .Requires(() => AstraSignSecretKeyFile)
         .Requires(() => AstraSignPasswordFile)
@@ -40,7 +49,7 @@ public interface ISignAstra : ILinuxPackagesBuild
         {
             AstraSignedDirectory.CreateOrCleanDirectory();
 
-            foreach (LinuxPackage package in AstraSignPackages)
+            foreach (LinuxPackage package in LinuxPackages)
             {
                 Log.Information("Signing {Package} for Astra Linux", package);
                 NukeBuildEngine.Execute(
@@ -57,14 +66,26 @@ public interface ISignAstra : ILinuxPackagesBuild
             }
         });
 
+    Target PackDebAstra => _ => _
+        .Description("Builds .deb packages with files signed for Astra Linux SE")
+        .DependsOn(SignAstra)
+        .Executes(() =>
+        {
+            BuildDebPackages(DebAstraOutputDirectory, GetSignedProgramFilesDir);
+
+            // Signed copies are not needed anymore. Deleting them guarantees, that a later run with skipped SignAstra
+            // fails instead of packing stale signed files.
+            AstraSignedDirectory.DeleteDirectory();
+        });
+
     /// <summary>
-    ///     Directory with program files for the .deb package: signed copy, if signing is enabled.
+    ///     Signed copy of program files of the package.
     /// </summary>
-    AbsolutePath GetDebProgramFilesDir(LinuxPackage package)
+    AbsolutePath GetSignedProgramFilesDir(LinuxPackage package)
     {
         AbsolutePath signedDir = AstraSignedDirectory / package.FileName;
         Assert.True(signedDir.DirectoryExists(),
-            $"No signed files for {package} in {signedDir}. Run target SignAstra (do not skip it) or disable signing: --astra-sign false");
+            $"No signed files for {package} in {signedDir}. Run target SignAstra (do not skip it).");
         return signedDir;
     }
 }

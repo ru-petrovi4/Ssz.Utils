@@ -7,8 +7,8 @@ namespace Ssz.Packaging.NukeBuild;
 ///     Base NUKE component of a product with Linux installers.
 ///     The product build describes its packages (<see cref="LinuxPackages"/>) and implements <see cref="PreparePackageFiles"/>,
 ///     which puts files into <see cref="LinuxPackage.ProgramFilesSourceDir"/> and <see cref="LinuxPackage.ProgramDataSourceDir"/>.
-///     Packages are built by <see cref="IPackDeb"/>, <see cref="IPackRpm"/>, signed by <see cref="ISignAstra"/>,
-///     <see cref="IPackLinux"/> runs everything.
+///     Packages are built by <see cref="IPackDeb"/> (plain .deb), <see cref="IPackDebAstra"/> (.deb with files signed for Astra Linux SE)
+///     and <see cref="IPackRpm"/>. The build implements the needed ones.
 /// </summary>
 public interface ILinuxPackagesBuild : INukeBuild
 {
