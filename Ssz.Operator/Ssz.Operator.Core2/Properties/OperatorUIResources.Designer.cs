@@ -372,6 +372,30 @@ namespace Ssz.Operator.Core.Properties {
             }
         }
 
+        public static string Play_NewRootWindowMenuItem {
+            get {
+                return ResourceManager.GetString("Play_NewRootWindowMenuItem", resourceCulture);
+            }
+        }
+
+        public static string Play_SaveWindowsPositionsMenuItem {
+            get {
+                return ResourceManager.GetString("Play_SaveWindowsPositionsMenuItem", resourceCulture);
+            }
+        }
+
+        public static string Play_WindowMenuTooltip {
+            get {
+                return ResourceManager.GetString("Play_WindowMenuTooltip", resourceCulture);
+            }
+        }
+
+        public static string Play_WindowsPositionsSaved {
+            get {
+                return ResourceManager.GetString("Play_WindowsPositionsSaved", resourceCulture);
+            }
+        }
+
         public static string Login_Title {
             get {
                 return ResourceManager.GetString("Login_Title", resourceCulture);

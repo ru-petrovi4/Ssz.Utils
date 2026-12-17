@@ -64,46 +64,43 @@ public class WindowsManager
                 MessageBoxHelper.ShowError(OperatorUIResources.Play_NoDsPageToDisplay);
         }
 
-        //Rect? touchScreenNullable;
-        //TouchScreenMode touchScreenMode;
-        //List<WindowProps> registryRootWindowPropsCollection;
-        //string virtualKeyboardType;
-        //AppRegistryOptions.GetScreensInfo(out touchScreenNullable, out touchScreenMode, out registryRootWindowPropsCollection,
-        //    out virtualKeyboardType);            
-        //if (touchScreenNullable.HasValue)
-        //{
-        //    var touchScreenRect = touchScreenNullable.Value;
-        //    if (ScreenHelper.IsFullyVisible(touchScreenRect))
-        //    {
-        //        PlayDsProjectView.TouchScreenRect = touchScreenRect;
-        //    }
-        //    else
-        //    {
-        //        PlayDsProjectView.TouchScreenRect = ScreenHelper.GetSystemScreenWorkingArea(
-        //            new Point(touchScreenRect.Left + touchScreenRect.Width / 2, touchScreenRect.Top + touchScreenRect.Height / 2));
-        //    }                
-        //}
-        //else
-        //{
-        //    PlayDsProjectView.TouchScreenRect = null;
-        //}            
-        //PlayDsProjectView.TouchScreenMode = touchScreenMode;
+        // The saved Play windows layout (position, size, maximized state and count) is restored here.
+        // On a desktop under any OS it is read from the cross-platform settings file written by
+        // AppRegistryOptions when the last root window was closed. Each saved window is still passed
+        // through ShowWindow_Desktop, which clamps it into the visible screen area (ScreenHelper), so
+        // a window saved on a screen that is no longer present does not open off-screen.
+        Rect? touchScreenNullable;
+        TouchScreenMode touchScreenMode;
+        List<WindowProps> registryRootWindowPropsCollection;
+        string virtualKeyboardType;
+        AppRegistryOptions.GetScreensInfo(out touchScreenNullable, out touchScreenMode, out registryRootWindowPropsCollection,
+            out virtualKeyboardType);
+        if (touchScreenNullable.HasValue)
+        {
+            var r = touchScreenNullable.Value;
+            PlayDsProjectView.TouchScreenRect = new PixelRect((int)r.X, (int)r.Y, (int)r.Width, (int)r.Height);
+        }
+        else
+        {
+            PlayDsProjectView.TouchScreenRect = null;
+        }
+        PlayDsProjectView.TouchScreenMode = touchScreenMode;
 
-        //if (registryRootWindowPropsCollection.Count == 0)
-        //{
+        if (registryRootWindowPropsCollection.Count == 0)
+        {
             ShowWindow_Desktop(null, rootWindowProps);
-        //}
-        //else
-        //{
-        //    foreach (WindowProps registryRootWindowProps in registryRootWindowPropsCollection)
-        //    {
-        //        var rootWindowPropsClone =
-        //            (WindowProps)rootWindowProps.Clone();
-        //        rootWindowPropsClone.CombineWith(registryRootWindowProps);
+        }
+        else
+        {
+            foreach (WindowProps registryRootWindowProps in registryRootWindowPropsCollection)
+            {
+                var rootWindowPropsClone =
+                    (WindowProps)rootWindowProps.Clone();
+                rootWindowPropsClone.CombineWith(registryRootWindowProps);
 
-        //        ShowWindow(null, rootWindowPropsClone);
-        //    }
-        //}
+                ShowWindow_Desktop(null, rootWindowPropsClone);
+            }
+        }
 
         //ShowVirtualKeyboardWindow(virtualKeyboardType);
     }
@@ -145,6 +142,17 @@ public class WindowsManager
         {
             virtualKeyboardWindow.Close();
         }
+
+        // Persist the current Play windows layout (positions, size, maximized state and count) before
+        // the windows are torn down, so closing the application with several root windows open restores
+        // them all on the next launch. When the last window was closed by hand its own Closed handler
+        // already saved, and here the collection is empty, so nothing is overwritten.
+        if (DsProject.Instance.Mode == DsProject.DsProjectModeEnum.DesktopPlayMode &&
+            PlayDsProjectView.RootPlayWindows.Count > 0)
+        {
+            PlayDsProjectView.SaveCurrentPlayWindowsConfiguration(false);
+        }
+        _isClosingAll = true;
 
         foreach (IPlayWindow rootWindow in PlayDsProjectView.RootPlayWindows.ToArray())
         {
@@ -328,9 +336,12 @@ public class WindowsManager
 
             newWindow.Closed += (s, args) =>
             {
-                if (PlayDsProjectView.RootPlayWindows.Count == 1)
+                // When the last root window is closed by hand, save the final layout. During a
+                // programmatic shutdown WindowsManager.Close() has already saved every open window,
+                // so the flag keeps this per-window handler from overwriting it with fewer windows.
+                if (!_isClosingAll && PlayDsProjectView.RootPlayWindows.Count == 1)
                 {
-                    PlayDsProjectView.SaveCurrentPlayWindowsConfiguration(true);
+                    PlayDsProjectView.SaveCurrentPlayWindowsConfiguration(false);
                 }
                 PlayDsProjectView.RootPlayWindows.Remove(newWindow);
                 if (PlayDsProjectView.RootPlayWindows.Count == 0)
@@ -1109,7 +1120,11 @@ public class WindowsManager
 
     #region private fields
 
-    private readonly List<Process> _startedProcesses = new List<Process>();        
+    private readonly List<Process> _startedProcesses = new List<Process>();
+
+    // Set while WindowsManager.Close() tears all root windows down, so the per-window Closed handler
+    // does not re-save a shrinking layout over the full one saved at the start of the teardown.
+    private bool _isClosingAll;
 
     #endregion
 }

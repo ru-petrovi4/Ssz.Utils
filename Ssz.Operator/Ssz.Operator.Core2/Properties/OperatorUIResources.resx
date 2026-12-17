@@ -256,4 +256,16 @@
   <data name="Operator_SignOut" xml:space="preserve">
     <value>Sign out</value>
   </data>
+  <data name="Play_NewRootWindowMenuItem" xml:space="preserve">
+    <value>New Play Window</value>
+  </data>
+  <data name="Play_SaveWindowsPositionsMenuItem" xml:space="preserve">
+    <value>Save Windows Positions</value>
+  </data>
+  <data name="Play_WindowMenuTooltip" xml:space="preserve">
+    <value>Windows</value>
+  </data>
+  <data name="Play_WindowsPositionsSaved" xml:space="preserve">
+    <value>The windows layout has been saved and will be restored on the next launch.</value>
+  </data>
 </root>

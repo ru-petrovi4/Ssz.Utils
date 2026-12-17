@@ -65,9 +65,9 @@ public partial class DesignApp : Application
         TypeDescriptor.AddAttributes(typeof(Color), new TypeConverterAttribute(typeof(ColorTypeConverter)));
         //SolidColorBrush.ColorProperty
 
-#if DEBUG
-        this.AttachDeveloperTools();
-#endif
+//#if DEBUG
+//        this.AttachDeveloperTools();
+//#endif
     }
 
     public override void OnFrameworkInitializationCompleted()

@@ -36,9 +36,11 @@ namespace Ssz.Operator.Core
             RootWindowNum = rootWindowNum;
 
             PlayControlWrapper = new PlayControlWrapper(this); // Because of threading issues
-            // Float the operator sign-in badge over the play screen (it hides itself when sign-in
-            // is not configured).
-            Content = Authentication.OperatorIndicatorControl.WrapWithIndicator(PlayControlWrapper);
+            // Float the operator sign-in badge (top-right) and the windows menu (top-left) over the
+            // play screen. The badge hides itself when sign-in is not configured; the menu shows only
+            // on root windows in desktop play mode.
+            Content = PlayWindowMenuControl.AddTo(
+                Authentication.OperatorIndicatorControl.WrapWithIndicator(PlayControlWrapper), this);
 
             MainFrame = new Frame(this, @"");
 

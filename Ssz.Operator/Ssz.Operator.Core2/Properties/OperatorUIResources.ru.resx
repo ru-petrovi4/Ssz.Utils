@@ -256,4 +256,16 @@
   <data name="Operator_SignOut" xml:space="preserve">
     <value>Выйти</value>
   </data>
+  <data name="Play_NewRootWindowMenuItem" xml:space="preserve">
+    <value>Открыть еще основное окно</value>
+  </data>
+  <data name="Play_SaveWindowsPositionsMenuItem" xml:space="preserve">
+    <value>Сохранить расположение окон</value>
+  </data>
+  <data name="Play_WindowMenuTooltip" xml:space="preserve">
+    <value>Окна</value>
+  </data>
+  <data name="Play_WindowsPositionsSaved" xml:space="preserve">
+    <value>Расположение окон сохранено и будет восстановлено при следующем запуске.</value>
+  </data>
 </root>

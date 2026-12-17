@@ -73,9 +73,9 @@ public partial class PlayApp : Application
         TypeDescriptor.AddAttributes(typeof(Avalonia.Media.Color), new TypeConverterAttribute(typeof(ColorTypeConverter)));
         //SolidColorBrush.ColorProperty
 
-#if DEBUG
-        this.AttachDeveloperTools();
-#endif
+//#if DEBUG
+//        this.AttachDeveloperTools();
+//#endif
     }
 
     public override void OnFrameworkInitializationCompleted()
